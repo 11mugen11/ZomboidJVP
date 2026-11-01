@@ -1,0 +1,327 @@
+module Base
+{
+	/* Mobile generator trailer, ported from Autotsar Trailers (TrailerGenerator)
+	   and the Tsar's Common Library parts it used. Every part, item, texture and
+	   Lua name is JVP-prefixed so it can coexist with the original mods. */
+
+	model JVP_TrailerGeneratorBase
+	{
+		mesh = vehicles/JVP_TrailerGenerator,
+		shader = vehicle_norandom_multiuv,
+		invertX = FALSE,
+		scale = 0.004,
+	}
+
+	/* Three slots that recharge small batteries (Base.Battery) while the
+	   generator engine runs. */
+	template vehicle JVPGenBatteryCharger
+	{
+		part JVPGenBatteryChargerA
+		{
+		}
+
+		part JVPGenBatteryChargerB
+		{
+		}
+
+		part JVPGenBatteryChargerC
+		{
+		}
+
+		part JVPGenBatteryCharger*
+		{
+			area = GeneratorEngine,
+			category = BatteryCharger,
+			specificItem = false,
+			mechanicRequireKey = false,
+			itemType = Base.Battery,
+
+			table install
+			{
+				items
+				{
+				}
+
+				time = 10,
+				test = Vehicles.InstallTest.Default,
+			}
+
+			table uninstall
+			{
+				items
+				{
+				}
+
+				time = 10,
+				test = Vehicles.UninstallTest.Default,
+			}
+
+			lua
+			{
+				create = JVPGenTrailer.Create.BatteryCharger,
+				update = JVPGenTrailer.Update.BatteryCharger,
+			}
+		}
+	}
+
+	vehicle JVP_TrailerGenerator
+	{
+		mechanicType = 1,
+		offRoadEfficiency = 3.0,
+		engineRepairLevel = 5,
+		playerDamageProtection = 0.8,
+
+		model
+		{
+			file = JVP_TrailerGeneratorBase,
+			scale = 1.8000,
+			offset = 0.0000 0.3444 0.3222,
+		}
+
+		spawnOffsetY = 0.19392952,
+
+		skin
+		{
+			texture = Vehicles/JVP_TrailerGenerator,
+		}
+
+		sound
+		{
+			engine = GeneratorLoop,
+			engineStart = GeneratorStarting,
+			engineTurnOff = GeneratorStopping,
+			ignitionFail = GeneratorFailedToStart,
+		}
+
+		textureShadow = Shadows/JVP_TrailerGenerator_shadow,
+		textureMask = Vehicles/JVP_TrailerGenerator_Mask,
+		textureLights = Vehicles/JVP_TrailerGenerator_Lights,
+		textureRust = Vehicles/JVP_TrailerGenerator_Rust,
+		mass = 1000,
+		extents             = 0.5889 0.7000 1.3444,
+		physicsChassisShape = 0.5889 0.7000 1.3444,
+		centerOfMassOffset  = 0.0000 0.6222 0.0778,
+		shadowExtents = 0.9111 1.9666,
+		shadowOffset = 0.0000 0.3778,
+		engineForce = 3600,
+		engineQuality = 60,
+		engineLoudness = 55,
+		maxSpeed = 70f,
+		brakingForce = 1,
+		stoppingMovementForce = 4.0f,
+		rollInfluence = 1.0f,
+		steeringIncrement = 0.03,
+		steeringClamp = 0.3,
+		suspensionStiffness = 40,
+		suspensionCompression = 2.83,
+		suspensionDamping = 2.88,
+		maxSuspensionTravelCm = 10,
+		suspensionRestLength = 0.2,
+		wheelFriction = 4.0f,
+		frontEndHealth = 150,
+		rearEndHealth = 150,
+		seats = 2,
+
+		wheel FrontLeft
+		{
+			front = true,
+			offset = 0.3778 -0.2389 -0.3222,
+			radius = 0.16f,
+			width = 0.2f,
+		}
+
+		wheel FrontRight
+		{
+			front = true,
+			offset = -0.3778 -0.2389 -0.3222,
+			radius = 0.16f,
+			width = 0.2f,
+		}
+
+		area TireFrontLeft
+		{
+			xywh = 0.6667 -0.0222 0.4778 0.4778,
+		}
+
+		area TireFrontRight
+		{
+			xywh = -0.6667 -0.0222 0.4778 0.4778,
+		}
+
+		template = Tire/part/TireFrontLeft,
+		template = Tire/part/TireFrontRight,
+
+		part TireFrontLeft
+		{
+			table install
+			{
+				requireInstalled = SuspensionFrontLeft,
+			}
+		}
+
+		part TireFrontRight
+		{
+			table install
+			{
+				requireInstalled = SuspensionFrontRight,
+			}
+		}
+
+		template = Suspension/part/SuspensionFrontLeft,
+		template = Suspension/part/SuspensionFrontRight,
+
+		area GasTank
+		{
+			xywh = 0.5389 0.3111 0.4444 0.4778,
+		}
+
+		template = GasTank,
+
+		part GasTank
+		{
+			category = Generator,
+			mechanicRequireKey = false,
+
+			container
+			{
+				capacity = 20,
+			}
+
+			lua
+			{
+				create = Vehicles.Create.GasTank,
+				update = JVPGenTrailer.Update.GasTank,
+				checkEngine = Vehicles.CheckEngine.GasTank,
+			}
+
+			table uninstall
+			{
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = secondary,
+					}
+
+					2
+					{
+						type = Base.Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+
+				time = 500,
+				skills = Mechanics:5,
+				recipes = Basic Mechanics;Generator,
+				test = Vehicles.UninstallTest.Default,
+				requireEmpty = true,
+				complete = JVPGenTrailer.UninstallComplete.GasTank,
+			}
+		}
+
+		/* The area/part must NOT be called "Engine": CarController.updateTrailer()
+		   steers any towed vehicle that has an "Engine" part toward the tow
+		   vehicle, which pivots this trailer's wheels. The motor is driven from
+		   Lua instead (JVPGenTrailer.lua). */
+		area GeneratorEngine
+		{
+			xywh = 0.0000 -0.2500 1.5000 0.4778,
+		}
+
+		template = Battery,
+
+		part Battery
+		{
+			specificItem = false,
+			itemType = Base.CarBattery1;Base.CarBattery2;Base.CarBattery3,
+			category = Generator,
+			mechanicRequireKey = false,
+			area = GeneratorEngine,
+			mechanicArea = GeneratorEngine,
+
+			lua
+			{
+				update = JVPGenTrailer.Update.Battery,
+			}
+		}
+
+		part JVPGenEngine
+		{
+			area = GeneratorEngine,
+			mechanicArea = GeneratorEngine,
+			category = Generator,
+			mechanicRequireKey = false,
+			durability = 10,
+
+			lua
+			{
+				create = JVPGenTrailer.Create.Engine,
+				update = JVPGenTrailer.Update.Engine,
+				checkEngine = Vehicles.CheckEngine.Engine,
+			}
+		}
+
+		/* Holds the earthing item while the trailer is connected; its modData
+		   stores the square of the hidden IsoGenerator that powers the area. */
+		part JVPGenEarthing
+		{
+			area = GeneratorEngine,
+			category = nodisplay,
+			specificItem = false,
+			mechanicRequireKey = false,
+			itemType = Base.JVP_GenTrailerEarthing,
+
+			lua
+			{
+				init = JVPGenTrailer.Init.Earthing,
+				create = JVPGenTrailer.Create.Earthing,
+			}
+		}
+
+		template = JVPGenBatteryCharger,
+
+		template = Headlight/part/HeadlightLeft,
+		template = Headlight/part/HeadlightRight,
+
+		part HeadlightLeft
+		{
+			category = nodisplay,
+		}
+
+		part HeadlightRight
+		{
+			category = nodisplay,
+		}
+
+		physics box
+		{
+			offset = -0.1111 0.2500 0.7778,
+			extents = 0.0556 0.0556 0.6833,
+			rotate = 0.0000 14.0000 0.0000,
+		}
+
+		physics box
+		{
+			offset = 0.1111 0.2500 0.7833,
+			extents = 0.0556 0.0556 0.6722,
+			rotate = 0.0000 -15.0000 0.0000,
+		}
+
+		physics sphere
+		{
+			offset = -0.0056 0.2500 1.0889,
+			radius = 0.0400,
+		}
+
+		attachment trailer
+		{
+			offset = 0.0000 -0.0889 1.0000,
+			rotate = 0.0000 0.0000 0.0000,
+		}
+	}
+}

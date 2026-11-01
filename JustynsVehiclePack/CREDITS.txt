@@ -26,8 +26,13 @@ an author/license statement. Original source archives are retained unchanged
 in the workspace. Conversion, material atlas and game adaptation are included
 in this update; model authorship is not reassigned.
 
-Honda Acty fuel truck addition: original 1989 Honda Acty Attack Truck by TheSquidd,
-Workshop 3571246232. Tank mesh and texture: original 1200 L Tank Water by
-DarylMasterGG, Workshop 3652517636. Adapted locally for Justyn's personal pack.
-Original authors retain ownership. Bundling here does not grant permission to
-publish or redistribute these assets. Tank Water's original license is retained.
+Mobile generator trailer: model, textures, menu icons and generator logic from
+Autotsar Trailers by iBrRus (B42 reupload, Workshop 3402493701), with the battery
+charger slots from Tsar's Common Library (Workshop 3402491515). Renamed to JVP_
+identifiers and adapted locally for Justyn's personal pack so neither mod is
+required. Original authors retain ownership. Bundling here does not grant
+permission to publish or redistribute these assets. Source mod metadata is in
+credits/AutotsarTrailers-original-mod.info and credits/tsarslib-original-mod.info.
+
+The Honda Acty fuel truck (TheSquidd / Tank Water by DarylMasterGG) was removed
+in 1.0.42 along with all of its assets.

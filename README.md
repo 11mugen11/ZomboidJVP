@@ -1,7 +1,7 @@
 # Justyns vehicle Pack
 
 A combined Project Zomboid Build 42 mod containing the Yamaha Tenere 700 World Rally and Emre RE9 motorcycles,
-Land Rover Discovery variants, flyable Cessna 172, and a yellow Honda Acty fuel truck.
+Land Rover Discovery variants, flyable Cessna 172, and a towable mobile generator trailer.
 
 [Download the v1.0.41 complete mod ZIP](https://github.com/11mugen11/ZomboidJVP/releases/download/v1.0.41/JustynsVehiclePack-v1.0.41.zip)
 
@@ -19,6 +19,7 @@ The pack declares Build 42.20.4 or later; Build 41 is not included.
 
 ## Included changes
 
+- **v1.0.42 mobile generator trailer replaces the Acty:** removes the Honda Acty fuel truck and all of its assets. Adds `Base.JVP_TrailerGenerator`, ported from Autotsar Trailers with the battery-charger slots from Tsar's Common Library and renamed to JVP identifiers, so neither mod is required and both can stay enabled. Connect it from the V menu to power the area from its own 20 L petrol tank; start/stop, generator info, disconnect and spotlights are in the same menu. It cannot be hitched while connected or running. Fixes from the original: the hidden generator's right-click options are removed on B42.20, reconnecting on the same square drives the new generator, the battery charger slots actually charge, and switching off an empty generator is no longer a failed start. Existing Acty trucks and Acty parts in a save are deleted on load. Static Lua/asset/translation cross-checks passed; not yet playtested in-game. Update the server and every client, then restart. See `JustynsVehiclePack/MOBILE_GENERATOR.txt`.
 - **v1.0.41 Acty fuel transfer fix:** external-tank station filling and dispensing now use server-authoritative transfers at 8 L/s. Clients request actions and display synchronized fuel levels. Station fuel is conserved across fractional transfers, cancellation and concurrent users. Passed 40 Lua transfer regressions and an isolated Build 42 dedicated-server check using the real vehicle part. A live two-client playtest remains pending. Update the server and every client, then restart.
 
 - **v1.0.40 Acty amphora filling:** confirmed in the native Build 42 engine that open and closed amphoras accept and retain petrol with 300 L capacity. Added external-bed-tank filling through the truck and amphora right-click menus, using the existing engine-powered four-tile hose. Server transfers clamp to remaining supply/free space, synchronize the world fluid container and debit only the amount it accepted. Amphoras containing water or mixed liquids are rejected; removal, contamination, range loss and engine shutdown stop transfer. Lua regressions cover concurrent users, capacity, contamination, menus and source conservation; native checks cover actual amphora identity, fuel support and fluid writes. Update server and clients, then restart.

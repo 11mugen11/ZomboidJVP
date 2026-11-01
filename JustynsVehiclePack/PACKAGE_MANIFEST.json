@@ -1,13 +1,13 @@
 {
   "mod_id": "EmreAdventureVehiclePack_B42",
-  "version": "1.0.41",
+  "version": "1.0.42",
   "sources": [
     "EmreRE9Motorcycle",
     "lrdisco1",
     "Cessna172",
     "TENERE",
-    "89actytruck (TheSquidd)",
-    "Tank Water 1200 L mesh/texture (DarylMasterGG)"
+    "AutotsarTrailers (iBrRus reupload, Workshop 3402493701)",
+    "tsarslib (Tsar's Common Library, Workshop 3402491515)"
   ],
   "copied_or_merged_files": [
     {
@@ -2518,6 +2518,188 @@
         "TENERE / JustynsVehiclePack adaptation"
       ],
       "sha256": "5cca86b6bf5dc71ca4e9440b352e4c6956cac3c362c26a06020cbaf56365648b"
+    },
+    {
+      "file": "42/media/models_X/vehicles/JVP_TrailerGenerator.fbx",
+      "sources": [
+        "AutotsarTrailers\\common\\media\\models_X\\vehicles\\Trailer_generator.fbx"
+      ],
+      "sha256": "c12cec3dc45a9c202ab2a0c963709a570a2af2b5d5e0b53b05aa18ff3a02c225"
+    },
+    {
+      "file": "42/media/textures/Vehicles/JVP_TrailerGenerator.png",
+      "sources": [
+        "AutotsarTrailers\\common\\media\\textures\\Vehicles\\AragonTexture\\gen_base.png"
+      ],
+      "sha256": "edbacf1914f6f9f7362fafb0f0cee282ffee6b13339c165f300c69968b449fad"
+    },
+    {
+      "file": "42/media/textures/Vehicles/JVP_TrailerGenerator_Rust.png",
+      "sources": [
+        "AutotsarTrailers\\common\\media\\textures\\Vehicles\\AragonTexture\\gen_base_rust.png"
+      ],
+      "sha256": "4ebe5327333e02f5e24418d66cb0e0c3edccdd0fb3d27982e32937544ce14ab3"
+    },
+    {
+      "file": "42/media/textures/Vehicles/JVP_TrailerGenerator_Mask.png",
+      "sources": [
+        "AutotsarTrailers\\common\\media\\textures\\Vehicles\\gen_mask.png"
+      ],
+      "sha256": "d9eccf5e76fce4e7b17a0d526b2f2858d2aac05d501a1f386b39d3f1e2349610"
+    },
+    {
+      "file": "42/media/textures/Vehicles/JVP_TrailerGenerator_Lights.png",
+      "sources": [
+        "AutotsarTrailers\\common\\media\\textures\\Vehicles\\gen_light.png"
+      ],
+      "sha256": "433306c731ad17099981be3738e5a6777ef1bdcf4aae4cb288d76de83f64cd1a"
+    },
+    {
+      "file": "42/media/textures/Shadows/JVP_TrailerGenerator_shadow.png",
+      "sources": [
+        "AutotsarTrailers\\common\\media\\textures\\Shadows\\trailer_gen_shadow.png"
+      ],
+      "sha256": "c9e2eceb5dd0418b223928a52ad2241ebc1a92fe3ce22c2537034c17446ab205"
+    },
+    {
+      "file": "42/media/ui/vehicles/JVP_gen_info.png",
+      "sources": [
+        "AutotsarTrailers\\common\\media\\ui\\vehicles\\vehicle_generator_info.png"
+      ],
+      "sha256": "32384cdec496534125f805851c5ffded77db0437da74a1b107d650f297af2555"
+    },
+    {
+      "file": "42/media/ui/vehicles/JVP_gen_on.png",
+      "sources": [
+        "AutotsarTrailers\\common\\media\\ui\\vehicles\\vehicle_generator_on.png"
+      ],
+      "sha256": "52a925441de8c4ef01e75638c4af5f1c5a6d42b71aa419088c2583cf30748e00"
+    },
+    {
+      "file": "42/media/ui/vehicles/JVP_gen_off.png",
+      "sources": [
+        "AutotsarTrailers\\common\\media\\ui\\vehicles\\vehicle_generator_off.png"
+      ],
+      "sha256": "13b9fadfeb2108eecbe08a8e57dceda6ac12d5b65ab11cfe0480ced361a84506"
+    },
+    {
+      "file": "42/media/ui/vehicles/JVP_gen_plug.png",
+      "sources": [
+        "AutotsarTrailers\\common\\media\\ui\\vehicles\\vehicle_generator_plug.png"
+      ],
+      "sha256": "1103b2e273843cb235954157d59bac292283217f40d6c530bbaa7f9bfdda6c05"
+    },
+    {
+      "file": "42/media/ui/vehicles/JVP_gen_unplug.png",
+      "sources": [
+        "AutotsarTrailers\\common\\media\\ui\\vehicles\\vehicle_generator_unplug.png"
+      ],
+      "sha256": "9661cabe885e9c5bdefa4765d9e273c6b529eabfefabf03f7e76c4bc827d15a3"
+    },
+    {
+      "file": "42/media/scripts/vehicles/vehicle_JVP_TrailerGenerator.txt",
+      "sources": [
+        "AutotsarTrailers\\42.20\\media\\scripts\\vehicles\\trailer_generator.txt + template_earthing.txt; tsarslib\\common\\media\\scripts\\commonlibrary\\templates\\template_batterycharger.txt (adapted)"
+      ],
+      "sha256": "a743a7397c7103b0bbe3c22f2b527a159129c772aa97628723633bc7bf725849"
+    },
+    {
+      "file": "42/media/scripts/vehicles/JVP_TrailerGenerator_items.txt",
+      "sources": [
+        "AutotsarTrailers\\42.20\\media\\scripts\\vehicles\\autotsar_items.txt (adapted)"
+      ],
+      "sha256": "6b904b23a5bfac6966a39049b5f801d1c5466ec0768b4b059a7eeaced0091a1c"
+    },
+    {
+      "file": "42/media/lua/server/JVPGenTrailer/JVPGenTrailer.lua",
+      "sources": [
+        "AutotsarTrailers\\42.20\\media\\lua\\server\\Trailers\\Trailers.lua; tsarslib\\common\\media\\lua\\server\\CommonTemplates\\CommonTemplates.lua (ported)"
+      ],
+      "sha256": "e4b89fa2ba0c6121f2ae9d3de7b183edb44663cc5ed5e6e201dedf04399f0b6d"
+    },
+    {
+      "file": "42/media/lua/server/JVPGenTrailer/JVPGenTrailerCommands.lua",
+      "sources": [
+        "AutotsarTrailers\\42.20\\media\\lua\\server\\Trailers\\TrailerCommands.lua (ported)"
+      ],
+      "sha256": "2ada33d8d0aead200ef39b9e7da877ca98350352e384920b0edfb28bb3e8b306"
+    },
+    {
+      "file": "42/media/lua/shared/TimedActions/JVPISActivateGenTrailer.lua",
+      "sources": [
+        "AutotsarTrailers\\42.20\\media\\lua\\shared\\TimedActions\\ISActivateTrailerGenerator.lua (ported)"
+      ],
+      "sha256": "c30b1d41b7776641e13519321173d7391a43c1f05b3c4c1aff624085e8e2bf45"
+    },
+    {
+      "file": "42/media/lua/shared/TimedActions/JVPISConnectGenTrailer.lua",
+      "sources": [
+        "AutotsarTrailers\\42.20\\media\\lua\\shared\\TimedActions\\ISPlugTrailerGenerator.lua (ported)"
+      ],
+      "sha256": "ec07f19a60d4f1352a3c9ae4dc4a02219eb7f73962d98ac72577ad1d1e4b34ab"
+    },
+    {
+      "file": "42/media/lua/shared/TimedActions/JVPISDisconnectGenTrailer.lua",
+      "sources": [
+        "AutotsarTrailers\\42.20\\media\\lua\\shared\\TimedActions\\ISUnplugTrailerGenerator.lua (ported)"
+      ],
+      "sha256": "c474d814e8d9f43a942a26d11ab7511a918484bd94fd4a9aeb11c05ab38256e8"
+    },
+    {
+      "file": "42/media/lua/shared/TimedActions/JVPISToggleGenTrailerSpotlights.lua",
+      "sources": [
+        "AutotsarTrailers\\42.20\\media\\lua\\shared\\TimedActions\\ISToggleSpotlights.lua (ported)"
+      ],
+      "sha256": "db0423149e2af3e9f83f8f12262a5eb4588ac790d0c818d74d1acba0ef0cf17e"
+    },
+    {
+      "file": "42/media/lua/client/JVPGenTrailer/JVPGenTrailerMenu.lua",
+      "sources": [
+        "AutotsarTrailers\\42.20\\media\\lua\\client\\Trailers\\ISWorldObjectContextMenuForTrailerGenerator.lua + TrailersAttachGuard.lua (ported)"
+      ],
+      "sha256": "3ef76f01997f56d903c402aee4afd2209d73e440d81189206d7ddb9ebe11d8fa"
+    },
+    {
+      "file": "42/media/lua/client/JVPGenTrailer/JVPGenTrailerSound.lua",
+      "sources": [
+        "AutotsarTrailers\\42.20\\media\\lua\\client\\Trailers\\TrailersEngineSound.lua (ported)"
+      ],
+      "sha256": "7fe94316be7307d5096914b4a0cdf84dd185a74f3f847f83a6e2b79f5d721c2c"
+    },
+    {
+      "file": "42/media/lua/shared/JVPGenTrailerSpawn.lua",
+      "sources": [
+        "AutotsarTrailers\\42.20\\media\\lua\\shared\\TrailersSpawnList.lua (adapted)"
+      ],
+      "sha256": "d920f02d4e46699728870fcfc355379ccf95afeff64779761664959738ad287b"
+    },
+    {
+      "file": "42/media/lua/shared/Translate/EN/ContextMenu.json",
+      "sources": [
+        "tsarslib\\common\\media\\lua\\shared\\Translate\\EN\\ContextMenu.json (adapted)"
+      ],
+      "sha256": "639dcf9eb6330c5bfe1856bb5b238d3a9f27270fcf22afe0d8dff567f641dbc7"
+    },
+    {
+      "file": "MOBILE_GENERATOR.txt",
+      "sources": [
+        "JustynsVehiclePack adaptation"
+      ],
+      "sha256": "98be3388f6755c5a3a937b895da31ec1fa682f49735e87e826aa219e16aa39a7"
+    },
+    {
+      "file": "credits/AutotsarTrailers-original-mod.info",
+      "sources": [
+        "AutotsarTrailers\\common\\mod.info"
+      ],
+      "sha256": "5c3c6feaab9baee43430352c63d759a304dfa52e0b58efcf7b78ec24c99c4ae8"
+    },
+    {
+      "file": "credits/tsarslib-original-mod.info",
+      "sources": [
+        "tsarslib\\common\\mod.info"
+      ],
+      "sha256": "e59fcec5e8cda7b9fac98c3bc975c0107c3721e0206c4370d73a019c6799aa8a"
     }
   ],
   "tenere_validation": {
@@ -2929,71 +3111,20 @@
     "remote_transmission": "none",
     "live_two_client_visual_check": "pending"
   },
-  "acty_fuel_truck": {
-    "script": "Base.JVP_ActyFuelTruck",
-    "capacity_litres": 2000,
-    "hose_range_tiles_per_axis": 4,
-    "station_fill_range_tiles_per_axis": 4,
-    "station_fill_action": "Server-authoritative JVPActyFuel session",
-    "litres_per_second": 8,
-    "amphora_support": {
-      "capacity_litres": 300,
-      "empty_or_pure_petrol_only": true,
-      "open_and_closed": true
-    },
+  "mobile_generator_trailer": {
+    "script": "Base.JVP_TrailerGenerator",
+    "items": [
+      "Base.JVP_GenTrailerEarthing",
+      "Base.JVP_GenTrailerPowerUnit"
+    ],
+    "fuel_tank_litres": 20,
+    "battery_charger_slots": 3,
     "dependencies": [],
-    "original_vehicle_preserved": true,
+    "replaces": "Base.JVP_ActyFuelTruck (removed with all assets)",
     "scope": "Local personal integration; asset rights retained by original authors",
     "verification": {
-      "lua_runtime": "Lua 5.1 (Lupa)",
-      "server_regression_tests": [
-        "vehicle transfer and separate engine reserve",
-        "two players share one source without duplication",
-        "target capacity clamp",
-        "empty source cannot use engine tank",
-        "engine off at start",
-        "engine stops mid-transfer",
-        "exact doubled square range",
-        "range revalidated mid-transfer",
-        "different floor denied",
-        "generator real litre capacity and sync",
-        "generator running denied",
-        "generator capacity clamp",
-        "disconnect keepalive timeout",
-        "explicit cancellation",
-        "walking away stops transfer",
-        "invalid truck rejected",
-        "self engine cannot be destination",
-        "receiver engine running denied",
-        "non petrol destination denied",
-        "moving truck denied",
-        "station fills empty bed with engine off",
-        "station fractional capacity conserves integer units",
-        "station concurrent users cannot duplicate last fuel",
-        "station cancellation retains only transferred fuel",
-        "station operator leaves",
-        "station loses power",
-        "station disconnect expires",
-        "full 2000 litre fill takes 250 seconds",
-        "simultaneous loading and dispensing conserves fuel",
-        "empty amphora accepts petrol and syncs",
-        "closed amphora supports petrol",
-        "amphora capacity clamp",
-        "amphora rejects water without consuming fuel",
-        "locked amphora denied",
-        "non amphora fluid object denied",
-        "amphora beyond four tiles denied",
-        "removed amphora stops transfer",
-        "amphora only debits accepted fluid",
-        "two players share remaining amphora capacity",
-        "rain contamination stops amphora pumping"
-      ],
-      "asset_checks": "passed",
-      "client_regressions": "Amphora truck and world menus; contamination rejection; server-owned station action and fuel debit; station-to-bed 4-tile boundary; live mechanics fuel/durability line; server acknowledgement/rejection and timeout",
-      "live_multiplayer_test": "Not run: requires a running server and two game clients",
-      "in_game_render_test": "Not run: offline FBX/texture inspection is separate from the game renderer",
-      "native_server_test": "Passed: isolated Build 42 dedicated server; production fill tick on real Java VehiclePart, retained contentAmount mod data, native amphora transfers",
-      "multiplayer_action_api": "Verified installed LuaTimedActionNew.setCustomRemoteTimedActionSync(boolean) and explicitly enabled it during action creation"
+      "lua_syntax": "Not machine-checked: no Lua runtime available during the port",
+      "in_game_test": "Not run: requires launching Project Zomboid"
     }
   },
   "files": [
@@ -3058,80 +3189,28 @@
       "sha256": "0509e8f1b25d302e238f256bb5e3e13a8b2a354c79ca98352c5f041b79864a98"
     },
     {
+      "file": "42/REAR_CARRIER.txt",
+      "sha256": "aae5b94c97ca6cb28d1644338e1708191e1dc47dad38d3b67da090ccab353b3c"
+    },
+    {
+      "file": "42/SEAT_ALIGNMENT_FIX.txt",
+      "sha256": "ea4c6ba7244a391d8a9ac0b5a101d4ad6eb22a7e7bc0598bc49db58f4dcea222"
+    },
+    {
+      "file": "42/TENERE_FENDER_WHEELS.txt",
+      "sha256": "cb2f7a39a011283e51fb4e4e7c5bc948f4c61cca8aecd373ee3d7cbe149f16de"
+    },
+    {
+      "file": "42/TENERE_FUEL_ECONOMY.txt",
+      "sha256": "bd50d902c3bcda201eeac258fa12cfc62aa80e48f90568a4a30a96ae43a2c80a"
+    },
+    {
+      "file": "42/TENERE_TECH_TITANIUM.txt",
+      "sha256": "47c942b7c54c56a23a4eae51757c7f5c65a641e674e2358da9738d2917368a70"
+    },
+    {
       "file": "42/icon.png",
       "sha256": "2424e2182bbd420dd129710d32c0b3423772eca516b1332db740bd9df135fc96"
-    },
-    {
-      "file": "42/media/actiongroups/c172_keep.txt",
-      "sha256": "6df0934c8e33ccb9310d0b66226de1a6bca15fc536bab9d13666ea16e0ca3c65"
-    },
-    {
-      "file": "42/media/anims_X/Bob/C172_PilotFront.x",
-      "sha256": "e53b44f6b00426a71f7b822edda5052f058000840442794e6df67661926edaf1"
-    },
-    {
-      "file": "42/media/anims_X/Bob/C172_PilotFrontExit.x",
-      "sha256": "dc8968be215536e2c508b497a28ec55499b10cd6465cd4d88c4569eff9ba65c4"
-    },
-    {
-      "file": "42/media/anims_X/Bob/C172_PilotRear.x",
-      "sha256": "361468f1851667320370b29c875901b71c48350f0dbb627733ff0ac207af97bf"
-    },
-    {
-      "file": "42/media/anims_X/Bob/C172_PilotRearExit.x",
-      "sha256": "561dc8549238af26effab108406386ebab5ab73d36703400529cec39ed6f8233"
-    },
-    {
-      "file": "42/media/anims_X/Bob/EMRE_RE9_D_EnterL.fbx",
-      "sha256": "4c844f0a8fb28fb0151d182a00562577b571537255f2e8592b6e286395a0b389"
-    },
-    {
-      "file": "42/media/anims_X/Bob/EMRE_RE9_D_EnterR.fbx",
-      "sha256": "101544a1cb1749dfd089574a9764d0f0174661691b0c3ccece77245cfc0e770c"
-    },
-    {
-      "file": "42/media/anims_X/Bob/EMRE_RE9_D_ExitL.fbx",
-      "sha256": "21bd83e9aa0791fdbcf57851de97c4931938398bbbd40e84174da54ecdc76f32"
-    },
-    {
-      "file": "42/media/anims_X/Bob/EMRE_RE9_D_ExitR.fbx",
-      "sha256": "1c86088cb5997595ab81390e665c23a1359157276cd20ce2c454746bd77b3ba8"
-    },
-    {
-      "file": "42/media/anims_X/Bob/EMRE_RE9_Enter.fbx",
-      "sha256": "8e114e89e0f750a683842255a7b1b4bf3bc786ca065d57e19ecb1fad4e054702"
-    },
-    {
-      "file": "42/media/anims_X/Bob/EMRE_RE9_Handgun_Idle.fbx",
-      "sha256": "14e66d19ae86b3bad1a200fec6b84a40b140bde77e20397a55bb44aa9df35ac9"
-    },
-    {
-      "file": "42/media/anims_X/Bob/EMRE_RE9_Idle.fbx",
-      "sha256": "e94f5b33460b0c79763b7d6bc10d3ca100478a4092c5b5cbcf6f3c6335900a46"
-    },
-    {
-      "file": "42/media/anims_X/Bob/EMRE_RE9_P_EnterL.fbx",
-      "sha256": "24efca61b868b7bd2a113f3e27dd1a7f973aa2bea0a52a2c04f8b27993d2ec12"
-    },
-    {
-      "file": "42/media/anims_X/Bob/EMRE_RE9_P_EnterR.fbx",
-      "sha256": "ce991742d5d8f3ba54d735f890eecc7cdbfeaa207ce0b2fc3a25c4bc55002dc7"
-    },
-    {
-      "file": "42/media/anims_X/Bob/EMRE_RE9_P_ExitL.fbx",
-      "sha256": "332119bf86b7f6c595856503967bec62a9f1a2975c4d1f71091e517d0fcd36d1"
-    },
-    {
-      "file": "42/media/anims_X/Bob/EMRE_RE9_P_ExitR.fbx",
-      "sha256": "f3e1d8f862a9e3154e63ae9f429547d291b021b4d89701c47a62231625150f08"
-    },
-    {
-      "file": "42/media/anims_X/Bob/EMRE_RE9_P_Idle.fbx",
-      "sha256": "777208781a57d857c56a4c4906c724540aff0940de33d70c0b673d74c8c4dcb7"
-    },
-    {
-      "file": "42/media/anims_X/Bob/JVP_Tenere_Idle.fbx",
-      "sha256": "3573e15c995aca8f2eceadfc83b7e97d1a0a9e025faa5913c8c05c6b59f17c9f"
     },
     {
       "file": "42/media/AnimSets/c172_keep.txt",
@@ -3176,14 +3255,6 @@
     {
       "file": "42/media/AnimSets/player-vehicle/actions/AttachItem_HolsterRightRE91.xml",
       "sha256": "74446b0415e084fca808b473c84b3121de0b5cd56d3ad47e95a42e60b6d7397c"
-    },
-    {
-      "file": "42/media/AnimSets/player-vehicle/actions/default-fallbackRE90.xml",
-      "sha256": "6b023447166d4efad571bc08ef0e0402d0085a0b8fd945a12ebdf830e7ceff22"
-    },
-    {
-      "file": "42/media/AnimSets/player-vehicle/actions/default-fallbackRE91.xml",
-      "sha256": "41aec058b38f023b98b2cc1c20c441a4f4f22a9f7be246705e075d08e958bd20"
     },
     {
       "file": "42/media/AnimSets/player-vehicle/actions/DetachItem_BackRE90.xml",
@@ -3242,6 +3313,22 @@
       "sha256": "2ac56424717f741390236cae98c0e6bac7401fa71a47ae69b998416049e3d898"
     },
     {
+      "file": "42/media/AnimSets/player-vehicle/actions/SmokeRE90.xml",
+      "sha256": "115b2c3a9d720e4db478f0e4771a8966d368d5aace67f97b9886b59fcfb4b105"
+    },
+    {
+      "file": "42/media/AnimSets/player-vehicle/actions/SmokeRE91.xml",
+      "sha256": "8b5f6bc3bbbc8d0437f78abd88a61bc3da082de8997abeba6531deea5a804c1b"
+    },
+    {
+      "file": "42/media/AnimSets/player-vehicle/actions/default-fallbackRE90.xml",
+      "sha256": "6b023447166d4efad571bc08ef0e0402d0085a0b8fd945a12ebdf830e7ceff22"
+    },
+    {
+      "file": "42/media/AnimSets/player-vehicle/actions/default-fallbackRE91.xml",
+      "sha256": "41aec058b38f023b98b2cc1c20c441a4f4f22a9f7be246705e075d08e958bd20"
+    },
+    {
       "file": "42/media/AnimSets/player-vehicle/actions/jvp_tenere_AttachItem_BackRE90.xml",
       "sha256": "3f864e077892b03bbf1e17e6355466008b64cfd56160859e645ed5d4bbcbe297"
     },
@@ -3260,10 +3347,6 @@
     {
       "file": "42/media/AnimSets/player-vehicle/actions/jvp_tenere_AttachItem_HolsterRightRE90.xml",
       "sha256": "abfb495fe2c4c049d5ec1195db76213de79465c0c1f547c34ea5f898ef2ecd9a"
-    },
-    {
-      "file": "42/media/AnimSets/player-vehicle/actions/jvp_tenere_default-fallbackRE90.xml",
-      "sha256": "9f143c7fa812756d0fde1a94418c293d478bcfbc73b755d7499d284a94dd1566"
     },
     {
       "file": "42/media/AnimSets/player-vehicle/actions/jvp_tenere_DetachItem_BackRE90.xml",
@@ -3298,12 +3381,8 @@
       "sha256": "5b8bcfc594c1e8f6a20eceb8ecd66fc0954cab0fb44612c61f1c26cde4633dc1"
     },
     {
-      "file": "42/media/AnimSets/player-vehicle/actions/SmokeRE90.xml",
-      "sha256": "115b2c3a9d720e4db478f0e4771a8966d368d5aace67f97b9886b59fcfb4b105"
-    },
-    {
-      "file": "42/media/AnimSets/player-vehicle/actions/SmokeRE91.xml",
-      "sha256": "8b5f6bc3bbbc8d0437f78abd88a61bc3da082de8997abeba6531deea5a804c1b"
+      "file": "42/media/AnimSets/player-vehicle/actions/jvp_tenere_default-fallbackRE90.xml",
+      "sha256": "9f143c7fa812756d0fde1a94418c293d478bcfbc73b755d7499d284a94dd1566"
     },
     {
       "file": "42/media/AnimSets/player-vehicle/aim/emre_re9_0_aim.xml",
@@ -3446,6 +3525,78 @@
       "sha256": "01c4f3732a9105744c15822f1ec0ec2c7a6c8d7496c1424f68042bf995d0740e"
     },
     {
+      "file": "42/media/actiongroups/c172_keep.txt",
+      "sha256": "6df0934c8e33ccb9310d0b66226de1a6bca15fc536bab9d13666ea16e0ca3c65"
+    },
+    {
+      "file": "42/media/anims_X/Bob/C172_PilotFront.x",
+      "sha256": "e53b44f6b00426a71f7b822edda5052f058000840442794e6df67661926edaf1"
+    },
+    {
+      "file": "42/media/anims_X/Bob/C172_PilotFrontExit.x",
+      "sha256": "dc8968be215536e2c508b497a28ec55499b10cd6465cd4d88c4569eff9ba65c4"
+    },
+    {
+      "file": "42/media/anims_X/Bob/C172_PilotRear.x",
+      "sha256": "361468f1851667320370b29c875901b71c48350f0dbb627733ff0ac207af97bf"
+    },
+    {
+      "file": "42/media/anims_X/Bob/C172_PilotRearExit.x",
+      "sha256": "561dc8549238af26effab108406386ebab5ab73d36703400529cec39ed6f8233"
+    },
+    {
+      "file": "42/media/anims_X/Bob/EMRE_RE9_D_EnterL.fbx",
+      "sha256": "4c844f0a8fb28fb0151d182a00562577b571537255f2e8592b6e286395a0b389"
+    },
+    {
+      "file": "42/media/anims_X/Bob/EMRE_RE9_D_EnterR.fbx",
+      "sha256": "101544a1cb1749dfd089574a9764d0f0174661691b0c3ccece77245cfc0e770c"
+    },
+    {
+      "file": "42/media/anims_X/Bob/EMRE_RE9_D_ExitL.fbx",
+      "sha256": "21bd83e9aa0791fdbcf57851de97c4931938398bbbd40e84174da54ecdc76f32"
+    },
+    {
+      "file": "42/media/anims_X/Bob/EMRE_RE9_D_ExitR.fbx",
+      "sha256": "1c86088cb5997595ab81390e665c23a1359157276cd20ce2c454746bd77b3ba8"
+    },
+    {
+      "file": "42/media/anims_X/Bob/EMRE_RE9_Enter.fbx",
+      "sha256": "8e114e89e0f750a683842255a7b1b4bf3bc786ca065d57e19ecb1fad4e054702"
+    },
+    {
+      "file": "42/media/anims_X/Bob/EMRE_RE9_Handgun_Idle.fbx",
+      "sha256": "14e66d19ae86b3bad1a200fec6b84a40b140bde77e20397a55bb44aa9df35ac9"
+    },
+    {
+      "file": "42/media/anims_X/Bob/EMRE_RE9_Idle.fbx",
+      "sha256": "e94f5b33460b0c79763b7d6bc10d3ca100478a4092c5b5cbcf6f3c6335900a46"
+    },
+    {
+      "file": "42/media/anims_X/Bob/EMRE_RE9_P_EnterL.fbx",
+      "sha256": "24efca61b868b7bd2a113f3e27dd1a7f973aa2bea0a52a2c04f8b27993d2ec12"
+    },
+    {
+      "file": "42/media/anims_X/Bob/EMRE_RE9_P_EnterR.fbx",
+      "sha256": "ce991742d5d8f3ba54d735f890eecc7cdbfeaa207ce0b2fc3a25c4bc55002dc7"
+    },
+    {
+      "file": "42/media/anims_X/Bob/EMRE_RE9_P_ExitL.fbx",
+      "sha256": "332119bf86b7f6c595856503967bec62a9f1a2975c4d1f71091e517d0fcd36d1"
+    },
+    {
+      "file": "42/media/anims_X/Bob/EMRE_RE9_P_ExitR.fbx",
+      "sha256": "f3e1d8f862a9e3154e63ae9f429547d291b021b4d89701c47a62231625150f08"
+    },
+    {
+      "file": "42/media/anims_X/Bob/EMRE_RE9_P_Idle.fbx",
+      "sha256": "777208781a57d857c56a4c4906c724540aff0940de33d70c0b673d74c8c4dcb7"
+    },
+    {
+      "file": "42/media/anims_X/Bob/JVP_Tenere_Idle.fbx",
+      "sha256": "3573e15c995aca8f2eceadfc83b7e97d1a0a9e025faa5913c8c05c6b59f17c9f"
+    },
+    {
       "file": "42/media/lua/client/Cessna172/C172AirborneLights.lua",
       "sha256": "bf6e2cd3b49d733406615239fde8cb3f9f0cd901382383e07ed72415fd009477"
     },
@@ -3538,6 +3689,18 @@
       "sha256": "330c3feb1e5510c85a6180d7ba87cae158c8fd44d8aa602f38380acf753560a8"
     },
     {
+      "file": "42/media/lua/client/JVPGenTrailer/JVPGenTrailerMenu.lua",
+      "sha256": "3ef76f01997f56d903c402aee4afd2209d73e440d81189206d7ddb9ebe11d8fa"
+    },
+    {
+      "file": "42/media/lua/client/JVPGenTrailer/JVPGenTrailerSound.lua",
+      "sha256": "7fe94316be7307d5096914b4a0cdf84dd185a74f3f847f83a6e2b79f5d721c2c"
+    },
+    {
+      "file": "42/media/lua/client/Vehicles/ISUI/emre_re9_overlay.lua",
+      "sha256": "1970db9f75340b6ceeeece1c9d399de6cce7d5422d0e4073b267e02c5b063639"
+    },
+    {
       "file": "42/media/lua/client/emre_re9_audio.lua",
       "sha256": "0e61a405047a4e7729468b70846676a949c8b8f3f872ab7222f37947d27f0421"
     },
@@ -3570,20 +3733,12 @@
       "sha256": "3e2472ec4ed3c582398b383035cbe842fbdfe80b3ea774c1bd3dac6e9f9b43e9"
     },
     {
-      "file": "42/media/lua/client/JVPActyFuelClient.lua",
-      "sha256": "a4db8a6795b15ea22118e32722e1332eb88d85d66ed593e02c4e95638f8e9fb5"
-    },
-    {
       "file": "42/media/lua/client/lrdisco1.lua",
       "sha256": "5a6c3bb404be73d3366ae6feb8e531c61de00f20b3263da5dc076c9e8cadfc38"
     },
     {
       "file": "42/media/lua/client/lrdisco1_window_skin.lua",
       "sha256": "f1af6a88ab1829ed9b837e4413d42c193ddd0eefd1c3e42f9630cdde764c6b8b"
-    },
-    {
-      "file": "42/media/lua/client/Vehicles/ISUI/emre_re9_overlay.lua",
-      "sha256": "1970db9f75340b6ceeeece1c9d399de6cce7d5422d0e4073b267e02c5b063639"
     },
     {
       "file": "42/media/lua/server/Aviation/AviationDistributions.lua",
@@ -3622,24 +3777,20 @@
       "sha256": "da40c793eeec819f58fbd8b9a818114856498612b0c3f87ce289510072a8da99"
     },
     {
-      "file": "42/media/lua/server/emre_re9_carrier_server.lua",
-      "sha256": "488de333a3c5fcef00a0aaadb18e80c22b3880ae0e2af8d158dd4d3fe33741ff"
-    },
-    {
       "file": "42/media/lua/server/Items/emre_re9_tire_loot.lua",
       "sha256": "374d842937e8846296be7ccf669904149b81fbdf6ac2fbd054156ac20167140b"
     },
     {
-      "file": "42/media/lua/server/JVPActyFuelServer.lua",
-      "sha256": "7d392c5f47f312bae8257a79a77bf106f920d286d62f7bb8a267a0976c303814"
+      "file": "42/media/lua/server/JVPGenTrailer/JVPGenTrailer.lua",
+      "sha256": "e4b89fa2ba0c6121f2ae9d3de7b183edb44663cc5ed5e6e201dedf04399f0b6d"
+    },
+    {
+      "file": "42/media/lua/server/JVPGenTrailer/JVPGenTrailerCommands.lua",
+      "sha256": "2ada33d8d0aead200ef39b9e7da877ca98350352e384920b0edfb28bb3e8b306"
     },
     {
       "file": "42/media/lua/server/Vehicles/emre_re9_loot.lua",
       "sha256": "2a37a18302f58da4d1a97f310bf20d9d159e9095d49ffe6bbd97f268946feab9"
-    },
-    {
-      "file": "42/media/lua/server/Vehicles/JVPActyFuelDistribution.lua",
-      "sha256": "eb7b4d21d892715dcbff89d8bad91d88235a4a79b4a5aeae167ec6772490876b"
     },
     {
       "file": "42/media/lua/server/Vehicles/lrdisco1.lua",
@@ -3648,6 +3799,10 @@
     {
       "file": "42/media/lua/server/Vehicles/lrdisco1camel_storage.lua",
       "sha256": "4e0e494d441856586552b85a91bddcb091871fce187f6144e4e507a72b6314c4"
+    },
+    {
+      "file": "42/media/lua/server/emre_re9_carrier_server.lua",
+      "sha256": "488de333a3c5fcef00a0aaadb18e80c22b3880ae0e2af8d158dd4d3fe33741ff"
     },
     {
       "file": "42/media/lua/shared/Aviation/AviationBookXP.lua",
@@ -3688,6 +3843,66 @@
     {
       "file": "42/media/lua/shared/Cessna172/C172Variants.lua",
       "sha256": "93e03d30d4a0828af91700da044da329d0c3234abc284da22301ddd93a14d5d5"
+    },
+    {
+      "file": "42/media/lua/shared/JVPGenTrailerSpawn.lua",
+      "sha256": "d920f02d4e46699728870fcfc355379ccf95afeff64779761664959738ad287b"
+    },
+    {
+      "file": "42/media/lua/shared/TimedActions/JVPISActivateGenTrailer.lua",
+      "sha256": "c30b1d41b7776641e13519321173d7391a43c1f05b3c4c1aff624085e8e2bf45"
+    },
+    {
+      "file": "42/media/lua/shared/TimedActions/JVPISConnectGenTrailer.lua",
+      "sha256": "ec07f19a60d4f1352a3c9ae4dc4a02219eb7f73962d98ac72577ad1d1e4b34ab"
+    },
+    {
+      "file": "42/media/lua/shared/TimedActions/JVPISDisconnectGenTrailer.lua",
+      "sha256": "c474d814e8d9f43a942a26d11ab7511a918484bd94fd4a9aeb11c05ab38256e8"
+    },
+    {
+      "file": "42/media/lua/shared/TimedActions/JVPISToggleGenTrailerSpotlights.lua",
+      "sha256": "db0423149e2af3e9f83f8f12262a5eb4588ac790d0c818d74d1acba0ef0cf17e"
+    },
+    {
+      "file": "42/media/lua/shared/Translate/EN/ContextMenu.json",
+      "sha256": "639dcf9eb6330c5bfe1856bb5b238d3a9f27270fcf22afe0d8dff567f641dbc7"
+    },
+    {
+      "file": "42/media/lua/shared/Translate/EN/IG_UI.json",
+      "sha256": "1b315f60d3ed98a62d39b7c8bf26aa049b701d0d59a5997940c744567bee5d1d"
+    },
+    {
+      "file": "42/media/lua/shared/Translate/EN/ItemName.json",
+      "sha256": "8a3b0a8d8f2e0a82b19f17e0fc2d1d6182839b4802f337afe39c6320ededf919"
+    },
+    {
+      "file": "42/media/lua/shared/Translate/EN/Sandbox.json",
+      "sha256": "5fb5d82ea8ec664d74ab8005759a146434c418ef1f299b808fdd4c07840fc1ad"
+    },
+    {
+      "file": "42/media/lua/shared/Translate/TR/IG_UI.json",
+      "sha256": "31d6df14619c531736b52145a64e898dec6f326eab2a9eaf9f16ea28e8046783"
+    },
+    {
+      "file": "42/media/lua/shared/Translate/TR/IG_UI_TR.txt",
+      "sha256": "f018d19ffc8e94352db2d1942d2fa43edb342a179618c04127f0088c56f2e31f"
+    },
+    {
+      "file": "42/media/lua/shared/Translate/TR/ItemName.json",
+      "sha256": "6ca65b8f2c115e3c08db3e1e71c1b83fd901eccb35dff48451b7d599828a9fc0"
+    },
+    {
+      "file": "42/media/lua/shared/Translate/TR/ItemName_TR.txt",
+      "sha256": "59b28f3f87618b6e1d968a2d590e4395587cc77128f7bd1a2010e849ac194c30"
+    },
+    {
+      "file": "42/media/lua/shared/Translate/TR/Sandbox.json",
+      "sha256": "29023b2397c83388912827f8d957bc0c6100d1b170b5546b4a67e1c7b4729858"
+    },
+    {
+      "file": "42/media/lua/shared/Translate/TR/Sandbox_TR.txt",
+      "sha256": "b1da05202fa151da9f15df66b03333107a3d4c80d4e1ba206218e0bcd07cfad6"
     },
     {
       "file": "42/media/lua/shared/emre_re9_bikes.lua",
@@ -3734,56 +3949,16 @@
       "sha256": "0a00417672959cc3e3240dd29a7c809f21b13f7015793280bb9cb7084d89f9ac"
     },
     {
-      "file": "42/media/lua/shared/JVPActyFuel.lua",
-      "sha256": "d78fed31b20c7535be78939a16de6fcaf3a7cd0d10de265417703cea2e466b35"
-    },
-    {
-      "file": "42/media/lua/shared/JVPActyFuelSpawn.lua",
-      "sha256": "3bb0a1bb19e178c9a79e2f90967b6ffe9d3ec4d38298cacfaed6fbb2a79ce201"
+      "file": "42/media/lua/shared/lrdisco1SpawnList.lua",
+      "sha256": "5210c38960a9fd829fc81091d12eb672fa4a71b352e3cd8cc90ab036404504b5"
     },
     {
       "file": "42/media/lua/shared/lrdisco1_interior.lua",
       "sha256": "87652885c5720397b459cb25ae0f194a74069cb57ac1bb389f5a12c240eb0c15"
     },
     {
-      "file": "42/media/lua/shared/lrdisco1SpawnList.lua",
-      "sha256": "5210c38960a9fd829fc81091d12eb672fa4a71b352e3cd8cc90ab036404504b5"
-    },
-    {
-      "file": "42/media/lua/shared/Translate/EN/IG_UI.json",
-      "sha256": "a1864730f01bb602ffa03976c907306f73b9d0e1a63069c337f7fafbb7a15ad4"
-    },
-    {
-      "file": "42/media/lua/shared/Translate/EN/ItemName.json",
-      "sha256": "c5ef461a5c48af1b37c09f831da2d3983d8b82f7d7eeaf6f544eb124984eb122"
-    },
-    {
-      "file": "42/media/lua/shared/Translate/EN/Sandbox.json",
-      "sha256": "5fb5d82ea8ec664d74ab8005759a146434c418ef1f299b808fdd4c07840fc1ad"
-    },
-    {
-      "file": "42/media/lua/shared/Translate/TR/IG_UI.json",
-      "sha256": "31d6df14619c531736b52145a64e898dec6f326eab2a9eaf9f16ea28e8046783"
-    },
-    {
-      "file": "42/media/lua/shared/Translate/TR/IG_UI_TR.txt",
-      "sha256": "f018d19ffc8e94352db2d1942d2fa43edb342a179618c04127f0088c56f2e31f"
-    },
-    {
-      "file": "42/media/lua/shared/Translate/TR/ItemName.json",
-      "sha256": "6ca65b8f2c115e3c08db3e1e71c1b83fd901eccb35dff48451b7d599828a9fc0"
-    },
-    {
-      "file": "42/media/lua/shared/Translate/TR/ItemName_TR.txt",
-      "sha256": "59b28f3f87618b6e1d968a2d590e4395587cc77128f7bd1a2010e849ac194c30"
-    },
-    {
-      "file": "42/media/lua/shared/Translate/TR/Sandbox.json",
-      "sha256": "29023b2397c83388912827f8d957bc0c6100d1b170b5546b4a67e1c7b4729858"
-    },
-    {
-      "file": "42/media/lua/shared/Translate/TR/Sandbox_TR.txt",
-      "sha256": "b1da05202fa151da9f15df66b03333107a3d4c80d4e1ba206218e0bcd07cfad6"
+      "file": "42/media/models_X/vehicles/JVP_TrailerGenerator.fbx",
+      "sha256": "c12cec3dc45a9c202ab2a0c963709a570a2af2b5d5e0b53b05aa18ff3a02c225"
     },
     {
       "file": "42/media/models_X/vehicles/emre_re9/EMRE_RE9Body.fbx",
@@ -3820,18 +3995,6 @@
     {
       "file": "42/media/models_X/vehicles/emre_re9/EMRE_RE9TouringCases.fbx",
       "sha256": "b760542ef24afc9d0627e730db9326995bf02202e4c8e4b2f7adee5f9a49eefc"
-    },
-    {
-      "file": "42/media/models_X/vehicles/JVP_Acty_base.fbx",
-      "sha256": "7f60d5c8b5b163ba79b431b1d4a7e801799ccd9d000852f7627eb8b2270ef63b"
-    },
-    {
-      "file": "42/media/models_X/vehicles/JVP_Acty_parts.fbx",
-      "sha256": "8d86f54a5babae1f2bb714c85d8ac1cd928b90dd0a8257aca29781353108250d"
-    },
-    {
-      "file": "42/media/models_X/vehicles/JVP_ActyBedTank.fbx",
-      "sha256": "e6448d08dd2cb5eb54b405966dbaeb1950e5a3de3c6584b4f5253a681ceef92d"
     },
     {
       "file": "42/media/models_X/vehicles/tenere/JVP_TenereBody.fbx",
@@ -4006,24 +4169,12 @@
       "sha256": "0f8c02526302a345907ab073a51762c234af4a0b536128b340e875307a53ae71"
     },
     {
+      "file": "42/media/scripts/vehicles/JVP_TrailerGenerator_items.txt",
+      "sha256": "6b904b23a5bfac6966a39049b5f801d1c5466ec0768b4b059a7eeaced0091a1c"
+    },
+    {
       "file": "42/media/scripts/vehicles/emre_re9_vehicle.txt",
       "sha256": "40bba0ecbcdfe8f97688a962924e6d69ba78184f4db743e1094756086c1c6150"
-    },
-    {
-      "file": "42/media/scripts/vehicles/JVP_Acty_items.txt",
-      "sha256": "bac2b88ebb06bf22fc760a90513273c94173715ae05d67b9fbb42c022f81ee8f"
-    },
-    {
-      "file": "42/media/scripts/vehicles/JVP_Acty_models.txt",
-      "sha256": "ad88fc3c60d2f90a42a2defdb748f66441a5bbc5de3c4704d705867b2d97bed1"
-    },
-    {
-      "file": "42/media/scripts/vehicles/jvp_acty_tank_model.txt",
-      "sha256": "616c5b1098f9a8c267d558557fcd8ec1569005fc71f1151f7a3ac1746f723caf"
-    },
-    {
-      "file": "42/media/scripts/vehicles/JVP_Acty_vehiclesfixing.txt",
-      "sha256": "6bbf699675220eb7b6b57badd4d8f999fd6f7dc6d44ffe894e4f4b82fc1c1cef"
     },
     {
       "file": "42/media/scripts/vehicles/jvp_lrdisco1_interior_models.txt",
@@ -4046,12 +4197,8 @@
       "sha256": "71055fc4a5a8ba19dcca26527e058a01d74c231646d371116c8891c9066d4f0a"
     },
     {
-      "file": "42/media/scripts/vehicles/template_JVP_Acty_JVP_ActyAddons.txt",
-      "sha256": "eaed5cc741ae93049e8a313d190e6cfef71d4d4d030de08736187ef946f08c28"
-    },
-    {
-      "file": "42/media/scripts/vehicles/template_JVP_Acty_seats.txt",
-      "sha256": "5f38b554daa165166f775a58de818da5918bd6b7036a4d4c063a2f02bae223d4"
+      "file": "42/media/scripts/vehicles/vehicle_JVP_TrailerGenerator.txt",
+      "sha256": "a743a7397c7103b0bbe3c22f2b527a159129c772aa97628723633bc7bf725849"
     },
     {
       "file": "42/media/scripts/vehicles/vehicle_cessna172.txt",
@@ -4060,10 +4207,6 @@
     {
       "file": "42/media/scripts/vehicles/vehicle_cessna172_colors.txt",
       "sha256": "29e095b89aaab68ab122c1f202227f824b8d24ca2135ea66bdebb2e821c1d66b"
-    },
-    {
-      "file": "42/media/scripts/vehicles/vehicle_JVP_Acty.txt",
-      "sha256": "defb9558de93af550110b4639aa51334f2c26a38f430d0aeea1fc701f1a7c134"
     },
     {
       "file": "42/media/shaders/Cessna172_nav.frag",
@@ -4186,44 +4329,8 @@
       "sha256": "d104673befd78481a68b7a2891a312c255d89e59c769d5c9a9367eafce9d50dd"
     },
     {
-      "file": "42/media/textures/Item_JVP_Acty_bumper.png",
-      "sha256": "620dbee8854dd929aae6230017bbe436051a36cb33f8f7d71b572230dfc91577"
-    },
-    {
-      "file": "42/media/textures/Item_JVP_Acty_doorglass.png",
-      "sha256": "c9e7afc046696fd7dc8f7f1831b3e28e823cdc3ef483df8b3599f1507fe18d85"
-    },
-    {
-      "file": "42/media/textures/Item_JVP_Acty_frontdoor.png",
-      "sha256": "8eff812417d86bc52a8758d4497ca66617526c17f879cf746575b7cab737cb0f"
-    },
-    {
-      "file": "42/media/textures/Item_JVP_Acty_frontdoorleft.png",
-      "sha256": "8eff812417d86bc52a8758d4497ca66617526c17f879cf746575b7cab737cb0f"
-    },
-    {
-      "file": "42/media/textures/Item_JVP_Acty_frontdoorright.png",
-      "sha256": "3705b554112c4ca05441da88e429ee277f8ba2fe62736009a918cc3052db7587"
-    },
-    {
-      "file": "42/media/textures/Item_JVP_Acty_gastank.png",
-      "sha256": "0859725c4399dd1db0a3d6ad5e143174c7e6c4a242f68fd19b631236b0bad98b"
-    },
-    {
-      "file": "42/media/textures/Item_JVP_Acty_hood.png",
-      "sha256": "d7078f4479261ca995675252d7a4166d7547608f0b88b63164d78a125acc8c5b"
-    },
-    {
-      "file": "42/media/textures/Item_JVP_Acty_seat.png",
-      "sha256": "a052a703d5135f4624d43be3eecf3b23a434cec687771bcc9aad42f83b4190eb"
-    },
-    {
-      "file": "42/media/textures/Item_JVP_Acty_windowfront.png",
-      "sha256": "4ad47181c720d91a084890dcb33e5a4e8a69341060871b45e7106c9f442a9b56"
-    },
-    {
-      "file": "42/media/textures/Item_JVP_Acty_windowrear.png",
-      "sha256": "6b95f22622a4baa86748ce48ef2b6897edbafdea3b5f1c4e5c22609cc40bcfc1"
+      "file": "42/media/textures/Shadows/JVP_TrailerGenerator_shadow.png",
+      "sha256": "c9e2eceb5dd0418b223928a52ad2241ebc1a92fe3ce22c2537034c17446ab205"
     },
     {
       "file": "42/media/textures/Vehicles/EMRE_RE9.png",
@@ -4246,90 +4353,6 @@
       "sha256": "52e2a18dfb86354b20c55eb09d461f5fb4f175e578812f0bd2ea951b2ede54fa"
     },
     {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Attachments.png",
-      "sha256": "073dea39ec4ff7ae42fa706c168be5833b211edb4e175140355790192e9eaa41"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Blood1.png",
-      "sha256": "f66b997644528b0cef26d6a68dc0409f6d956275e986c346e3b6439d94fd5410"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Blood2.png",
-      "sha256": "5ab74f081d8a1315f76b9ce8bcafed1ba0d8763b5336ea94d4fbf6b540c3b726"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Damage1.png",
-      "sha256": "5916a7e652961693ffe5a8a8f10d330071d71bfe3bcbc32a1de813728b31cb83"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Damage2.png",
-      "sha256": "b1c97529dcbcd7ca5f64ca26fde2e8197f03704971749785bd93315c7479a328"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Interior.png",
-      "sha256": "613c6dbbea6aa7041b1adf5f44b868a8419e84c415bfae105865f2f23934f837"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Lights.png",
-      "sha256": "d60dd27a6c9d5fd0973c45c8c034c20c3dd77a78b55850b11d560e94da2527a1"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Mask.png",
-      "sha256": "ec8d9292b1e091158e0e0e9c966d4b749ab567bbf9ccb2d5765b8cd2135e21fe"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Rust.png",
-      "sha256": "a8e7bb0a2179a82922b98137c9e89562c8d09ecb7cc46253b4d2e802d0087e20"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Shell.png",
-      "sha256": "82d2a1a5e12a31f50b4b2839fa3bd2db2fcdf00d77c2f11f22dd25fc37ee15bc"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Shell_bayblue.png",
-      "sha256": "de4f17b2ca3c30a51285202327412b3898fdd71f622e39437a6ab71c98b6ef04"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Shell_blue.png",
-      "sha256": "a17e30dcd47047a7207af5a018a7f81f75dcdffd7b177d1fa0b2a0fb49ab2f47"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Shell_fadedblue.png",
-      "sha256": "45c4bb1e4309dcc70b91ecf7a6fbc44b05afe3e15d228735ff28c92a80a08741"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Shell_fadedtan.png",
-      "sha256": "880c471d18578eff484f7f910105d1fc2c1ea57269cd3020a578a93e9dfe2c5d"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Shell_nighthawk.png",
-      "sha256": "8388f2c27ac086e524c63e08c43dc4de2e51e14111ae68e5e4ef0f7de8c37707"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Shell_olive.png",
-      "sha256": "841692af2adbca3336242af5eadff66640dc8c6caa31d50a39d7b5aeb3727784"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Shell_red.png",
-      "sha256": "a5b713435a1fd9006699ecc0b62571a08dc1da949cc716b26a823f8d3f786500"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Shell_silver.png",
-      "sha256": "db14f7c23783d82b9c19dcad7b43dac8e7652910c4734ee5c4fc745866e5621f"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Shell_taffetawhite.png",
-      "sha256": "af0fe47b478fec67fa9b0d1b0864f04aa1d6d7d1240a670c9d346d532e0facb8"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_Acty_Shell_yellow.png",
-      "sha256": "0d8e2c0ffaf1eb62f055384818fe0b6805e0b6ab5fd8aeabcc164bea0742545a"
-    },
-    {
-      "file": "42/media/textures/Vehicles/JVP_ActyBedTank.png",
-      "sha256": "b39042818432bb88ec0e5ef73a6043ea1987c76f805fd3da0c1721232349889b"
-    },
-    {
       "file": "42/media/textures/Vehicles/JVP_Tenere.png",
       "sha256": "b8dfc270e79ec699d725ea6888c49cbc9dee7082c727822c75eca407504c93ed"
     },
@@ -4346,8 +4369,92 @@
       "sha256": "7b50e7a7ca9865714e493942f89d8674a6b2088f2574560ab131bf16fe0ccca7"
     },
     {
+      "file": "42/media/textures/Vehicles/JVP_TrailerGenerator.png",
+      "sha256": "edbacf1914f6f9f7362fafb0f0cee282ffee6b13339c165f300c69968b449fad"
+    },
+    {
+      "file": "42/media/textures/Vehicles/JVP_TrailerGenerator_Lights.png",
+      "sha256": "433306c731ad17099981be3738e5a6777ef1bdcf4aae4cb288d76de83f64cd1a"
+    },
+    {
+      "file": "42/media/textures/Vehicles/JVP_TrailerGenerator_Mask.png",
+      "sha256": "d9eccf5e76fce4e7b17a0d526b2f2858d2aac05d501a1f386b39d3f1e2349610"
+    },
+    {
+      "file": "42/media/textures/Vehicles/JVP_TrailerGenerator_Rust.png",
+      "sha256": "4ebe5327333e02f5e24418d66cb0e0c3edccdd0fb3d27982e32937544ce14ab3"
+    },
+    {
+      "file": "42/media/ui/vehicles/JVP_gen_info.png",
+      "sha256": "32384cdec496534125f805851c5ffded77db0437da74a1b107d650f297af2555"
+    },
+    {
+      "file": "42/media/ui/vehicles/JVP_gen_off.png",
+      "sha256": "13b9fadfeb2108eecbe08a8e57dceda6ac12d5b65ab11cfe0480ced361a84506"
+    },
+    {
+      "file": "42/media/ui/vehicles/JVP_gen_on.png",
+      "sha256": "52a925441de8c4ef01e75638c4af5f1c5a6d42b71aa419088c2583cf30748e00"
+    },
+    {
+      "file": "42/media/ui/vehicles/JVP_gen_plug.png",
+      "sha256": "1103b2e273843cb235954157d59bac292283217f40d6c530bbaa7f9bfdda6c05"
+    },
+    {
+      "file": "42/media/ui/vehicles/JVP_gen_unplug.png",
+      "sha256": "9661cabe885e9c5bdefa4765d9e273c6b529eabfefabf03f7e76c4bc827d15a3"
+    },
+    {
       "file": "42/media/ui/vehicles/c172_land.png",
       "sha256": "903ca2bfcf5193458101b7b2f910f3d5599fed0af14e25e188d9b91a6b7e8de3"
+    },
+    {
+      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_base.png",
+      "sha256": "62d01edca9d0944a58bd09b13ab31c647e941c9ffdd059c3f1c4c9df78365ce2"
+    },
+    {
+      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_battery.png",
+      "sha256": "afc92724474030647abf5c6e2ce81ec0e9833d35b271c2fb3fef5d7a121f1846"
+    },
+    {
+      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_brake_front_left.png",
+      "sha256": "ed7658546373a644a44fcda94c37402951d66c4bd1f2dc301595ad5eeb458a1d"
+    },
+    {
+      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_brake_rear_right.png",
+      "sha256": "4e0685c74e3bd4da290019fd1675fb2982575bbd648bfed355217f6def302eda"
+    },
+    {
+      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_engine.png",
+      "sha256": "cd1cd0be08059d1efeeb4248297b227a89e5c50fed63b7b642c904f4c75d966f"
+    },
+    {
+      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_gastank.png",
+      "sha256": "0b4eaa3620132aff346db93fd7bf0ac90116000bbcaa1e8babd4040d8fd5e482"
+    },
+    {
+      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_headlight_left.png",
+      "sha256": "8b43fa910291deebdfc1d2eecc2318656595213cfd074bbfd7a0ec28e75b0f0d"
+    },
+    {
+      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_muffler.png",
+      "sha256": "9364dc91dcc2b841a093e2419db92da81669ff85588a557b7b1f5ebce6054e58"
+    },
+    {
+      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_suspension_front_left.png",
+      "sha256": "e40ea66cd9f0a4db33c64ed6f4eb1d9c13f0cdb3d3109320d01658d060f0ba7a"
+    },
+    {
+      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_suspension_rear_right.png",
+      "sha256": "435f7eea368421ab64a5c4eb71cdd4c31d4f1e64f96230d7f2147aaa42ee33e2"
+    },
+    {
+      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_wheel_moto_front.png",
+      "sha256": "de5ab0f1fbf8a394812b94ac0c695047f84128143d16e34415d6d4c2348a36cc"
+    },
+    {
+      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_wheel_moto_rear.png",
+      "sha256": "177cd9d7d167e5b6fe0f77ec7cf609bcb4f2f3dcb4399962d1a377742d193da3"
     },
     {
       "file": "42/media/ui/vehicles/mechanic overlay/c172_aileron_left.png",
@@ -4494,172 +4601,8 @@
       "sha256": "85f5f27e659a0e94dc415d6f8784e275b4871e1d06c058df2e0c809a56725711"
     },
     {
-      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_base.png",
-      "sha256": "62d01edca9d0944a58bd09b13ab31c647e941c9ffdd059c3f1c4c9df78365ce2"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_battery.png",
-      "sha256": "afc92724474030647abf5c6e2ce81ec0e9833d35b271c2fb3fef5d7a121f1846"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_brake_front_left.png",
-      "sha256": "ed7658546373a644a44fcda94c37402951d66c4bd1f2dc301595ad5eeb458a1d"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_brake_rear_right.png",
-      "sha256": "4e0685c74e3bd4da290019fd1675fb2982575bbd648bfed355217f6def302eda"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_engine.png",
-      "sha256": "cd1cd0be08059d1efeeb4248297b227a89e5c50fed63b7b642c904f4c75d966f"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_gastank.png",
-      "sha256": "0b4eaa3620132aff346db93fd7bf0ac90116000bbcaa1e8babd4040d8fd5e482"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_headlight_left.png",
-      "sha256": "8b43fa910291deebdfc1d2eecc2318656595213cfd074bbfd7a0ec28e75b0f0d"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_muffler.png",
-      "sha256": "9364dc91dcc2b841a093e2419db92da81669ff85588a557b7b1f5ebce6054e58"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_suspension_front_left.png",
-      "sha256": "e40ea66cd9f0a4db33c64ed6f4eb1d9c13f0cdb3d3109320d01658d060f0ba7a"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_suspension_rear_right.png",
-      "sha256": "435f7eea368421ab64a5c4eb71cdd4c31d4f1e64f96230d7f2147aaa42ee33e2"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_wheel_moto_front.png",
-      "sha256": "de5ab0f1fbf8a394812b94ac0c695047f84128143d16e34415d6d4c2348a36cc"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/EMRE_RE9_wheel_moto_rear.png",
-      "sha256": "177cd9d7d167e5b6fe0f77ec7cf609bcb4f2f3dcb4399962d1a377742d193da3"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_base.png",
-      "sha256": "bdacc367a2f36105000d6ae18feca90e940eb9c1fc2dd21ebdfcb031f7457fdb"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_battery.png",
-      "sha256": "cdfb710bf8c784a52e408bced4be988340b867df214270495e4ff911cf2cbf19"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_bed.png",
-      "sha256": "f3d2dd1568af774ffb8a98b8ecd148577ecbab150b61d28663beeea97d9da034"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_brake_front_left.png",
-      "sha256": "13ef12a19346103abb21dcaffe364132367b9e667388b0cb36904ed45121958b"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_brake_front_right.png",
-      "sha256": "f57c7370970a54bc4e450ee3f62daf137be3036aed22d8c1e179e8c6e7e76c96"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_brake_rear_left.png",
-      "sha256": "ff6f81593daf9bfe91d71461d2fea26c6c6476db91e87c10d399f0a6afb45c78"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_brake_rear_right.png",
-      "sha256": "d42de1d8d964ec9fb7e790a9d6b09f80eb9e55ca38f2cd0329b20fd4acc4df4c"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_bumper.png",
-      "sha256": "31041e219598720623bc1a6234dd64b31f48d295fe5f171c4efd231e9e4fbec8"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_door_front_left.png",
-      "sha256": "94122a42d28140bfb1bd6d22828a3493c7ccb9ce32900e39b0d20c4c74c76936"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_door_front_right.png",
-      "sha256": "5f49af38e6d8ed250da984aa7e13da68e2671cfe9271ab70d9f7c062c7825ae5"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_engine.png",
-      "sha256": "043b74424b99f207cc0850ca2b7928c7dbe81f6415d5a786cd5f845becae7087"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_gastank.png",
-      "sha256": "5c56d4ce20c3144cd6dbec6a249e886a2d5456b5607e444efdfc5dc5b251da2f"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_hood.png",
-      "sha256": "cb7ff143b8536e9dcf75393f6f4da5663cbe6e409dbf2b76bc833f9161171fb7"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_muffler.png",
-      "sha256": "5b883d2e32073eb1908e4e750dd33ec0e8ff4cf3a2ae4e60f455bc41cceefcb0"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_spare.png",
-      "sha256": "469d3066c45d250c9b46f343a8ea522a6ab61310d9124ce253396ddd0ac5fc33"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_suspension_front_left.png",
-      "sha256": "2844d8ee5afac199c0418eba5bdc121e0b223c7e95920dce6947b24fce6ab3f1"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_suspension_front_right.png",
-      "sha256": "e2340089aeab7f1b36a76e82cba80118c330f73832af32c293285faed41cee8d"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_suspension_rear_left.png",
-      "sha256": "3fcae8ce9f43ee676d0848414a9593263a92368a6425b2195f0bf553707b36c2"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_suspension_rear_right.png",
-      "sha256": "ba6d0cbecbfb5e2ae6e62c65eef72e530ad8c3405848b38fd717ddc5eacc9d8f"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_trunk.png",
-      "sha256": "d288ffdc97f6e855b3e4dbaef21a79b8056bc4ade95a6b465291159d8fc79936"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_wheel_front_left.png",
-      "sha256": "fd6d5b27d21dc36bbb5c579229895d818d2ffe919b01203539b5aadb8167d7ae"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_wheel_front_right.png",
-      "sha256": "6718d8229de3f47602386ae2d170d1ac45c455da25b1123d14cff7d600495736"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_wheel_rear_left.png",
-      "sha256": "33672f3c9c234e6c67cedbd48be2148767eabd9a9f24f71d53036ccaa04b8148"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_wheel_rear_right.png",
-      "sha256": "7e2b666ffacedc5ab6e9cd8f3e7044ce885bfe60df8a621f191feec85d8793a1"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_window_front.png",
-      "sha256": "de518ec7f9288f1aed17ecbae77ffc260bc9530aaa76789412707dba8017dad1"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_window_front_left.png",
-      "sha256": "f9564542ddbda8f07670eb32f98a4e5d3cd8e27bd60e487843a99775e3268d24"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_window_front_right.png",
-      "sha256": "ea8da9ec759a16eda0a288292e6bc336e3a7a7fe2a58b28efddb680735daaffc"
-    },
-    {
-      "file": "42/media/ui/vehicles/mechanic overlay/JVP_Acty_window_rear.png",
-      "sha256": "bc6e20163fe725474f270281bc7ccc9db451d680efa88de3c30e462094b418bd"
-    },
-    {
       "file": "42/media/ui/vehicles/seatui/EMRE_RE9_base_small.png",
       "sha256": "4459c7934eb40198d193ba8026ba51eb3abb2a9768f427927620b134642d8f02"
-    },
-    {
-      "file": "42/media/ui/vehicles/seatui/JVP_Acty_base_small.png",
-      "sha256": "11cf664d1d2448c00f94f1bf696f531df7cd8a20958762dce5bae64e0c9424b8"
     },
     {
       "file": "42/media/ui/vehicles/seatui/JVP_Tenere_base_small.png",
@@ -4667,43 +4610,71 @@
     },
     {
       "file": "42/mod.info",
-      "sha256": "bc78e1a06303c330bcea3a9e6d20930d790d7702ff7cd4c569fd00b8d224d137"
+      "sha256": "237f57ec971f7f2e1fedd4f3855355e8a73b44bd1f681600cb4854726f9e00bf"
     },
     {
       "file": "42/poster.png",
       "sha256": "5cca86b6bf5dc71ca4e9440b352e4c6956cac3c362c26a06020cbaf56365648b"
     },
     {
-      "file": "42/REAR_CARRIER.txt",
-      "sha256": "aae5b94c97ca6cb28d1644338e1708191e1dc47dad38d3b67da090ccab353b3c"
+      "file": "CREDITS.txt",
+      "sha256": "2c67dc2eb81c391b0dc11ebfdbf6cb42226654347a45f426a490e418f6dab6a2"
     },
     {
-      "file": "42/SEAT_ALIGNMENT_FIX.txt",
-      "sha256": "ea4c6ba7244a391d8a9ac0b5a101d4ad6eb22a7e7bc0598bc49db58f4dcea222"
+      "file": "INSTALL_AND_USE.txt",
+      "sha256": "988054136e6153bd07890d3a30ef40d9cc1f5a6c5a9c4d622ea74c0592ecbdff"
     },
     {
-      "file": "42/TENERE_FENDER_WHEELS.txt",
-      "sha256": "cb2f7a39a011283e51fb4e4e7c5bc948f4c61cca8aecd373ee3d7cbe149f16de"
+      "file": "MOBILE_GENERATOR.txt",
+      "sha256": "98be3388f6755c5a3a937b895da31ec1fa682f49735e87e826aa219e16aa39a7"
     },
     {
-      "file": "42/TENERE_FUEL_ECONOMY.txt",
-      "sha256": "bd50d902c3bcda201eeac258fa12cfc62aa80e48f90568a4a30a96ae43a2c80a"
-    },
-    {
-      "file": "42/TENERE_TECH_TITANIUM.txt",
-      "sha256": "47c942b7c54c56a23a4eae51757c7f5c65a641e674e2358da9738d2917368a70"
-    },
-    {
-      "file": "ACTY_FUEL_TRUCK.txt",
-      "sha256": "30d5a1259943a6767fcc26a57ea66b4858b28e5683996383cc90bde875c4f94f"
+      "file": "common/media/AnimSets/c172_keep.txt",
+      "sha256": "6df0934c8e33ccb9310d0b66226de1a6bca15fc536bab9d13666ea16e0ca3c65"
     },
     {
       "file": "common/media/actiongroups/c172_keep.txt",
       "sha256": "6df0934c8e33ccb9310d0b66226de1a6bca15fc536bab9d13666ea16e0ca3c65"
     },
     {
-      "file": "common/media/AnimSets/c172_keep.txt",
-      "sha256": "6df0934c8e33ccb9310d0b66226de1a6bca15fc536bab9d13666ea16e0ca3c65"
+      "file": "common/media/models_X/vehicles/JVP_LRInteriorCabin.fbx",
+      "sha256": "be47d09da49c78864bd719ddda767654df40f77386e741b8355a584bf42af46c"
+    },
+    {
+      "file": "common/media/models_X/vehicles/JVP_LRSeatFrontLeft.fbx",
+      "sha256": "d4fe42a34f03c59abe30785bbe39be3d1f77e918c2783ab5da25d256e4ce9213"
+    },
+    {
+      "file": "common/media/models_X/vehicles/JVP_LRSeatFrontRight.fbx",
+      "sha256": "25be020311697acb10eb69da2c1f9695c0e9eca6e85c5ccc9675ad85d607aa63"
+    },
+    {
+      "file": "common/media/models_X/vehicles/JVP_LRSeatRearLeft.fbx",
+      "sha256": "bb72a6df86bf7685df526fd33e742737ba3a4620b6bc1ac4d6726eac80b523b4"
+    },
+    {
+      "file": "common/media/models_X/vehicles/JVP_LRSeatRearRight.fbx",
+      "sha256": "734f9f3e575b84e42c2891a0ad3a09657a83a1f5a3aa21db52ddd536df12f5a8"
+    },
+    {
+      "file": "common/media/models_X/vehicles/Vehicles_Cessna172.x",
+      "sha256": "350ddcf2a2899ed083ebb57b268f81ac676e160d9e64d373d91ff4472771ce75"
+    },
+    {
+      "file": "common/media/models_X/vehicles/Vehicles_lrdisco1BBar_Body.fbx",
+      "sha256": "a82b6e3ebaf8cd27dced4828d0cc9f7cf12ff7220ee806eb7a143c86d4be4c35"
+    },
+    {
+      "file": "common/media/models_X/vehicles/Vehicles_lrdisco1Camel_Body.fbx",
+      "sha256": "d5be291d8c55aa331a4198af0bdfe9b2578fe58eb748ea546dea9801fa928eea"
+    },
+    {
+      "file": "common/media/models_X/vehicles/Vehicles_lrdisco1_Body.fbx",
+      "sha256": "724f6ef378b8900fef2f3e4f7c53e399d415ecdaafade97d3c9d06be5f8d26ac"
+    },
+    {
+      "file": "common/media/models_X/vehicles/Vehicles_lrdisco1_Wheel.fbx",
+      "sha256": "092e2db121137dc7b5c781b37e044280b404c6e97cde3496be63ee97104d7608"
     },
     {
       "file": "common/media/models_X/vehicles/cessna_bush/C172BushDetail1.x",
@@ -4846,126 +4817,6 @@
       "sha256": "eb4b3d3023175332d4784ed634c6239e3fb8a291b7b3900377455c08d77db1fc"
     },
     {
-      "file": "common/media/models_X/vehicles/JVP_LRInteriorCabin.fbx",
-      "sha256": "be47d09da49c78864bd719ddda767654df40f77386e741b8355a584bf42af46c"
-    },
-    {
-      "file": "common/media/models_X/vehicles/JVP_LRSeatFrontLeft.fbx",
-      "sha256": "d4fe42a34f03c59abe30785bbe39be3d1f77e918c2783ab5da25d256e4ce9213"
-    },
-    {
-      "file": "common/media/models_X/vehicles/JVP_LRSeatFrontRight.fbx",
-      "sha256": "25be020311697acb10eb69da2c1f9695c0e9eca6e85c5ccc9675ad85d607aa63"
-    },
-    {
-      "file": "common/media/models_X/vehicles/JVP_LRSeatRearLeft.fbx",
-      "sha256": "bb72a6df86bf7685df526fd33e742737ba3a4620b6bc1ac4d6726eac80b523b4"
-    },
-    {
-      "file": "common/media/models_X/vehicles/JVP_LRSeatRearRight.fbx",
-      "sha256": "734f9f3e575b84e42c2891a0ad3a09657a83a1f5a3aa21db52ddd536df12f5a8"
-    },
-    {
-      "file": "common/media/models_X/vehicles/Vehicles_Cessna172.x",
-      "sha256": "350ddcf2a2899ed083ebb57b268f81ac676e160d9e64d373d91ff4472771ce75"
-    },
-    {
-      "file": "common/media/models_X/vehicles/Vehicles_lrdisco1_Body.fbx",
-      "sha256": "724f6ef378b8900fef2f3e4f7c53e399d415ecdaafade97d3c9d06be5f8d26ac"
-    },
-    {
-      "file": "common/media/models_X/vehicles/Vehicles_lrdisco1_Wheel.fbx",
-      "sha256": "092e2db121137dc7b5c781b37e044280b404c6e97cde3496be63ee97104d7608"
-    },
-    {
-      "file": "common/media/models_X/vehicles/Vehicles_lrdisco1BBar_Body.fbx",
-      "sha256": "a82b6e3ebaf8cd27dced4828d0cc9f7cf12ff7220ee806eb7a143c86d4be4c35"
-    },
-    {
-      "file": "common/media/models_X/vehicles/Vehicles_lrdisco1Camel_Body.fbx",
-      "sha256": "d5be291d8c55aa331a4198af0bdfe9b2578fe58eb748ea546dea9801fa928eea"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Attachments.png",
-      "sha256": "f1ca7cee6ede935eb0e4a1df4819a6c9ceb4ffd2bcfd3c4da8812172af0460a2"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Blood1.png",
-      "sha256": "f66b997644528b0cef26d6a68dc0409f6d956275e986c346e3b6439d94fd5410"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Blood2.png",
-      "sha256": "5ab74f081d8a1315f76b9ce8bcafed1ba0d8763b5336ea94d4fbf6b540c3b726"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Damage1.png",
-      "sha256": "5916a7e652961693ffe5a8a8f10d330071d71bfe3bcbc32a1de813728b31cb83"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Damage2.png",
-      "sha256": "b1c97529dcbcd7ca5f64ca26fde2e8197f03704971749785bd93315c7479a328"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Interior.png",
-      "sha256": "613c6dbbea6aa7041b1adf5f44b868a8419e84c415bfae105865f2f23934f837"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Lights.png",
-      "sha256": "d60dd27a6c9d5fd0973c45c8c034c20c3dd77a78b55850b11d560e94da2527a1"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Mask.png",
-      "sha256": "ec8d9292b1e091158e0e0e9c966d4b749ab567bbf9ccb2d5765b8cd2135e21fe"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Rust.png",
-      "sha256": "a8e7bb0a2179a82922b98137c9e89562c8d09ecb7cc46253b4d2e802d0087e20"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Shell.png",
-      "sha256": "7db726d0213eb9b17bcb916790c773fe146fd88a3599c0b643de3cacd852114c"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Shell_bayblue.png",
-      "sha256": "de4f17b2ca3c30a51285202327412b3898fdd71f622e39437a6ab71c98b6ef04"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Shell_blue.png",
-      "sha256": "a17e30dcd47047a7207af5a018a7f81f75dcdffd7b177d1fa0b2a0fb49ab2f47"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Shell_fadedblue.png",
-      "sha256": "45c4bb1e4309dcc70b91ecf7a6fbc44b05afe3e15d228735ff28c92a80a08741"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Shell_fadedtan.png",
-      "sha256": "880c471d18578eff484f7f910105d1fc2c1ea57269cd3020a578a93e9dfe2c5d"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Shell_nighthawk.png",
-      "sha256": "8388f2c27ac086e524c63e08c43dc4de2e51e14111ae68e5e4ef0f7de8c37707"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Shell_olive.png",
-      "sha256": "841692af2adbca3336242af5eadff66640dc8c6caa31d50a39d7b5aeb3727784"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Shell_red.png",
-      "sha256": "a5b713435a1fd9006699ecc0b62571a08dc1da949cc716b26a823f8d3f786500"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Shell_silver.png",
-      "sha256": "db14f7c23783d82b9c19dcad7b43dac8e7652910c4734ee5c4fc745866e5621f"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Shell_taffetawhite.png",
-      "sha256": "af0fe47b478fec67fa9b0d1b0864f04aa1d6d7d1240a670c9d346d532e0facb8"
-    },
-    {
-      "file": "common/media/textures/Vehicles/JVP_Acty_Shell_yellow.png",
-      "sha256": "0d8e2c0ffaf1eb62f055384818fe0b6805e0b6ab5fd8aeabcc164bea0742545a"
-    },
-    {
       "file": "common/media/textures/Vehicles/Vehicles_Cessna172_Damage1.png",
       "sha256": "af1141408ccad9403222fbcdb76c063bfdb4fb39987eb2229d9981420c93881d"
     },
@@ -5046,6 +4897,10 @@
       "sha256": "166a5cf0ba18f3b872d30389d6dd482c02541217ef6283c650d012a18a2cb93b"
     },
     {
+      "file": "common/media/textures/Vehicles/Vehicles_lrdisco1camel_Shell.png",
+      "sha256": "e9534e14d6afbeed556bca669ea76bb53ab2ddcf99648bd17df303b3bbbca0d0"
+    },
+    {
       "file": "common/media/textures/Vehicles/vehicles_lrdisco1_wheel.png",
       "sha256": "a6e00feb2418adb2257b3b5c055478c18061ce59d907b96562c271862b96bbd6"
     },
@@ -5058,128 +4913,8 @@
       "sha256": "a155680beff40157f8e50711a36cee5019963c62acb8664d9686b5e3be6c72cb"
     },
     {
-      "file": "common/media/textures/Vehicles/Vehicles_lrdisco1camel_Shell.png",
-      "sha256": "e9534e14d6afbeed556bca669ea76bb53ab2ddcf99648bd17df303b3bbbca0d0"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_base.png",
-      "sha256": "bdacc367a2f36105000d6ae18feca90e940eb9c1fc2dd21ebdfcb031f7457fdb"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_battery.png",
-      "sha256": "cdfb710bf8c784a52e408bced4be988340b867df214270495e4ff911cf2cbf19"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_bed.png",
-      "sha256": "f3d2dd1568af774ffb8a98b8ecd148577ecbab150b61d28663beeea97d9da034"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_brake_front_left.png",
-      "sha256": "13ef12a19346103abb21dcaffe364132367b9e667388b0cb36904ed45121958b"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_brake_front_right.png",
-      "sha256": "f57c7370970a54bc4e450ee3f62daf137be3036aed22d8c1e179e8c6e7e76c96"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_brake_rear_left.png",
-      "sha256": "ff6f81593daf9bfe91d71461d2fea26c6c6476db91e87c10d399f0a6afb45c78"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_brake_rear_right.png",
-      "sha256": "d42de1d8d964ec9fb7e790a9d6b09f80eb9e55ca38f2cd0329b20fd4acc4df4c"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_bumper.png",
-      "sha256": "31041e219598720623bc1a6234dd64b31f48d295fe5f171c4efd231e9e4fbec8"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_door_front_left.png",
-      "sha256": "94122a42d28140bfb1bd6d22828a3493c7ccb9ce32900e39b0d20c4c74c76936"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_door_front_right.png",
-      "sha256": "5f49af38e6d8ed250da984aa7e13da68e2671cfe9271ab70d9f7c062c7825ae5"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_engine.png",
-      "sha256": "043b74424b99f207cc0850ca2b7928c7dbe81f6415d5a786cd5f845becae7087"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_gastank.png",
-      "sha256": "5c56d4ce20c3144cd6dbec6a249e886a2d5456b5607e444efdfc5dc5b251da2f"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_hood.png",
-      "sha256": "cb7ff143b8536e9dcf75393f6f4da5663cbe6e409dbf2b76bc833f9161171fb7"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_muffler.png",
-      "sha256": "5b883d2e32073eb1908e4e750dd33ec0e8ff4cf3a2ae4e60f455bc41cceefcb0"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_spare.png",
-      "sha256": "469d3066c45d250c9b46f343a8ea522a6ab61310d9124ce253396ddd0ac5fc33"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_suspension_front_left.png",
-      "sha256": "2844d8ee5afac199c0418eba5bdc121e0b223c7e95920dce6947b24fce6ab3f1"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_suspension_front_right.png",
-      "sha256": "e2340089aeab7f1b36a76e82cba80118c330f73832af32c293285faed41cee8d"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_suspension_rear_left.png",
-      "sha256": "3fcae8ce9f43ee676d0848414a9593263a92368a6425b2195f0bf553707b36c2"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_suspension_rear_right.png",
-      "sha256": "ba6d0cbecbfb5e2ae6e62c65eef72e530ad8c3405848b38fd717ddc5eacc9d8f"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_trunk.png",
-      "sha256": "d288ffdc97f6e855b3e4dbaef21a79b8056bc4ade95a6b465291159d8fc79936"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_wheel_front_left.png",
-      "sha256": "fd6d5b27d21dc36bbb5c579229895d818d2ffe919b01203539b5aadb8167d7ae"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_wheel_front_right.png",
-      "sha256": "6718d8229de3f47602386ae2d170d1ac45c455da25b1123d14cff7d600495736"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_wheel_rear_left.png",
-      "sha256": "33672f3c9c234e6c67cedbd48be2148767eabd9a9f24f71d53036ccaa04b8148"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_wheel_rear_right.png",
-      "sha256": "7e2b666ffacedc5ab6e9cd8f3e7044ce885bfe60df8a621f191feec85d8793a1"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_window_front.png",
-      "sha256": "de518ec7f9288f1aed17ecbae77ffc260bc9530aaa76789412707dba8017dad1"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_window_front_left.png",
-      "sha256": "f9564542ddbda8f07670eb32f98a4e5d3cd8e27bd60e487843a99775e3268d24"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_window_front_right.png",
-      "sha256": "ea8da9ec759a16eda0a288292e6bc336e3a7a7fe2a58b28efddb680735daaffc"
-    },
-    {
-      "file": "common/media/ui/vehicles/mechanic overlay/JVP_Acty_window_rear.png",
-      "sha256": "bc6e20163fe725474f270281bc7ccc9db451d680efa88de3c30e462094b418bd"
-    },
-    {
-      "file": "common/media/ui/vehicles/seatui/JVP_Acty_base_small.png",
-      "sha256": "11cf664d1d2448c00f94f1bf696f531df7cd8a20958762dce5bae64e0c9424b8"
-    },
-    {
-      "file": "credits/89actytruck-original-mod.info",
-      "sha256": "9f032036878fed3e46f7469cb76374f9a2b356db0a8245747558fffb2076951c"
+      "file": "credits/AutotsarTrailers-original-mod.info",
+      "sha256": "5c3c6feaab9baee43430352c63d759a304dfa52e0b58efcf7b78ec24c99c4ae8"
     },
     {
       "file": "credits/Cessna172-CREDITS.txt",
@@ -5198,28 +4933,16 @@
       "sha256": "6bef95ab7f61d48e11356bdf96f6560c875afb2c2285f035af8c27ffa4bda7d1"
     },
     {
-      "file": "credits/TankWater-LICENSE.txt",
-      "sha256": "9152100bdade71b9deb5e23943214bbc14469497a88f8541ac3d9699a6e78a43"
-    },
-    {
-      "file": "credits/TankWater-original-mod.info",
-      "sha256": "ea5a93ca298450b6e00eff6d5f55a1db86af84e708f3996c8eed4557afe669ba"
-    },
-    {
-      "file": "CREDITS.txt",
-      "sha256": "478c165cc8771c2863ac9c6ce3365cca08933efc69d17600a221debf7c6db926"
+      "file": "credits/tsarslib-original-mod.info",
+      "sha256": "e59fcec5e8cda7b9fac98c3bc975c0107c3721e0206c4370d73a019c6799aa8a"
     },
     {
       "file": "icon.png",
       "sha256": "2424e2182bbd420dd129710d32c0b3423772eca516b1332db740bd9df135fc96"
     },
     {
-      "file": "INSTALL_AND_USE.txt",
-      "sha256": "fd1b7decb926a18c7d2f13983e623858a12cc705218b429488ad0473676ceceb"
-    },
-    {
       "file": "mod.info",
-      "sha256": "bc78e1a06303c330bcea3a9e6d20930d790d7702ff7cd4c569fd00b8d224d137"
+      "sha256": "237f57ec971f7f2e1fedd4f3855355e8a73b44bd1f681600cb4854726f9e00bf"
     },
     {
       "file": "poster.png",

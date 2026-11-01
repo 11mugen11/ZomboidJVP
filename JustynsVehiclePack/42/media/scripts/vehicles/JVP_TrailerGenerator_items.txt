@@ -1,0 +1,32 @@
+module Base
+{
+    /* Installed in the trailer's JVPGenEarthing part while it is connected. */
+    item JVP_GenTrailerEarthing
+    {
+        DisplayCategory = Electronics,
+        Weight = 9000,
+        ItemType = base:normal,
+        Icon = LightBulb,
+        ConditionMax = 100,
+        WorldStaticModel = LightBulb,
+    }
+
+    /* Backing item for the world IsoGenerator placed under a connected
+       trailer. Mirrors Base.Generator so the native generator behaves the same. */
+    item JVP_GenTrailerPowerUnit
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 40.0,
+        Icon = Generator,
+        ConditionMax = 100,
+        MetalValue = 500.0,
+        RequiresEquippedBothHands = true,
+        Tooltip = Tooltip_Generator,
+        Tags = base:heavyitem;base:generator;base:hasmetal;base:ignorezombiedensity;base:showcondition,
+        WorldObjectSprite = appliances_misc_01_16,
+        ConditionLowerChanceOneIn = 30,
+        SoundRadius = 20,
+        SoundVolume = 1,
+    }
+}

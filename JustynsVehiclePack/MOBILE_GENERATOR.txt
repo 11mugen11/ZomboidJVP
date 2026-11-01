@@ -1,0 +1,41 @@
+MOBILE GENERATOR TRAILER - 1.0.42
+=================================
+Admin spawn ID: Base.JVP_TrailerGenerator
+Display name: Mobile Generator Trailer (GENA-220)
+Natural spawns: parking stalls, trailer parks and medium-value zones.
+
+Ported from Autotsar Trailers (TrailerGenerator, B42.20 layer) and the battery
+charger slots from Tsar's Common Library. Everything is bundled and renamed to
+JVP_ identifiers, so neither workshop mod is needed. Both can stay enabled
+alongside this pack without conflicting.
+
+USING IT
+1. Tow it into place, then detach it from the vehicle.
+2. Fill its 20 L petrol tank like any vehicle tank (petrol can / pump).
+   A car battery must be installed (Battery slot, Generator category).
+3. Open the vehicle radial menu (V) next to the trailer:
+   - Connect Generator: places a generator on the trailer's square.
+   - Start generator / Turn off: runs or stops the motor. It powers the area
+     just like a placed vanilla generator, burning the trailer's own fuel.
+   - Generator Info: the vanilla generator info window.
+   - Disconnect Generator: removes the generator (only while switched off).
+   - Turn spotlights on/off: trailer work lights (draw on the battery).
+4. While connected or running, it cannot be hitched; disconnect first.
+   It cannot be connected while hitched.
+
+MECHANICS
+- Generator Engine condition is the generator's condition. Below 50% it can
+  fail to start; at 0% it will not run. It wears slowly while running below 70%.
+- The motor stops on its own when the tank runs dry.
+- A running motor recharges its car battery and up to three small batteries
+  placed in the Battery Charger slots.
+- The generator's own right-click options (take, refuel, on/off) are hidden;
+  control it from the trailer.
+
+CHANGES FROM THE ORIGINAL MOD
+- Radial options are added before the menu is shown (original added them after).
+- Reconnecting on the same square drives the new generator (original kept a stale one).
+- Battery charger slots actually charge (original checked an engine state that was always off).
+- Switching off an empty generator no longer counts as a failed start.
+- Right tire now requires the right suspension (original pointed both at the left).
+- The generator right-click cleanup works on B42.20 (original relied on a removed menu hook).

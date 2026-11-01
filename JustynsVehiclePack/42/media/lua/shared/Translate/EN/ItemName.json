@@ -19,5 +19,7 @@
   "Base.C172Avionics": "Aircraft Avionics Bus",
   "Base.AviationManual1": "Aviation I: Levels 1-2",
   "Base.AviationManual2": "Aviation II: Levels 3-4",
-  "Base.AviationManual3": "Aviation III: Levels 5-6"
+  "Base.AviationManual3": "Aviation III: Levels 5-6",
+  "Base.JVP_GenTrailerEarthing": "Generator Earthing Cable",
+  "Base.JVP_GenTrailerPowerUnit": "Trailer Generator Power Unit"
 }
