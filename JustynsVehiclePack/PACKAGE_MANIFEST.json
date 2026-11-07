@@ -1,6 +1,6 @@
 {
   "mod_id": "EmreAdventureVehiclePack_B42",
-  "version": "1.0.42",
+  "version": "1.0.43",
   "sources": [
     "EmreRE9Motorcycle",
     "lrdisco1",
@@ -848,14 +848,14 @@
       "sources": [
         "EmreRE9Motorcycle\\42\\media\\lua\\client\\emre_re9_drive.lua"
       ],
-      "sha256": "fa88d0050eb5db5176a55b82a099aa08c36447c2b73e4fccdea5939101ccb92b"
+      "sha256": "68965b104672336557dd68293f1e7bdeeb2827f82dcce7c6c4511142823f03b0"
     },
     {
       "file": "42/media/lua/client/emre_re9_rider.lua",
       "sources": [
         "EmreRE9Motorcycle\\42\\media\\lua\\client\\emre_re9_rider.lua"
       ],
-      "sha256": "73cb5bfc810759086a7701719feb1f650db593e06a6ea469adfb9189d6a11dcd"
+      "sha256": "31486f3c6225c35be424207bb03dbeb31ed00b2b96e19475aa6e15398410a127"
     },
     {
       "file": "42/media/lua/client/emre_re9_seat_ui.lua",
@@ -3714,11 +3714,11 @@
     },
     {
       "file": "42/media/lua/client/emre_re9_drive.lua",
-      "sha256": "fa88d0050eb5db5176a55b82a099aa08c36447c2b73e4fccdea5939101ccb92b"
+      "sha256": "68965b104672336557dd68293f1e7bdeeb2827f82dcce7c6c4511142823f03b0"
     },
     {
       "file": "42/media/lua/client/emre_re9_rider.lua",
-      "sha256": "73cb5bfc810759086a7701719feb1f650db593e06a6ea469adfb9189d6a11dcd"
+      "sha256": "31486f3c6225c35be424207bb03dbeb31ed00b2b96e19475aa6e15398410a127"
     },
     {
       "file": "42/media/lua/client/emre_re9_seat_ui.lua",
@@ -4610,7 +4610,7 @@
     },
     {
       "file": "42/mod.info",
-      "sha256": "237f57ec971f7f2e1fedd4f3855355e8a73b44bd1f681600cb4854726f9e00bf"
+      "sha256": "100d74ec2887792f3e16dbe1216d9de3aa727e05742f659d78d1c9039719cc86"
     },
     {
       "file": "42/poster.png",
@@ -4622,7 +4622,7 @@
     },
     {
       "file": "INSTALL_AND_USE.txt",
-      "sha256": "988054136e6153bd07890d3a30ef40d9cc1f5a6c5a9c4d622ea74c0592ecbdff"
+      "sha256": "490d4e8b4de7e2d0aa3c8252124a3f6326752aa5cc733ba46c6da26b8ed9f90d"
     },
     {
       "file": "MOBILE_GENERATOR.txt",
@@ -4942,7 +4942,7 @@
     },
     {
       "file": "mod.info",
-      "sha256": "237f57ec971f7f2e1fedd4f3855355e8a73b44bd1f681600cb4854726f9e00bf"
+      "sha256": "100d74ec2887792f3e16dbe1216d9de3aa727e05742f659d78d1c9039719cc86"
     },
     {
       "file": "poster.png",

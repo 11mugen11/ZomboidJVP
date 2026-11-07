@@ -1,3 +1,10 @@
+1.0.43: fixes Start Engine and Hotwire from the radial menu / start key in multiplayer.
+The pack's start-engine and hotwire hooks named the character parameter `c`; Build 42
+rebuilds networked timed actions on the server from new()'s parameter names, so the
+server received no character and every such start failed in complete(). Affects the
+Cessna most, because it always starts through that action. Client-side files only,
+but install on SERVER AND EVERY CLIENT to keep versions matched, then restart.
+
 1.0.42: removes the Honda Acty fuel truck completely and adds a towable mobile
 generator trailer (Base.JVP_TrailerGenerator). No extra mods are required.
 Existing Acty trucks and Acty part items in a save are deleted on load.

@@ -3,7 +3,7 @@
 A combined Project Zomboid Build 42 mod containing the Yamaha Tenere 700 World Rally and Emre RE9 motorcycles,
 Land Rover Discovery variants, flyable Cessna 172, and a towable mobile generator trailer.
 
-[Download the v1.0.42 complete mod ZIP](https://github.com/11mugen11/ZomboidJVP/releases/download/v1.0.42/JustynsVehiclePack-v1.0.42.zip)
+[Download the v1.0.43 complete mod ZIP](https://github.com/11mugen11/ZomboidJVP/releases/download/v1.0.43/JustynsVehiclePack-v1.0.43.zip)
 
 ## Install
 
@@ -19,6 +19,7 @@ The pack declares Build 42.20.4 or later; Build 41 is not included.
 
 ## Included changes
 
+- **v1.0.43 multiplayer Start Engine / Hotwire fix:** the pack's `ISStartVehicleEngine:new` and `ISHotwireVehicle:new` hooks (RE9 code, applied to every vehicle) named their parameter `c` instead of vanilla's `character`. Build 42 rebuilds networked timed actions on the server from `new()`'s parameter names, so the server got a nil character and every radial-menu/start-key start failed in `complete()` (`attempted index: getVehicle of non-table: null` at `ISStartVehicleEngine.lua:27`). Cars still started by pressing W through the throttle, but the Cessna always starts through this action. Only the parameter name changed; behavior is otherwise identical. Not yet playtested in-game. Update the server and every client, then restart.
 - **v1.0.42 mobile generator trailer replaces the Acty:** removes the Honda Acty fuel truck and all of its assets. Adds `Base.JVP_TrailerGenerator`, ported from Autotsar Trailers with the battery-charger slots from Tsar's Common Library and renamed to JVP identifiers, so neither mod is required and both can stay enabled. Connect it from the V menu to power the area from its own 20 L petrol tank; start/stop, generator info, disconnect and spotlights are in the same menu. It cannot be hitched while connected or running. Fixes from the original: the hidden generator's right-click options are removed on B42.20, reconnecting on the same square drives the new generator, the battery charger slots actually charge, and switching off an empty generator is no longer a failed start. Existing Acty trucks and Acty parts in a save are deleted on load. Static Lua/asset/translation cross-checks passed; not yet playtested in-game. Update the server and every client, then restart. See `JustynsVehiclePack/MOBILE_GENERATOR.txt`.
 - **v1.0.41 Acty fuel transfer fix:** external-tank station filling and dispensing now use server-authoritative transfers at 8 L/s. Clients request actions and display synchronized fuel levels. Station fuel is conserved across fractional transfers, cancellation and concurrent users. Passed 40 Lua transfer regressions and an isolated Build 42 dedicated-server check using the real vehicle part. A live two-client playtest remains pending. Update the server and every client, then restart.
 

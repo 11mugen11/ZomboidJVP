@@ -281,9 +281,11 @@ end
 -- Use the actual native timed action, including server complete()/tryHotwire().
 -- Do not cancel it when the player looks around on an open vehicle.
 local hotwireNew = ISHotwireVehicle.new
-function ISHotwireVehicle:new(c)
-    local a = hotwireNew(self, c)
-    if R.IsBike(c:getVehicle()) then a.stopOnAim = false end
+-- Parameter named `character` as in vanilla: B42 rebuilds networked timed actions on the
+-- server from the fields named by new()'s parameters (see emre_re9_drive.lua).
+function ISHotwireVehicle:new(character)
+    local a = hotwireNew(self, character)
+    if R.IsBike(character:getVehicle()) then a.stopOnAim = false end
     return a
 end
 function R.CanHotwire(c, v)

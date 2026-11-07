@@ -114,9 +114,12 @@ function D.Update(c)
     end
 end
 local startNew, startBegin = ISStartVehicleEngine.new, ISStartVehicleEngine.start
-function ISStartVehicleEngine:new(c)
-    local a = startNew(self,c)
-    if bike(c:getVehicle()) then a.stopOnAim = false end
+-- The parameter MUST be named `character`, exactly as in vanilla: in B42 multiplayer the
+-- server rebuilds a networked timed action from the fields named by new()'s parameters, so
+-- naming it `c` sent a nil character and every Start Engine failed server-side in complete().
+function ISStartVehicleEngine:new(character)
+    local a = startNew(self, character)
+    if bike(character:getVehicle()) then a.stopOnAim = false end
     return a
 end
 function ISStartVehicleEngine:start()
