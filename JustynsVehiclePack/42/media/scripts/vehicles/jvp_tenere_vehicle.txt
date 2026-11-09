@@ -296,16 +296,16 @@ module Base
         textureDamage2Shell = Vehicles/JVP_Tenere_Clear,
         textureDamage1Overlay = Vehicles/JVP_Tenere_Clear,
         textureDamage2Overlay = Vehicles/JVP_Tenere_Clear,
-        textureShadow = EMRE_RE9_Shadow,
+        textureShadow = JVP_BIKE_Shadow,
 
         sound
         {
-            engine = EMRE_RE9EngineBed,
-            engineStart = EMRE_RE9EngineStart,
-            engineTurnOff = EMRE_RE9EngineShutdown,
-            ignitionFail = EMRE_RE9IgnitionFail,
-            ignitionFailNoPower = EMRE_RE9NoPower,
-            handBrake = EMRE_RE9HandBrake,
+            engine = JVP_BIKEEngineBed,
+            engineStart = JVP_BIKEEngineStart,
+            engineTurnOff = JVP_BIKEEngineShutdown,
+            ignitionFail = JVP_BIKEIgnitionFail,
+            ignitionFailNoPower = JVP_BIKENoPower,
+            handBrake = JVP_BIKEHandBrake,
             horn = VehicleHorn,
         }
         
@@ -390,12 +390,12 @@ module Base
 
             category = bodywork,
             specificItem = false,
-            itemType = EmreRE9.TenereGasTank,
+            itemType = JVPBike.TenereGasTank,
             lua
             {
-                create = EmreRE9.TenereFuel.CreateTank,
-                init = EmreRE9.TenereFuel.InitTank,
-                update = EmreRE9.TenereFuel.UpdateTank,
+                create = JVPBike.TenereFuel.CreateTank,
+                init = JVPBike.TenereFuel.InitTank,
+                update = JVPBike.TenereFuel.UpdateTank,
                 checkEngine = Vehicles.CheckEngine.GasTank,
             }
 
@@ -415,7 +415,7 @@ module Base
             lua
             {
                 create = Vehicles.Create.Engine,
-                init = EmreRE9.Handling.InitEngine,
+                init = JVPBike.Handling.InitEngine,
                 update = Vehicles.Update.Engine,
                 checkEngine = Vehicles.CheckEngine.Engine,
             }
@@ -442,14 +442,14 @@ module Base
             category = bodywork,
             specificItem = false,
             area = TireRearRight,
-            itemType = EmreRE9.Muffler,
+            itemType = JVPBike.Muffler,
 
 
 
             lua
             {
-                create = EmreRE9.Parts.CreateBodyPart,
-                init = EmreRE9.Parts.InitBodyPart,
+                create = JVPBike.Parts.CreateBodyPart,
+                init = JVPBike.Parts.InitBodyPart,
                 update = Vehicles.Update.Muffler,
             }
         
@@ -563,13 +563,13 @@ module Base
             area = TireFrontLeft,
             lua
             {
-                create = EmreRE9.Lights.Create,
-                init = EmreRE9.Lights.Init,
+                create = JVPBike.Lights.Create,
+                init = JVPBike.Lights.Init,
                 update = Vehicles.Update.Headlight,
             }
             table install
             {
-                complete = EmreRE9.Lights.Init,
+                complete = JVPBike.Lights.Init,
             }
         }
         
@@ -579,13 +579,13 @@ module Base
             area = TireRearRight,
             lua
             {
-                create = EmreRE9.Lights.Create,
-                init = EmreRE9.Lights.Init,
+                create = JVPBike.Lights.Create,
+                init = JVPBike.Lights.Init,
                 update = Vehicles.Update.Headlight,
             }
             table install
             {
-                complete = EmreRE9.Lights.Init,
+                complete = JVPBike.Lights.Init,
             }
         }
         
@@ -642,8 +642,8 @@ module Base
 
             lua
             {
-                create = EmreRE9.Parts.Door,
-                init = EmreRE9.Parts.Door,
+                create = JVPBike.Parts.Door,
+                init = JVPBike.Parts.Door,
                 use = Vehicles.Use.Door,
             }
         }
@@ -676,8 +676,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail02
@@ -693,8 +693,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail03
@@ -710,8 +710,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail04
@@ -727,8 +727,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail05
@@ -744,8 +744,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail06
@@ -761,8 +761,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail07
@@ -778,8 +778,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail08
@@ -795,8 +795,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail09
@@ -812,8 +812,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail10
@@ -829,8 +829,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail11
@@ -846,8 +846,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail12
@@ -863,8 +863,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail13
@@ -880,8 +880,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail14
@@ -897,8 +897,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail15
@@ -914,8 +914,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail16
@@ -931,8 +931,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail17
@@ -948,8 +948,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail18
@@ -965,8 +965,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail19
@@ -982,8 +982,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail20
@@ -999,8 +999,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail21
@@ -1016,8 +1016,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail22
@@ -1033,14 +1033,39 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
 }
     vehicle JVP_Tenere
     {
         template! = JVP_TenereBase,
+
+        /* Axle alignment. The game draws each wheel at its offset raised by the
+           physics suspension compression ((restLength - suspensionLength) / model
+           scale). At rest with four support points and stiffness 30 that is about
+           g/(4*30)/0.8 = 0.102 model units. These offsets sit that far below the
+           modelled axles (front fork feet z 0.766 y 0.347, rear sprocket z -0.752
+           y 0.334), so the drawn hubs land on the axles. The hidden support wheels
+           stay on the line between them so all four still share the load.
+           The carrier variant keeps the template offsets. */
+        wheel FrontRight
+        {
+            offset = -0.26 0.238347 0.007343,
+        }
+        wheel FrontLeft
+        {
+            offset = 0.0 0.244847 0.766817,
+        }
+        wheel RearLeft
+        {
+            offset = 0.26 0.238347 0.007343,
+        }
+        wheel RearRight
+        {
+            offset = 0.0 0.231847 -0.752131,
+        }
 
         model
         {
@@ -1084,7 +1109,7 @@ module Base
             }
             anim idle
             {
-                anim = EMRE_RE9_Idle,
+                anim = JVP_BIKE_Idle,
                 angle = 0 0 0,
                 rate = 1,
                 loop = true,
@@ -1092,7 +1117,7 @@ module Base
             }
             anim enter
             {
-                anim = EMRE_RE9_D_EnterL,
+                anim = JVP_BIKE_D_EnterL,
                 angle = 0 0 0,
                 rate = 1,
                 loop = false,
@@ -1100,7 +1125,7 @@ module Base
             }
             anim exit
             {
-                anim = EMRE_RE9_D_ExitL,
+                anim = JVP_BIKE_D_ExitL,
                 angle = 0 0 0,
                 rate = 1,
                 loop = false,
@@ -1137,7 +1162,7 @@ module Base
             }
             anim idle
             {
-                anim = EMRE_RE9_P_Idle,
+                anim = JVP_BIKE_P_Idle,
                 angle = 0 0 0,
                 rate = 1,
                 loop = true,
@@ -1145,7 +1170,7 @@ module Base
             }
             anim enter
             {
-                anim = EMRE_RE9_P_EnterL,
+                anim = JVP_BIKE_P_EnterL,
                 angle = 0 0 0,
                 rate = 1,
                 loop = false,
@@ -1153,7 +1178,7 @@ module Base
             }
             anim exit
             {
-                anim = EMRE_RE9_P_ExitL,
+                anim = JVP_BIKE_P_ExitL,
                 angle = 0 0 0,
                 rate = 1,
                 loop = false,
@@ -1166,7 +1191,7 @@ module Base
 
             category = bodywork,
             specificItem = false,
-            itemType = EmreRE9.Seat,
+            itemType = JVPBike.Seat,
 
             model Default
             {
@@ -1193,19 +1218,19 @@ module Base
             category = bodywork,
             area = SeatRearLeft,
             specificItem = false,
-            itemType = EmreRE9.Seat,
+            itemType = JVPBike.Seat,
             repairMechanic = true,
             lua
             {
-                create = EmreRE9.Parts.CreatePassengerSeat,
-                init = EmreRE9.Parts.InitPassengerSeat,
+                create = JVPBike.Parts.CreatePassengerSeat,
+                init = JVPBike.Parts.InitPassengerSeat,
             }
         }
         part Seat*
         {
             container
             {
-                test = EmreRE9.ContainerAccess.Never,
+                test = JVPBike.ContainerAccess.Never,
             }
         }
 
@@ -1217,7 +1242,11 @@ module Base
         mass = 360,
         extents = 0.72 0.20 1.95,
         physicsChassisShape = 0.72 0.20 1.95,
-        centerOfMassOffset = 0.0 0.12 -0.05,
+        /* Lowered by the same 0.102153 as the axle-aligned wheel offsets above,
+           which raised the chassis that much above the tyres. This keeps the
+           centre of mass at its original height above the ground (was
+           0.0 0.12 -0.05), so braking and crashes don't flip or tip the bike. */
+        centerOfMassOffset = 0.0 0.017847 -0.05,
         shadowExtents = 0.7625 2.2875,
         shadowOffset = -0.1000 0.0000,
         engineLoudness = 80,
@@ -1239,7 +1268,7 @@ module Base
         offRoadEfficiency = 1.4,
         playerDamageProtection = 0.7,
 
-        part RE9CargoRack
+        part BikeCargoRack
         {
             setAllModelsVisible = false,
             category = nodisplay,
@@ -1252,12 +1281,12 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
 
-        part RE9TouringCases
+        part BikeTouringCases
         {
             setAllModelsVisible = false,
             category = nodisplay,
@@ -1270,107 +1299,107 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
-        area RE9CaseTop
+        area BikeCaseTop
         {
             xywh = 0 -1.55 .85 .65,
         }
-        part RE9CaseTop
+        part BikeCaseTop
         {
             category = bodywork,
-            area = RE9CaseTop,
+            area = BikeCaseTop,
             container
             {
                 capacity = 250,
-                test = EmreRE9.ContainerAccess.Case,
+                test = JVPBike.ContainerAccess.Case,
             }
             lua
             {
-                create = EmreRE9.Parts.CreateCase,
-                init = EmreRE9.Parts.InitCase,
+                create = JVPBike.Parts.CreateCase,
+                init = JVPBike.Parts.InitCase,
             }
         }
 
-        area RE9CaseFrontLeft
+        area BikeCaseFrontLeft
         {
             xywh = -0.72 0.48 0.70 0.85,
         }
-        part RE9CaseFrontLeft
+        part BikeCaseFrontLeft
         {
             category = bodywork,
-            area = RE9CaseFrontLeft,
+            area = BikeCaseFrontLeft,
             container
             {
                 capacity = 50,
-                test = EmreRE9.ContainerAccess.Case,
+                test = JVPBike.ContainerAccess.Case,
             }
             lua
             {
-                create = EmreRE9.Parts.CreateCase,
-                init = EmreRE9.Parts.InitCase,
+                create = JVPBike.Parts.CreateCase,
+                init = JVPBike.Parts.InitCase,
             }
         }
 
-        area RE9CaseFrontRight
+        area BikeCaseFrontRight
         {
             xywh = 0.72 0.48 0.70 0.85,
         }
-        part RE9CaseFrontRight
+        part BikeCaseFrontRight
         {
             category = bodywork,
-            area = RE9CaseFrontRight,
+            area = BikeCaseFrontRight,
             container
             {
                 capacity = 50,
-                test = EmreRE9.ContainerAccess.Case,
+                test = JVPBike.ContainerAccess.Case,
             }
             lua
             {
-                create = EmreRE9.Parts.CreateCase,
-                init = EmreRE9.Parts.InitCase,
+                create = JVPBike.Parts.CreateCase,
+                init = JVPBike.Parts.InitCase,
             }
         }
 
-        area RE9CaseRearLeft
+        area BikeCaseRearLeft
         {
             xywh = -0.72 -0.83 0.70 0.85,
         }
-        part RE9CaseRearLeft
+        part BikeCaseRearLeft
         {
             category = bodywork,
-            area = RE9CaseRearLeft,
+            area = BikeCaseRearLeft,
             container
             {
                 capacity = 100,
-                test = EmreRE9.ContainerAccess.Case,
+                test = JVPBike.ContainerAccess.Case,
             }
             lua
             {
-                create = EmreRE9.Parts.CreateCase,
-                init = EmreRE9.Parts.InitCase,
+                create = JVPBike.Parts.CreateCase,
+                init = JVPBike.Parts.InitCase,
             }
         }
 
-        area RE9CaseRearRight
+        area BikeCaseRearRight
         {
             xywh = 0.72 -0.83 0.70 0.85,
         }
-        part RE9CaseRearRight
+        part BikeCaseRearRight
         {
             category = bodywork,
-            area = RE9CaseRearRight,
+            area = BikeCaseRearRight,
             container
             {
                 capacity = 100,
-                test = EmreRE9.ContainerAccess.Case,
+                test = JVPBike.ContainerAccess.Case,
             }
             lua
             {
-                create = EmreRE9.Parts.CreateCase,
-                init = EmreRE9.Parts.InitCase,
+                create = JVPBike.Parts.CreateCase,
+                init = JVPBike.Parts.InitCase,
             }
         }
 
@@ -1381,7 +1410,7 @@ module Base
             area = TireFrontLeft,
             wheel = FrontLeft,
             specificItem = false,
-            itemType = EmreRE9.Tire,
+            itemType = JVPBike.Tire,
             repairMechanic = true,
             setAllModelsVisible = false,
             model InflatedTirePlusWheel
@@ -1393,18 +1422,18 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Tires.Create,
-                init = EmreRE9.Tires.Init,
-                update = EmreRE9.Tires.Update,
+                create = JVPBike.Tires.Create,
+                init = JVPBike.Tires.Init,
+                update = JVPBike.Tires.Update,
             }
             table install
             {
-                complete = EmreRE9.Tires.Init,
+                complete = JVPBike.Tires.Init,
                 skills = Mechanics:0,
             }
             table uninstall
             {
-                complete = EmreRE9.Tires.Init,
+                complete = JVPBike.Tires.Init,
                 skills = Mechanics:0,
             }
         }
@@ -1415,7 +1444,7 @@ module Base
             area = TireRearRight,
             wheel = RearRight,
             specificItem = false,
-            itemType = EmreRE9.Tire,
+            itemType = JVPBike.Tire,
             repairMechanic = true,
             setAllModelsVisible = false,
             model InflatedTirePlusWheel
@@ -1427,18 +1456,18 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Tires.Create,
-                init = EmreRE9.Tires.Init,
-                update = EmreRE9.Tires.Update,
+                create = JVPBike.Tires.Create,
+                init = JVPBike.Tires.Init,
+                update = JVPBike.Tires.Update,
             }
             table install
             {
-                complete = EmreRE9.Tires.Init,
+                complete = JVPBike.Tires.Init,
                 skills = Mechanics:0,
             }
             table uninstall
             {
-                complete = EmreRE9.Tires.Init,
+                complete = JVPBike.Tires.Init,
                 skills = Mechanics:0,
             }
         }
@@ -1449,7 +1478,7 @@ module Base
             area = TireFrontLeft,
             wheel = FrontRight,
             specificItem = false,
-            itemType = EmreRE9.SupportTire,
+            itemType = JVPBike.SupportTire,
             repairMechanic = false,
             setAllModelsVisible = false,
             model InflatedTirePlusWheel
@@ -1461,18 +1490,18 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Tires.Support,
-                init = EmreRE9.Tires.Support,
-                update = EmreRE9.Tires.Support,
+                create = JVPBike.Tires.Support,
+                init = JVPBike.Tires.Support,
+                update = JVPBike.Tires.Support,
             }
             table install
             {
-                test = EmreRE9.Tires.BlockMaintenance,
+                test = JVPBike.Tires.BlockMaintenance,
                 skills = Mechanics:0,
             }
             table uninstall
             {
-                test = EmreRE9.Tires.BlockMaintenance,
+                test = JVPBike.Tires.BlockMaintenance,
                 skills = Mechanics:0,
             }
         }
@@ -1483,7 +1512,7 @@ module Base
             area = TireRearRight,
             wheel = RearLeft,
             specificItem = false,
-            itemType = EmreRE9.SupportTire,
+            itemType = JVPBike.SupportTire,
             repairMechanic = false,
             setAllModelsVisible = false,
             model InflatedTirePlusWheel
@@ -1495,18 +1524,18 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Tires.Support,
-                init = EmreRE9.Tires.Support,
-                update = EmreRE9.Tires.Support,
+                create = JVPBike.Tires.Support,
+                init = JVPBike.Tires.Support,
+                update = JVPBike.Tires.Support,
             }
             table install
             {
-                test = EmreRE9.Tires.BlockMaintenance,
+                test = JVPBike.Tires.BlockMaintenance,
                 skills = Mechanics:0,
             }
             table uninstall
             {
-                test = EmreRE9.Tires.BlockMaintenance,
+                test = JVPBike.Tires.BlockMaintenance,
                 skills = Mechanics:0,
             }
         }
@@ -1558,7 +1587,7 @@ module Base
             }
             anim idle
             {
-                anim = EMRE_RE9_Idle,
+                anim = JVP_BIKE_Idle,
                 angle = 0 0 0,
                 rate = 1,
                 loop = true,
@@ -1566,7 +1595,7 @@ module Base
             }
             anim enter
             {
-                anim = EMRE_RE9_D_EnterL,
+                anim = JVP_BIKE_D_EnterL,
                 angle = 0 0 0,
                 rate = 1,
                 loop = false,
@@ -1574,7 +1603,7 @@ module Base
             }
             anim exit
             {
-                anim = EMRE_RE9_D_ExitL,
+                anim = JVP_BIKE_D_ExitL,
                 angle = 0 0 0,
                 rate = 1,
                 loop = false,
@@ -1611,7 +1640,7 @@ module Base
             }
             anim idle
             {
-                anim = EMRE_RE9_P_Idle,
+                anim = JVP_BIKE_P_Idle,
                 angle = 0 0 0,
                 rate = 1,
                 loop = true,
@@ -1619,7 +1648,7 @@ module Base
             }
             anim enter
             {
-                anim = EMRE_RE9_P_EnterL,
+                anim = JVP_BIKE_P_EnterL,
                 angle = 0 0 0,
                 rate = 1,
                 loop = false,
@@ -1627,7 +1656,7 @@ module Base
             }
             anim exit
             {
-                anim = EMRE_RE9_P_ExitL,
+                anim = JVP_BIKE_P_ExitL,
                 angle = 0 0 0,
                 rate = 1,
                 loop = false,
@@ -1640,7 +1669,7 @@ module Base
 
             category = bodywork,
             specificItem = false,
-            itemType = EmreRE9.Seat,
+            itemType = JVPBike.Seat,
 
             model Default
             {
@@ -1667,19 +1696,19 @@ module Base
             category = bodywork,
             area = SeatRearLeft,
             specificItem = false,
-            itemType = EmreRE9.Seat,
+            itemType = JVPBike.Seat,
             repairMechanic = true,
             lua
             {
-                create = EmreRE9.Parts.CreatePassengerSeat,
-                init = EmreRE9.Parts.InitPassengerSeat,
+                create = JVPBike.Parts.CreatePassengerSeat,
+                init = JVPBike.Parts.InitPassengerSeat,
             }
         }
         part Seat*
         {
             container
             {
-                test = EmreRE9.ContainerAccess.Never,
+                test = JVPBike.ContainerAccess.Never,
             }
         }
 
@@ -1723,7 +1752,7 @@ module Base
         offRoadEfficiency = 1.4,
         playerDamageProtection = 0.7,
 
-        part RE9CargoRack
+        part BikeCargoRack
         {
             setAllModelsVisible = false,
             category = nodisplay,
@@ -1736,12 +1765,12 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
 
-        part RE9TouringCases
+        part BikeTouringCases
         {
             setAllModelsVisible = false,
             category = nodisplay,
@@ -1754,107 +1783,107 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
-        area RE9CaseTop
+        area BikeCaseTop
         {
             xywh = 0 -1.55 .85 .65,
         }
-        part RE9CaseTop
+        part BikeCaseTop
         {
             category = bodywork,
-            area = RE9CaseTop,
+            area = BikeCaseTop,
             container
             {
                 capacity = 250,
-                test = EmreRE9.ContainerAccess.Case,
+                test = JVPBike.ContainerAccess.Case,
             }
             lua
             {
-                create = EmreRE9.Parts.CreateCase,
-                init = EmreRE9.Parts.InitCase,
+                create = JVPBike.Parts.CreateCase,
+                init = JVPBike.Parts.InitCase,
             }
         }
 
-        area RE9CaseFrontLeft
+        area BikeCaseFrontLeft
         {
             xywh = -0.72 0.48 0.70 0.85,
         }
-        part RE9CaseFrontLeft
+        part BikeCaseFrontLeft
         {
             category = bodywork,
-            area = RE9CaseFrontLeft,
+            area = BikeCaseFrontLeft,
             container
             {
                 capacity = 50,
-                test = EmreRE9.ContainerAccess.Case,
+                test = JVPBike.ContainerAccess.Case,
             }
             lua
             {
-                create = EmreRE9.Parts.CreateCase,
-                init = EmreRE9.Parts.InitCase,
+                create = JVPBike.Parts.CreateCase,
+                init = JVPBike.Parts.InitCase,
             }
         }
 
-        area RE9CaseFrontRight
+        area BikeCaseFrontRight
         {
             xywh = 0.72 0.48 0.70 0.85,
         }
-        part RE9CaseFrontRight
+        part BikeCaseFrontRight
         {
             category = bodywork,
-            area = RE9CaseFrontRight,
+            area = BikeCaseFrontRight,
             container
             {
                 capacity = 50,
-                test = EmreRE9.ContainerAccess.Case,
+                test = JVPBike.ContainerAccess.Case,
             }
             lua
             {
-                create = EmreRE9.Parts.CreateCase,
-                init = EmreRE9.Parts.InitCase,
+                create = JVPBike.Parts.CreateCase,
+                init = JVPBike.Parts.InitCase,
             }
         }
 
-        area RE9CaseRearLeft
+        area BikeCaseRearLeft
         {
             xywh = -0.72 -0.83 0.70 0.85,
         }
-        part RE9CaseRearLeft
+        part BikeCaseRearLeft
         {
             category = bodywork,
-            area = RE9CaseRearLeft,
+            area = BikeCaseRearLeft,
             container
             {
                 capacity = 100,
-                test = EmreRE9.ContainerAccess.Case,
+                test = JVPBike.ContainerAccess.Case,
             }
             lua
             {
-                create = EmreRE9.Parts.CreateCase,
-                init = EmreRE9.Parts.InitCase,
+                create = JVPBike.Parts.CreateCase,
+                init = JVPBike.Parts.InitCase,
             }
         }
 
-        area RE9CaseRearRight
+        area BikeCaseRearRight
         {
             xywh = 0.72 -0.83 0.70 0.85,
         }
-        part RE9CaseRearRight
+        part BikeCaseRearRight
         {
             category = bodywork,
-            area = RE9CaseRearRight,
+            area = BikeCaseRearRight,
             container
             {
                 capacity = 100,
-                test = EmreRE9.ContainerAccess.Case,
+                test = JVPBike.ContainerAccess.Case,
             }
             lua
             {
-                create = EmreRE9.Parts.CreateCase,
-                init = EmreRE9.Parts.InitCase,
+                create = JVPBike.Parts.CreateCase,
+                init = JVPBike.Parts.InitCase,
             }
         }
 
@@ -1865,7 +1894,7 @@ module Base
             area = TireFrontLeft,
             wheel = FrontLeft,
             specificItem = false,
-            itemType = EmreRE9.Tire,
+            itemType = JVPBike.Tire,
             repairMechanic = true,
             setAllModelsVisible = false,
             model InflatedTirePlusWheel
@@ -1877,18 +1906,18 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Tires.Create,
-                init = EmreRE9.Tires.Init,
-                update = EmreRE9.Tires.Update,
+                create = JVPBike.Tires.Create,
+                init = JVPBike.Tires.Init,
+                update = JVPBike.Tires.Update,
             }
             table install
             {
-                complete = EmreRE9.Tires.Init,
+                complete = JVPBike.Tires.Init,
                 skills = Mechanics:0,
             }
             table uninstall
             {
-                complete = EmreRE9.Tires.Init,
+                complete = JVPBike.Tires.Init,
                 skills = Mechanics:0,
             }
         }
@@ -1899,7 +1928,7 @@ module Base
             area = TireRearRight,
             wheel = RearRight,
             specificItem = false,
-            itemType = EmreRE9.Tire,
+            itemType = JVPBike.Tire,
             repairMechanic = true,
             setAllModelsVisible = false,
             model InflatedTirePlusWheel
@@ -1911,18 +1940,18 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Tires.Create,
-                init = EmreRE9.Tires.Init,
-                update = EmreRE9.Tires.Update,
+                create = JVPBike.Tires.Create,
+                init = JVPBike.Tires.Init,
+                update = JVPBike.Tires.Update,
             }
             table install
             {
-                complete = EmreRE9.Tires.Init,
+                complete = JVPBike.Tires.Init,
                 skills = Mechanics:0,
             }
             table uninstall
             {
-                complete = EmreRE9.Tires.Init,
+                complete = JVPBike.Tires.Init,
                 skills = Mechanics:0,
             }
         }
@@ -1933,7 +1962,7 @@ module Base
             area = TireFrontLeft,
             wheel = FrontRight,
             specificItem = false,
-            itemType = EmreRE9.SupportTire,
+            itemType = JVPBike.SupportTire,
             repairMechanic = false,
             setAllModelsVisible = false,
             model InflatedTirePlusWheel
@@ -1945,18 +1974,18 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Tires.Support,
-                init = EmreRE9.Tires.Support,
-                update = EmreRE9.Tires.Support,
+                create = JVPBike.Tires.Support,
+                init = JVPBike.Tires.Support,
+                update = JVPBike.Tires.Support,
             }
             table install
             {
-                test = EmreRE9.Tires.BlockMaintenance,
+                test = JVPBike.Tires.BlockMaintenance,
                 skills = Mechanics:0,
             }
             table uninstall
             {
-                test = EmreRE9.Tires.BlockMaintenance,
+                test = JVPBike.Tires.BlockMaintenance,
                 skills = Mechanics:0,
             }
         }
@@ -1967,7 +1996,7 @@ module Base
             area = TireRearRight,
             wheel = RearLeft,
             specificItem = false,
-            itemType = EmreRE9.SupportTire,
+            itemType = JVPBike.SupportTire,
             repairMechanic = false,
             setAllModelsVisible = false,
             model InflatedTirePlusWheel
@@ -1979,18 +2008,18 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Tires.Support,
-                init = EmreRE9.Tires.Support,
-                update = EmreRE9.Tires.Support,
+                create = JVPBike.Tires.Support,
+                init = JVPBike.Tires.Support,
+                update = JVPBike.Tires.Support,
             }
             table install
             {
-                test = EmreRE9.Tires.BlockMaintenance,
+                test = JVPBike.Tires.BlockMaintenance,
                 skills = Mechanics:0,
             }
             table uninstall
             {
-                test = EmreRE9.Tires.BlockMaintenance,
+                test = JVPBike.Tires.BlockMaintenance,
                 skills = Mechanics:0,
             }
         }
@@ -2007,8 +2036,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
 }
@@ -2039,16 +2068,16 @@ module Base
         textureDamage2Shell = Vehicles/JVP_Tenere_Clear,
         textureDamage1Overlay = Vehicles/JVP_Tenere_Clear,
         textureDamage2Overlay = Vehicles/JVP_Tenere_Clear,
-        textureShadow = EMRE_RE9_Shadow,
+        textureShadow = JVP_BIKE_Shadow,
 
         sound
         {
-            engine = EMRE_RE9EngineBed,
-            engineStart = EMRE_RE9EngineStart,
-            engineTurnOff = EMRE_RE9EngineShutdown,
-            ignitionFail = EMRE_RE9IgnitionFail,
-            ignitionFailNoPower = EMRE_RE9NoPower,
-            handBrake = EMRE_RE9HandBrake,
+            engine = JVP_BIKEEngineBed,
+            engineStart = JVP_BIKEEngineStart,
+            engineTurnOff = JVP_BIKEEngineShutdown,
+            ignitionFail = JVP_BIKEIgnitionFail,
+            ignitionFailNoPower = JVP_BIKENoPower,
+            handBrake = JVP_BIKEHandBrake,
             horn = VehicleHorn,
         }
         
@@ -2133,12 +2162,12 @@ module Base
 
             category = bodywork,
             specificItem = false,
-            itemType = EmreRE9.TenereGasTank,
+            itemType = JVPBike.TenereGasTank,
             lua
             {
-                create = EmreRE9.TenereFuel.CreateTank,
-                init = EmreRE9.TenereFuel.InitTank,
-                update = EmreRE9.TenereFuel.UpdateTank,
+                create = JVPBike.TenereFuel.CreateTank,
+                init = JVPBike.TenereFuel.InitTank,
+                update = JVPBike.TenereFuel.UpdateTank,
                 checkEngine = Vehicles.CheckEngine.GasTank,
             }
 
@@ -2158,7 +2187,7 @@ module Base
             lua
             {
                 create = Vehicles.Create.Engine,
-                init = EmreRE9.Handling.InitEngine,
+                init = JVPBike.Handling.InitEngine,
                 update = Vehicles.Update.Engine,
                 checkEngine = Vehicles.CheckEngine.Engine,
             }
@@ -2185,14 +2214,14 @@ module Base
             category = bodywork,
             specificItem = false,
             area = TireRearRight,
-            itemType = EmreRE9.Muffler,
+            itemType = JVPBike.Muffler,
 
 
 
             lua
             {
-                create = EmreRE9.Parts.CreateBodyPart,
-                init = EmreRE9.Parts.InitBodyPart,
+                create = JVPBike.Parts.CreateBodyPart,
+                init = JVPBike.Parts.InitBodyPart,
                 update = Vehicles.Update.Muffler,
             }
         
@@ -2306,13 +2335,13 @@ module Base
             area = TireFrontLeft,
             lua
             {
-                create = EmreRE9.Lights.Create,
-                init = EmreRE9.Lights.Init,
+                create = JVPBike.Lights.Create,
+                init = JVPBike.Lights.Init,
                 update = Vehicles.Update.Headlight,
             }
             table install
             {
-                complete = EmreRE9.Lights.Init,
+                complete = JVPBike.Lights.Init,
             }
         }
         
@@ -2322,13 +2351,13 @@ module Base
             area = TireRearRight,
             lua
             {
-                create = EmreRE9.Lights.Create,
-                init = EmreRE9.Lights.Init,
+                create = JVPBike.Lights.Create,
+                init = JVPBike.Lights.Init,
                 update = Vehicles.Update.Headlight,
             }
             table install
             {
-                complete = EmreRE9.Lights.Init,
+                complete = JVPBike.Lights.Init,
             }
         }
         
@@ -2385,8 +2414,8 @@ module Base
 
             lua
             {
-                create = EmreRE9.Parts.Door,
-                init = EmreRE9.Parts.Door,
+                create = JVPBike.Parts.Door,
+                init = JVPBike.Parts.Door,
                 use = Vehicles.Use.Door,
             }
         }
@@ -2419,8 +2448,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail02
@@ -2436,8 +2465,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail03
@@ -2453,8 +2482,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail04
@@ -2470,8 +2499,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail05
@@ -2487,8 +2516,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail06
@@ -2504,8 +2533,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail07
@@ -2521,8 +2550,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail08
@@ -2538,8 +2567,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail09
@@ -2555,8 +2584,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail10
@@ -2572,8 +2601,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail11
@@ -2589,8 +2618,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail12
@@ -2606,8 +2635,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail13
@@ -2623,8 +2652,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail14
@@ -2640,8 +2669,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail15
@@ -2657,8 +2686,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail16
@@ -2674,8 +2703,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail17
@@ -2691,8 +2720,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail18
@@ -2708,8 +2737,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail19
@@ -2725,8 +2754,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail20
@@ -2742,8 +2771,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail21
@@ -2759,8 +2788,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
         part JVP_TenereBodyDetail22
@@ -2776,8 +2805,8 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
 }
@@ -2827,7 +2856,7 @@ module Base
             }
             anim idle
             {
-                anim = EMRE_RE9_Idle,
+                anim = JVP_BIKE_Idle,
                 angle = 0 0 0,
                 rate = 1,
                 loop = true,
@@ -2835,7 +2864,7 @@ module Base
             }
             anim enter
             {
-                anim = EMRE_RE9_D_EnterL,
+                anim = JVP_BIKE_D_EnterL,
                 angle = 0 0 0,
                 rate = 1,
                 loop = false,
@@ -2843,7 +2872,7 @@ module Base
             }
             anim exit
             {
-                anim = EMRE_RE9_D_ExitL,
+                anim = JVP_BIKE_D_ExitL,
                 angle = 0 0 0,
                 rate = 1,
                 loop = false,
@@ -2880,7 +2909,7 @@ module Base
             }
             anim idle
             {
-                anim = EMRE_RE9_P_Idle,
+                anim = JVP_BIKE_P_Idle,
                 angle = 0 0 0,
                 rate = 1,
                 loop = true,
@@ -2888,7 +2917,7 @@ module Base
             }
             anim enter
             {
-                anim = EMRE_RE9_P_EnterL,
+                anim = JVP_BIKE_P_EnterL,
                 angle = 0 0 0,
                 rate = 1,
                 loop = false,
@@ -2896,7 +2925,7 @@ module Base
             }
             anim exit
             {
-                anim = EMRE_RE9_P_ExitL,
+                anim = JVP_BIKE_P_ExitL,
                 angle = 0 0 0,
                 rate = 1,
                 loop = false,
@@ -2909,7 +2938,7 @@ module Base
 
             category = bodywork,
             specificItem = false,
-            itemType = EmreRE9.Seat,
+            itemType = JVPBike.Seat,
 
             model Default
             {
@@ -2936,19 +2965,19 @@ module Base
             category = bodywork,
             area = SeatRearLeft,
             specificItem = false,
-            itemType = EmreRE9.Seat,
+            itemType = JVPBike.Seat,
             repairMechanic = true,
             lua
             {
-                create = EmreRE9.Parts.CreatePassengerSeat,
-                init = EmreRE9.Parts.InitPassengerSeat,
+                create = JVPBike.Parts.CreatePassengerSeat,
+                init = JVPBike.Parts.InitPassengerSeat,
             }
         }
         part Seat*
         {
             container
             {
-                test = EmreRE9.ContainerAccess.Never,
+                test = JVPBike.ContainerAccess.Never,
             }
         }
 
@@ -2993,7 +3022,7 @@ module Base
         offRoadEfficiency = 1.4,
         playerDamageProtection = 0.7,
 
-        part RE9CargoRack
+        part BikeCargoRack
         {
             setAllModelsVisible = false,
             category = nodisplay,
@@ -3006,12 +3035,12 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
 
-        part RE9TouringCases
+        part BikeTouringCases
         {
             setAllModelsVisible = false,
             category = nodisplay,
@@ -3024,107 +3053,107 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Parts.InitCargo,
-                init = EmreRE9.Parts.InitCargo,
+                create = JVPBike.Parts.InitCargo,
+                init = JVPBike.Parts.InitCargo,
             }
         }
-        area RE9CaseTop
+        area BikeCaseTop
         {
             xywh = 0 -1.55 .85 .65,
         }
-        part RE9CaseTop
+        part BikeCaseTop
         {
             category = bodywork,
-            area = RE9CaseTop,
+            area = BikeCaseTop,
             container
             {
                 capacity = 250,
-                test = EmreRE9.ContainerAccess.Case,
+                test = JVPBike.ContainerAccess.Case,
             }
             lua
             {
-                create = EmreRE9.Parts.CreateCase,
-                init = EmreRE9.Parts.InitCase,
+                create = JVPBike.Parts.CreateCase,
+                init = JVPBike.Parts.InitCase,
             }
         }
 
-        area RE9CaseFrontLeft
+        area BikeCaseFrontLeft
         {
             xywh = -0.72 0.48 0.70 0.85,
         }
-        part RE9CaseFrontLeft
+        part BikeCaseFrontLeft
         {
             category = bodywork,
-            area = RE9CaseFrontLeft,
+            area = BikeCaseFrontLeft,
             container
             {
                 capacity = 50,
-                test = EmreRE9.ContainerAccess.Case,
+                test = JVPBike.ContainerAccess.Case,
             }
             lua
             {
-                create = EmreRE9.Parts.CreateCase,
-                init = EmreRE9.Parts.InitCase,
+                create = JVPBike.Parts.CreateCase,
+                init = JVPBike.Parts.InitCase,
             }
         }
 
-        area RE9CaseFrontRight
+        area BikeCaseFrontRight
         {
             xywh = 0.72 0.48 0.70 0.85,
         }
-        part RE9CaseFrontRight
+        part BikeCaseFrontRight
         {
             category = bodywork,
-            area = RE9CaseFrontRight,
+            area = BikeCaseFrontRight,
             container
             {
                 capacity = 50,
-                test = EmreRE9.ContainerAccess.Case,
+                test = JVPBike.ContainerAccess.Case,
             }
             lua
             {
-                create = EmreRE9.Parts.CreateCase,
-                init = EmreRE9.Parts.InitCase,
+                create = JVPBike.Parts.CreateCase,
+                init = JVPBike.Parts.InitCase,
             }
         }
 
-        area RE9CaseRearLeft
+        area BikeCaseRearLeft
         {
             xywh = -0.72 -0.83 0.70 0.85,
         }
-        part RE9CaseRearLeft
+        part BikeCaseRearLeft
         {
             category = bodywork,
-            area = RE9CaseRearLeft,
+            area = BikeCaseRearLeft,
             container
             {
                 capacity = 100,
-                test = EmreRE9.ContainerAccess.Case,
+                test = JVPBike.ContainerAccess.Case,
             }
             lua
             {
-                create = EmreRE9.Parts.CreateCase,
-                init = EmreRE9.Parts.InitCase,
+                create = JVPBike.Parts.CreateCase,
+                init = JVPBike.Parts.InitCase,
             }
         }
 
-        area RE9CaseRearRight
+        area BikeCaseRearRight
         {
             xywh = 0.72 -0.83 0.70 0.85,
         }
-        part RE9CaseRearRight
+        part BikeCaseRearRight
         {
             category = bodywork,
-            area = RE9CaseRearRight,
+            area = BikeCaseRearRight,
             container
             {
                 capacity = 100,
-                test = EmreRE9.ContainerAccess.Case,
+                test = JVPBike.ContainerAccess.Case,
             }
             lua
             {
-                create = EmreRE9.Parts.CreateCase,
-                init = EmreRE9.Parts.InitCase,
+                create = JVPBike.Parts.CreateCase,
+                init = JVPBike.Parts.InitCase,
             }
         }
 
@@ -3135,7 +3164,7 @@ module Base
             area = TireFrontLeft,
             wheel = FrontLeft,
             specificItem = false,
-            itemType = EmreRE9.Tire,
+            itemType = JVPBike.Tire,
             repairMechanic = true,
             setAllModelsVisible = false,
             model InflatedTirePlusWheel
@@ -3147,18 +3176,18 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Tires.Create,
-                init = EmreRE9.Tires.Init,
-                update = EmreRE9.Tires.Update,
+                create = JVPBike.Tires.Create,
+                init = JVPBike.Tires.Init,
+                update = JVPBike.Tires.Update,
             }
             table install
             {
-                complete = EmreRE9.Tires.Init,
+                complete = JVPBike.Tires.Init,
                 skills = Mechanics:0,
             }
             table uninstall
             {
-                complete = EmreRE9.Tires.Init,
+                complete = JVPBike.Tires.Init,
                 skills = Mechanics:0,
             }
         }
@@ -3169,7 +3198,7 @@ module Base
             area = TireRearRight,
             wheel = RearRight,
             specificItem = false,
-            itemType = EmreRE9.Tire,
+            itemType = JVPBike.Tire,
             repairMechanic = true,
             setAllModelsVisible = false,
             model InflatedTirePlusWheel
@@ -3181,18 +3210,18 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Tires.Create,
-                init = EmreRE9.Tires.Init,
-                update = EmreRE9.Tires.Update,
+                create = JVPBike.Tires.Create,
+                init = JVPBike.Tires.Init,
+                update = JVPBike.Tires.Update,
             }
             table install
             {
-                complete = EmreRE9.Tires.Init,
+                complete = JVPBike.Tires.Init,
                 skills = Mechanics:0,
             }
             table uninstall
             {
-                complete = EmreRE9.Tires.Init,
+                complete = JVPBike.Tires.Init,
                 skills = Mechanics:0,
             }
         }
@@ -3203,7 +3232,7 @@ module Base
             area = TireFrontLeft,
             wheel = FrontRight,
             specificItem = false,
-            itemType = EmreRE9.SupportTire,
+            itemType = JVPBike.SupportTire,
             repairMechanic = false,
             setAllModelsVisible = false,
             model InflatedTirePlusWheel
@@ -3215,18 +3244,18 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Tires.Support,
-                init = EmreRE9.Tires.Support,
-                update = EmreRE9.Tires.Support,
+                create = JVPBike.Tires.Support,
+                init = JVPBike.Tires.Support,
+                update = JVPBike.Tires.Support,
             }
             table install
             {
-                test = EmreRE9.Tires.BlockMaintenance,
+                test = JVPBike.Tires.BlockMaintenance,
                 skills = Mechanics:0,
             }
             table uninstall
             {
-                test = EmreRE9.Tires.BlockMaintenance,
+                test = JVPBike.Tires.BlockMaintenance,
                 skills = Mechanics:0,
             }
         }
@@ -3237,7 +3266,7 @@ module Base
             area = TireRearRight,
             wheel = RearLeft,
             specificItem = false,
-            itemType = EmreRE9.SupportTire,
+            itemType = JVPBike.SupportTire,
             repairMechanic = false,
             setAllModelsVisible = false,
             model InflatedTirePlusWheel
@@ -3249,18 +3278,18 @@ module Base
             }
             lua
             {
-                create = EmreRE9.Tires.Support,
-                init = EmreRE9.Tires.Support,
-                update = EmreRE9.Tires.Support,
+                create = JVPBike.Tires.Support,
+                init = JVPBike.Tires.Support,
+                update = JVPBike.Tires.Support,
             }
             table install
             {
-                test = EmreRE9.Tires.BlockMaintenance,
+                test = JVPBike.Tires.BlockMaintenance,
                 skills = Mechanics:0,
             }
             table uninstall
             {
-                test = EmreRE9.Tires.BlockMaintenance,
+                test = JVPBike.Tires.BlockMaintenance,
                 skills = Mechanics:0,
             }
         }

@@ -1,37 +1,37 @@
 VERSION = 1,
 
-/* EmreRE9Motorcycle */
-option EmreRE9.EnableSpawns
+/* JVPBikeMotorcycle */
+option JVPBike.EnableSpawns
 {
     type = boolean,
     default = true,
-    page = EmreRE9,
-    translation = EmreRE9_EnableSpawns,
+    page = JVPBike,
+    translation = JVPBike_EnableSpawns,
 }
-option EmreRE9.SpawnFrequency
+option JVPBike.SpawnFrequency
 {
     type = enum,
     numValues = 3,
     default = 2,
-    page = EmreRE9,
-    translation = EmreRE9_SpawnFrequency,
-    valueTranslation = EmreRE9_Frequency,
+    page = JVPBike,
+    translation = JVPBike_SpawnFrequency,
+    valueTranslation = JVPBike_Frequency,
 }
-option EmreRE9.EnablePartLoot
+option JVPBike.EnablePartLoot
 {
     type = boolean,
     default = true,
-    page = EmreRE9,
-    translation = EmreRE9_EnablePartLoot,
+    page = JVPBike,
+    translation = JVPBike_EnablePartLoot,
 }
-option EmreRE9.PartsFrequency
+option JVPBike.PartsFrequency
 {
     type = enum,
     numValues = 3,
     default = 2,
-    page = EmreRE9,
-    translation = EmreRE9_PartsFrequency,
-    valueTranslation = EmreRE9_Frequency,
+    page = JVPBike,
+    translation = JVPBike_PartsFrequency,
+    valueTranslation = JVPBike_Frequency,
 }
 
 /* Cessna172 */

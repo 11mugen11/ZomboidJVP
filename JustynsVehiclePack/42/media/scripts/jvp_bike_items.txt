@@ -1,0 +1,80 @@
+module JVPBike
+{
+    item Tire
+    {
+        ItemType = base:normal,
+        DisplayCategory = VehicleMaintenance,
+        MechanicsItem = TRUE,
+        DisplayName = Tenere Motorcycle Tire,
+        Weight = 6,
+        Icon = JVP_BIKETire,
+        MaxCapacity = 35,
+        ConditionMax = 100,
+        ChanceToSpawnDamaged = 20,
+        ConditionLowerStandard = 0.03,
+        ConditionLowerOffroad = 0.18,
+        WheelFriction = 1.6,
+        WorldStaticModel = Base.JVP_BIKESpareTire,
+    }
+    item SupportTire
+    {
+        ItemType = base:normal,
+        DisplayCategory = VehicleMaintenance,
+        MechanicsItem = TRUE,
+        DisplayName = Tenere Physics Support,
+        Weight = 0,
+        Icon = JVP_BIKETire,
+        MaxCapacity = 35,
+        ConditionMax = 100,
+        ChanceToSpawnDamaged = 0,
+        ConditionLowerStandard = 0,
+        ConditionLowerOffroad = 0,
+        WheelFriction = 1.6,
+    }
+    item TenereGasTank
+    {
+        ItemType = base:normal,
+        DisplayCategory = VehicleMaintenance,
+        MechanicsItem = TRUE,
+        DisplayName = Tenere 23L Fuel Tank,
+        Weight = 6,
+        Icon = JVP_BIKEGasTank,
+        MaxCapacity = 23,
+        ConditionAffectsCapacity = true,
+        ConditionMax = 100,
+    }
+    item Seat
+    {
+        ItemType = base:normal,
+        DisplayCategory = VehicleMaintenance,
+        MechanicsItem = TRUE,
+        DisplayName = Tenere Saddle,
+        Weight = 3,
+        Icon = JVP_BIKESeat,
+        ConditionMax = 100,
+    }
+    item Muffler
+    {
+        ItemType = base:normal,
+        DisplayCategory = VehicleMaintenance,
+        MechanicsItem = TRUE,
+        DisplayName = Tenere Exhaust,
+        Weight = 4,
+        Icon = JVP_BIKEMuffler,
+        ConditionMax = 100,
+        EngineLoudness = 60,
+        ConditionLowerStandard = 0.008,
+        ConditionLowerOffroad = 0.015,
+    }
+}
+module Base
+{
+    model JVP_BIKESpareTire
+    {
+        mesh = vehicles/tenere/JVP_TenereRearWheel|JVP_TenereRearWheel,
+        texture = Vehicles/JVP_Tenere,
+        shader = basicEffect,
+        invertX = FALSE,
+        scale = 0.7,
+    }
+}

@@ -15,7 +15,7 @@
     enough.
 ]]
 Events.OnGameStart.Add(function()
-    local ok, info = pcall(function() return getModInfoByID("EmreAdventureVehiclePack_B42") end)
+    local ok, info = pcall(function() return getModInfoByID("JustynsVehiclePack") end)
     local dir = (ok and info) and info:getDir() or "unknown"
     local ver = "unknown"
     if ok and info then
@@ -25,6 +25,6 @@ Events.OnGameStart.Add(function()
     print(("[Cessna172 BUILD] v%s  loaded from: %s"):format(ver, tostring(dir)))
     -- 1.9.0: no Java. The flight physics is this mod's own Lua (C172Phys).
     local okB, avail = pcall(function() return C172Phys and C172Phys.c172PhysicsAvailable() end)
-    print("[Cessna172 BUILD] Lua flight physics (no Java, no ZombieBuddy needed) ready = " ..
+    print("[Cessna172 BUILD] Lua flight physics ready = " ..
           tostring(okB and avail == true))
 end)

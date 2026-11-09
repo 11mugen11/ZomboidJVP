@@ -131,8 +131,57 @@ local function skySquare(cell, x, y, level, top)
 end
 V._skySquare = skySquare
 
-local function pinOne(id, v, cell, player)
-    local level = V.pinLevels[id] or 0
+-- ---- the camera anchor: the seated player's render-only height ----
+-- 2026-11-08, Justyn: "the camera hops around a lot in flight at max altitude" (Project Viewpoint,
+-- pilot and passenger). Read from Viewpoint's jar (viewpoint.input.Eye / EyeMotion, FP.renderWorld):
+-- seated in first person its eye = the player's (x, y, z) + the head's offset FROM that point, and
+-- that offset is eased (EyeMotion, 0.04 s) and reused one frame stale (Eye.place before the head is
+-- read). Third person pivots on the same eye. So the view is rigid with the cockpit only while the
+-- player's z moves exactly with the airframe - an offset that never changes has nothing to ease.
+-- Up to 1.0.43 the z was (height - datum) / Z, clamped to the top level 31: right up to ~77 m, but
+-- cruise is 86 m (C172Flight CRUISE_BODY_H). Above ~77 m the z froze at 31 while the airframe kept
+-- moving, every bob of the lift controller went into the eased offset, and the eye lagged and
+-- overshot the cockpit around it.
+-- Now, while a 3D camera mod draws, the z is still height / Z (slope 1, so the offset stays
+-- constant), minus a bias that only grows once the top is near: it eases toward what keeps z
+-- ANCHOR_HEADROOM levels under the top, over ANCHOR_BIAS_SEC - far slower than the airframe's own
+-- bobbing, which therefore stays rigid with the eye. The headroom (1.25 levels) is more than the
+-- bias lags behind a full-rate climb (~1.04 levels/s x 1 s), so the hard clamp at 31 is a
+-- safety net that a normal climb to cruise never reaches. Below ~74 m the bias is 0: unchanged.
+-- Without a 3D camera mod (the vanilla 2D view, which centres on this z) nothing changes.
+V.ANCHOR_TOP = 31             -- B42's highest logical level; z is never set above it
+V.ANCHOR_HEADROOM = 1.25      -- levels kept free under the top at cruise (3D camera mods only)
+V.ANCHOR_BIAS_SEC = 1.0       -- how slowly the bias follows the height (3D camera mods only)
+V.anchorBias = {}             -- vehicle id -> { d = levels, at = ms }
+
+local function anchorZ(id, h)
+    local z = (h - (V.TAG_DATUM_M or 1.53)) / Z_M
+    local top = V.ANCHOR_TOP
+    if not (V._cameraModDraws and V._cameraModDraws()) then
+        V.anchorBias[id] = nil
+        return math.max(0, math.min(top, z))
+    end
+    local want = math.max(0, z - (top - V.ANCHOR_HEADROOM))
+    local now = getTimestampMs()
+    local b = V.anchorBias[id]
+    if not b then
+        b = { d = want, at = now }
+        V.anchorBias[id] = b
+    else
+        local dt = (now - b.at) / 1000
+        b.at = now
+        if dt > 1 or dt < 0 then
+            b.d = want                                   -- after a pause or a hitch: no catch-up glide
+        elseif dt > 0 then
+            b.d = b.d + (want - b.d) * (1 - math.exp(-dt / V.ANCHOR_BIAS_SEC))
+        end
+    end
+    return math.max(0, math.min(top, z - b.d))
+end
+V._anchorZ = anchorZ
+
+local function pinOne(id, v, cell, player, levelOverride)
+    local level = levelOverride or V.pinLevels[id] or 0
     local x, y = floor(v:getX()), floor(v:getY())
     local h = P.c172GetBodyHeight(v) or 0
     local top = math.min(31, floor(h / Z_M))
@@ -153,12 +202,14 @@ local function pinOne(id, v, cell, player)
     V.pins[id] = pin
     if moveZ then v:setZ(0) end
     if moveSq then v:setCurrent(sq) end
-    if seated and sq then
+    if seated then
         pin.player, pin.pz, pin.psq = player, player:getZ(), player:getCurrentSquare()
-        -- Render-only camera anchor follows continuous body height, never the roof.
-        -- Stay in B42's valid logical levels even above its highest building floor.
-        player:setZ(math.max(0, math.min(31, (h - (V.TAG_DATUM_M or 1.53)) / Z_M)))
-        player:setCurrent(sq)
+        -- Render-only camera anchor follows continuous body height, never the roof (see anchorZ).
+        -- Pinned even when no outdoor square was found (2026-11-08): it used to be skipped then,
+        -- and for those frames the camera's anchor fell to the engine's floor level - a jump of
+        -- up to 31 levels for a view that eases toward it.
+        player:setZ(anchorZ(id, h))
+        if sq then player:setCurrent(sq) end
     end
 end
 
@@ -169,6 +220,22 @@ local function pin()
     local player = getSpecificPlayer(0)
     for id, v in pairs(P.flying) do
         if not V.pins[id] and not v:isRemovedFromWorld() then pinOne(id, v, cell, player) end
+    end
+    -- A PASSENGER's aircraft (2026-11-08). Another client flies it, so it is never in P.flying and
+    -- was never pinned here: the passenger's camera anchor stayed on the engine's floor level (0 in
+    -- open air, a building's storey low over one) while the cabin was up to 86 m above it, and a
+    -- 3D camera's eased eye lagged the cabin by all of that. Pinned now exactly as the pilot's own
+    -- (vehicle drawn on level 0 and lit by the sky, the player anchored to the airframe), for the
+    -- one remote aircraft THIS player sits in only; everyone else's are left as before. The same
+    -- MP argument holds (see the top): all of it is handed back before the world update sends anything.
+    local own = player and player:getVehicle()
+    if own then
+        P.eachRemoteFlying(function(id, v)
+            if not V.pins[id] and sameVehicle(own, v) then
+                -- no flight controller here to name the surface: the engine's own level for it
+                pinOne(id, v, cell, player, V.pinLevels[id] or floor(v:getZ()))
+            end
+        end)
     end
 end
 
@@ -474,11 +541,11 @@ end
 -- A vehicle that stopped flying is let go of on the next unpin; forget its caches too.
 function V.release(v)
     local ok, id = pcall(function() return v:getId() end)
-    if ok and id then V.pinLevels[id], V.sky[id] = nil, nil end
+    if ok and id then V.pinLevels[id], V.sky[id], V.anchorBias[id] = nil, nil, nil end
 end
 
 Events.OnGameStart.Add(function()
-    V.pins, V.pinLevels, V.sky = {}, {}, {}
+    V.pins, V.pinLevels, V.sky, V.anchorBias = {}, {}, {}, {}
     V.disabled, V.drawOff, V.crewDrawOff, V.tagsOff = false, false, false, false
 end)
 -- Start of the frame, before the world updates: hand everything back.

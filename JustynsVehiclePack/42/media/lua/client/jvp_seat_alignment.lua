@@ -5,8 +5,8 @@ local S = {}
 JVPSeatAlignment = S
 local rovers = { ["Base.lrdisco1"]=true, ["Base.lrdisco1camel"]=true,
                  ["Base.lrdisco1bbar"]=true }
-local poseVars = {"EMRE_RE9Type", "EMRE_RE9Passenger",
-                  "EMRE_RE9Motion", "EMRE_RE9Side"}
+local poseVars = {"JVP_BIKEType", "JVP_BIKEPassenger",
+                  "JVP_BIKEMotion", "JVP_BIKESide"}
 local localPos
 
 function S.update(c)

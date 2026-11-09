@@ -1,8 +1,8 @@
 -- Tenere-only fuel callbacks. VehicleParts invokes update on the server/SP,
 -- with elapsed GAME minutes; Bullet road speed is km per REAL hour.
-EmreRE9 = EmreRE9 or {}
-EmreRE9.TenereFuel = {}
-local F = EmreRE9.TenereFuel
+JVPBike = JVPBike or {}
+JVPBike.TenereFuel = {}
+local F = JVPBike.TenereFuel
 local function isTenere(vehicle)
     local name = vehicle:getScript():getFullName()
     return name == "Base.JVP_Tenere" or name == "Base.JVP_TenereCarrier"

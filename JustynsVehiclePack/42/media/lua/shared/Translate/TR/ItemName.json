@@ -1,7 +1,6 @@
 {
-  "ItemName_EmreRE9.Tire": "RE9 Motosiklet Lastiği",
-  "ItemName_EmreRE9.SupportTire": "RE9 Fizik Desteği",
-  "ItemName_EmreRE9.GasTank": "RE9 Yakıt Deposu",
-  "ItemName_EmreRE9.Seat": "RE9 Sele",
-  "ItemName_EmreRE9.Muffler": "RE9 Egzoz"
+  "ItemName_JVPBike.Tire": "Tenere Motosiklet Lastiği",
+  "ItemName_JVPBike.SupportTire": "Tenere Fizik Desteği",
+  "ItemName_JVPBike.Seat": "Tenere Sele",
+  "ItemName_JVPBike.Muffler": "Tenere Egzoz"
 }

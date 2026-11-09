@@ -1,13 +1,12 @@
 {
-  "IGUI_VehicleNameEMRE_RE9": "Emre RE9 Arazi Motosikleti",
-  "IGUI_VehiclePartRE9CaseFrontLeft": "Sol ön çanta",
-  "IGUI_VehiclePartRE9CaseFrontRight": "Sağ ön çanta",
-  "IGUI_VehiclePartRE9CaseRearLeft": "Sol arka çanta",
-  "IGUI_VehiclePartRE9CaseRearRight": "Sağ arka çanta",
-  "IGUI_RE9_ExitLeft": "Soldan in",
-  "IGUI_RE9_ExitRight": "Sağdan in",
-  "IGUI_RE9_ExitBlocked": "Bu taraftaki iniş yolu kapalı.",
-  "IGUI_VehiclePartRE9CaseTop": "Üst arka çanta",
+  "IGUI_VehiclePartBikeCaseFrontLeft": "Sol ön çanta",
+  "IGUI_VehiclePartBikeCaseFrontRight": "Sağ ön çanta",
+  "IGUI_VehiclePartBikeCaseRearLeft": "Sol arka çanta",
+  "IGUI_VehiclePartBikeCaseRearRight": "Sağ arka çanta",
+  "IGUI_Bike_ExitLeft": "Soldan in",
+  "IGUI_Bike_ExitRight": "Sağdan in",
+  "IGUI_Bike_ExitBlocked": "Bu taraftaki iniş yolu kapalı.",
+  "IGUI_VehiclePartBikeCaseTop": "Üst arka çanta",
   "IGUI_VehicleNameJVP_Tenere": "Yamaha Tenere 700 World Rally",
   "IGUI_VehicleNameJVP_TenereCarrier": "Yamaha Tenere 700 World Rally (Carrier)"
 }

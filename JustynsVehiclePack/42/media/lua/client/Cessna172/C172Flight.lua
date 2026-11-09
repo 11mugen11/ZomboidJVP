@@ -323,6 +323,16 @@ local TUNE = {
     AIR_BRAKE_FLOOR_KMH = 62,
     -- Automatic deceleration once LANDING is requested. MiG: 15.
     LANDING_DECEL_RATE = 4.5,
+    -- LANDING SPEED BY HEIGHT (11-08). The descent rate depends only on altitude, but the
+    -- speed used to decay on a timer: from cruise it reached LOW_SPEED_FLOOR_KMH ~13 s into
+    -- a ~40 s descent from the high cruise, so most of the approach crawled at 12 km/h.
+    -- Now the approach holds LANDING_APPROACH_KMH until LANDING_SLOW_ALTITUDE, then slows in
+    -- proportion to height, reaching LANDING_TOUCHDOWN_KMH at the flare. Speed is only ever
+    -- reduced (at LANDING_DECEL_RATE), never added, so a slow entry is not sped up.
+    LANDING_APPROACH_KMH  = 65,   -- above the 39.6 stall, just under the 70 level speed
+    LANDING_SLOW_ALTITUDE = 10.0, -- altitude units (~17 m real) where the slowdown starts;
+                                  -- with the 4.5 km/h/s cap it touches down at ~29 km/h
+    LANDING_TOUCHDOWN_KMH = 25,
     -- Simulated airspeed is handed to the real drivetrain on touchdown, capped here.
     -- High enough that the rollout is a real rollout the player steers and brakes through.
     TOUCHDOWN_SPEED_CAP = 70,
@@ -1730,8 +1740,16 @@ local function updateFlightKinematics(vehicle, st, cfg, wantThrust, wantSlow, en
 
     -- SPEED. One branch per state, no interaction with the turn input below.
     if st.mode == "LANDING" then
-        st.airSpeed = math.max(TUNE.LOW_SPEED_FLOOR_KMH,
-                               st.airSpeed - TUNE.LANDING_DECEL_RATE * dt)
+        -- Target speed falls with height: approach speed up high, touchdown speed at the flare.
+        local slowSpan = math.max(0.1, TUNE.LANDING_SLOW_ALTITUDE - TUNE.FLARE_ALTITUDE)
+        local heightFrac = math.max(0, math.min(1,
+                               ((st.altitude or 0) - TUNE.FLARE_ALTITUDE) / slowSpan))
+        local target = TUNE.LANDING_TOUCHDOWN_KMH
+                     + (TUNE.LANDING_APPROACH_KMH - TUNE.LANDING_TOUCHDOWN_KMH) * heightFrac
+        if st.airSpeed > target then
+            st.airSpeed = math.max(target, st.airSpeed - TUNE.LANDING_DECEL_RATE * dt)
+        end
+        st.airSpeed = math.max(TUNE.LOW_SPEED_FLOOR_KMH, st.airSpeed)
     elseif wantThrust then
         -- THRUST from the engine, propeller, oil system and fuel delivery. Applied to the
         -- ACCELERATION rather than to the speed itself, so a sick engine takes longer to

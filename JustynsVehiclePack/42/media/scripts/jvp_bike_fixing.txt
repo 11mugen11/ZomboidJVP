@@ -1,0 +1,37 @@
+module Base
+{
+
+    fixing TenereGasTankWelding
+    {
+        Require = JVPBike.TenereGasTank,
+        GlobalItem = Base.BlowTorch=5,
+        ConditionModifier = 1.2,
+        Fixer = Base.SheetMetal; MetalWelding=3;Mechanics=4,
+        Fixer = Base.SmallSheetMetal=2; MetalWelding=3;Mechanics=4,
+    }
+
+    fixing BikeMufflerWelding
+    {
+        Require = JVPBike.Muffler,
+        GlobalItem = Base.BlowTorch=5,
+        ConditionModifier = 1.2,
+        Fixer = Base.SheetMetal; MetalWelding=3;Mechanics=4,
+        Fixer = Base.SmallSheetMetal=2; MetalWelding=3;Mechanics=4,
+    }
+
+    fixing BikeSeatRepair
+    {
+        Require = JVPBike.Seat,
+        ConditionModifier = 0.8,
+        Fixer = Base.DuctTape=2;Mechanics=1,
+        Fixer = Base.Glue=2;Mechanics=2,
+    }
+
+    fixing BikeTirePatch
+    {
+        Require = JVPBike.Tire,
+        ConditionModifier = 0.5,
+        Fixer = Base.DuctTape=2;Mechanics=2,
+        Fixer = Base.Glue=2;Mechanics=2,
+    }
+}

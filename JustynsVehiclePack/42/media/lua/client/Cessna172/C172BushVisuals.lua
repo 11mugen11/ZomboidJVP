@@ -43,10 +43,10 @@ local function tick()
                 state.navigation=on
             end
             local part=v:getPartById("TruckBed")
-            local carrier=EmreRE9 and EmreRE9.Carrier
+            local carrier=JVPBike and JVPBike.Carrier
             local record
             if carrier then record=carrier.Record(v)
-            else record=part and part:getModData().emreRE9Carrier end
+            else record=part and part:getModData().jvpBikeCarrier end
             local mounted=record and record.role=="car" and record.token~=nil or false
             do
                 setModels(v,mountedIds,mounted);state.mounted=mounted

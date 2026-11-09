@@ -62,7 +62,7 @@ local function register()
     for _,id in ipairs(C172Variants.ids) do
         if id~=C172Aviation.AIRCRAFT_ID then
             local accepted=Aviation.registerAircraft{
-                id=id, name="Cessna 172 ("..C172Variants.colors[id]..")",
+                id=id, name="Cessna 172 ("..C172Variants.label(id)..")",
                 minLevel=C172Aviation.MIN_LEVEL, mod="Cessna172", apiVersion=1,
             }
             ok=accepted and ok

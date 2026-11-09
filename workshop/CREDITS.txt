@@ -1,0 +1,30 @@
+Justyn's Adventure Pack - Credits
+================================
+
+Cessna 172 aircraft model
+  "Plane" by osmosikum
+  https://sketchfab.com/3d-models/plane-cedc8a07370747f7b0d14400cdf2faf9
+  Licensed under Creative Commons Attribution 4.0 (CC BY 4.0)
+  http://creativecommons.org/licenses/by/4.0/
+  Changes: re-oriented, rescaled, split into parts, propeller separated,
+  materials packed into one texture atlas, bush conversion and paint variants.
+
+Cessna 172 flight systems
+  Based on the Cessna 172 flight mod by RentCollectorClips.
+
+Land Rover Discovery
+  Vehicle model and textures from the Land Rover Discovery (lrdisco1) mod.
+  The cabin interior adapts The Indie Stone's base-game pickup truck parts.
+
+Yamaha Tenere 700
+  World Rally Edition model and textures from a source archive with no
+  author or licence information. Authorship is not claimed by this pack.
+  Riding, carrier and parts systems adapted from an adventure-motorcycle mod
+  whose author is not identified in its files. Engine audio samples are
+  attributed in that mod to a Backcountry ATV sound archive.
+
+Mobile generator trailer
+  Model, textures, icons and generator logic from Autotsar Trailers by iBrRus,
+  with battery-charger slots from Tsar's Common Library.
+
+All original authors retain ownership of their work.

@@ -1,0 +1,148 @@
+module Base
+{
+    /* Bike-specific file clips; no vanilla engine event is replaced globally. */
+    sound JVP_BIKEEngineBed
+    {
+        category = Vehicle,
+        master = VehicleEngine,
+        loop = true,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/jvp_bike/JVP_BIKEEngineBed.wav,
+            distanceMin = 3,
+            distanceMax = 4,
+            volume = 0.00,
+        }
+    }
+
+    sound JVP_BIKEEngineL1
+    {
+        category = Vehicle,
+        master = VehicleEngine,
+        loop = true,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/jvp_bike/JVP_BIKEEngineL1.wav,
+            distanceMin = 3,
+            distanceMax = 60,
+            volume = 1.00,
+        }
+    }
+
+    sound JVP_BIKEEngineL2
+    {
+        category = Vehicle,
+        master = VehicleEngine,
+        loop = true,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/jvp_bike/JVP_BIKEEngineL2.wav,
+            distanceMin = 3,
+            distanceMax = 60,
+            volume = 1.00,
+        }
+    }
+
+    sound JVP_BIKEEngineL3
+    {
+        category = Vehicle,
+        master = VehicleEngine,
+        loop = true,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/jvp_bike/JVP_BIKEEngineL3.wav,
+            distanceMin = 3,
+            distanceMax = 60,
+            volume = 1.00,
+        }
+    }
+
+    sound JVP_BIKEEngineStart
+    {
+        category = Vehicle,
+        master = VehicleEngine,
+        loop = false,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/jvp_bike/JVP_BIKEEngineStart.wav,
+            distanceMin = 3,
+            distanceMax = 60,
+            volume = 0.85,
+        }
+    }
+
+    sound JVP_BIKEEngineShutdown
+    {
+        category = Vehicle,
+        master = VehicleEngine,
+        loop = false,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/jvp_bike/JVP_BIKEEngineShutdown.wav,
+            distanceMin = 3,
+            distanceMax = 60,
+            volume = 0.80,
+        }
+    }
+
+    sound JVP_BIKEIgnitionFail
+    {
+        category = Vehicle,
+        master = VehicleEngine,
+        loop = false,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/jvp_bike/JVP_BIKEIgnitionFail.wav,
+            distanceMin = 3,
+            distanceMax = 60,
+            volume = 0.80,
+        }
+    }
+
+    sound JVP_BIKENoPower
+    {
+        category = Vehicle,
+        master = VehicleEngine,
+        loop = false,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/jvp_bike/JVP_BIKENoPower.wav,
+            distanceMin = 3,
+            distanceMax = 18,
+            volume = 0.70,
+        }
+    }
+
+    sound JVP_BIKEHandBrake
+    {
+        category = Vehicle,
+        master = VehicleEngine,
+        loop = false,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/jvp_bike/JVP_BIKEHandBrake.wav,
+            distanceMin = 3,
+            distanceMax = 14,
+            volume = 0.45,
+        }
+    }
+
+}

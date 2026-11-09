@@ -42,6 +42,8 @@ function JVPGenTrailerCommands.setEngine(trailer, activate)
             trailer:transmitPartUsedDelta(batteryPart)
         end
         JVPGenTrailer.setEngineRunning(trailer, true)
+        -- Keep the part scripts (fuel burn, generator sync) running from now on.
+        trailer:setNeedPartsUpdate(true)
     else
         JVPGenTrailer.setEngineRunning(trailer, false)
         -- Cut the generator now rather than waiting for the next part update.
@@ -70,7 +72,7 @@ function JVPGenTrailerCommands.connect(trailer)
     if JVPGenTrailer.getGenerator(earthing) then return end
 
     local generator = IsoGenerator.new(instanceItem(JVPGenTrailer.POWER_UNIT), sqr:getCell(), sqr)
-    generator:setFuel(gasTank:getContainerContentAmount() / gasTank:getContainerCapacity() * 100)
+    JVPGenTrailer.syncGeneratorFuel(generator, gasTank)
     local motor = trailer:getPartById("JVPGenEngine")
     generator:setCondition(motor and motor:getCondition() or 80)
     generator:setConnected(true)

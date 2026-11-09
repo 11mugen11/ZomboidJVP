@@ -93,6 +93,53 @@ function JVPGenTrailer.isHitched(trailer)
     return trailer:getVehicleTowedBy() ~= nil or trailer:getVehicleTowing() ~= nil
 end
 
+-- The native IsoGenerator stores litres capped at getMaxFuel() (10 on B42),
+-- not a percentage. Mirror the trailer tank's fill level into that range.
+-- While the tank has fuel the generator keeps at least 1 L, so its own
+-- hourly burn can't switch it off before the trailer's tank runs dry; the
+-- trailer's Update.Engine stops the motor when the tank is empty.
+function JVPGenTrailer.syncGeneratorFuel(generator, gasTank)
+    if not generator or not gasTank or gasTank:getContainerCapacity() <= 0 then return end
+    local amount = gasTank:getContainerContentAmount()
+    local maxFuel = generator:getMaxFuel()
+    local fuel = 0
+    if amount > 0 then
+        fuel = math.max(math.min(maxFuel, 1.0), amount / gasTank:getContainerCapacity() * maxFuel)
+    end
+    generator:setFuel(fuel)
+end
+
+-- Vehicle part scripts only run while BaseVehicle.needPartsUpdate is set.
+-- Vanilla sets it from engine state changes and drivers, neither of which
+-- this trailer has, so without this the trailer updated once when started
+-- and then never again: the native generator ran on its own internal fuel,
+-- switched itself off when that ran out, and the trailer's running flag
+-- (and motor sound) stayed on.
+function JVPGenTrailer.keepUpdating(trailer)
+    if trailer and JVPGenTrailer.isEngineRunning(trailer) then
+        trailer:setNeedPartsUpdate(true)
+    end
+end
+
+-- Server/SP: re-arm running trailers every game minute, which also covers
+-- trailers that were running when the save was loaded or their chunk streamed in.
+local function keepRunningTrailersUpdating()
+    if isClient() then return end
+    local cell = getCell()
+    local vehicles = cell and cell:getVehicles()
+    if not vehicles then return end
+    -- B42 returns a live Set; snapshot it before walking (as C172Parking does).
+    local snapshot = ArrayList.new()
+    snapshot:addAll(vehicles)
+    for i=0,snapshot:size()-1 do
+        local v = snapshot:get(i)
+        if v and v:getPartById("JVPGenEngine") then
+            JVPGenTrailer.keepUpdating(v)
+        end
+    end
+end
+Events.EveryOneMinute.Add(keepRunningTrailersUpdating)
+
 --- Engine ------------------------------------------------------------------------
 
 -- Mirrors Vehicles.Create.Engine's condition roll without the VehicleEngine plumbing.
@@ -144,17 +191,26 @@ function JVPGenTrailer.Update.Engine(vehicle, part, elapsedMinutes)
         end
     end
     local generator = JVPGenTrailer.getGenerator(vehicle:getPartById("JVPGenEarthing"))
-    if generator then
-        if JVPGenTrailer.isEngineRunning(vehicle) then
+    if JVPGenTrailer.isEngineRunning(vehicle) then
+        JVPGenTrailer.keepUpdating(vehicle)
+        if generator then
+            -- Re-arms the generator if its own update switched it off while
+            -- the trailer still has fuel (it no-ops while already on).
+            JVPGenTrailer.syncGeneratorFuel(generator, vehicle:getPartById("GasTank"))
             generator:setActivated(true)
             generator:getModData().generatorTimer = 5
-            vehicle:updateParts()
-        else
+        end
+    else
+        if generator then
             generator:setActivated(false)
             if generator:getModData().generatorTimer and generator:getModData().generatorTimer > 0 then
                 generator:getModData().generatorTimer = generator:getModData().generatorTimer - 1
-                vehicle:updateParts()
             end
+        end
+        -- Idle like a parked car once the motor is off and has cooled down.
+        local timer = generator and generator:getModData().generatorTimer or 0
+        if (tonumber(part:getModData().temperature) or 0) <= 0 and timer <= 0 then
+            vehicle:setNeedPartsUpdate(false)
         end
     end
 end
@@ -191,9 +247,8 @@ function JVPGenTrailer.Update.GasTank(trailer, part, elapsedMinutes)
     JVPGenTrailer.burnFuel(trailer, part, elapsedMinutes)
     local generator = JVPGenTrailer.getGenerator(trailer:getPartById("JVPGenEarthing"))
     if generator then
-        local amount = part:getContainerContentAmount()
-        if elapsedMinutes > 0 and amount > 0 and JVPGenTrailer.isEngineRunning(trailer) then
-            generator:setFuel(amount / part:getContainerCapacity() * 100)
+        if elapsedMinutes > 0 and JVPGenTrailer.isEngineRunning(trailer) then
+            JVPGenTrailer.syncGeneratorFuel(generator, part)
         end
         local enginePart = trailer:getPartById("JVPGenEngine")
         local enginePartCondition = enginePart and enginePart:getCondition() or 0

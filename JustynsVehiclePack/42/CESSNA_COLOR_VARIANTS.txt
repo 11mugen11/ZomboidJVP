@@ -5,6 +5,40 @@ Separate cheat/admin vehicle-spawn entries:
   Base.Cessna172Blue    Cessna 172 (Blue)
   Base.Cessna172Green   Cessna 172 (Green)
   Base.Cessna172Yellow  Cessna 172 (Yellow)
+  Base.Cessna172Black   Cessna 172 (Black) - all-black airframe, orange wingtip bands
+
+BLACK VARIANT: both airframe paints (the cream and the red) are black with
+their original shading, weathering spots kept. Only the red bands just inboard
+of each wingtip are orange (selected through the wing meshes' UVs; those texels
+are used nowhere else). Motorcycle islands, gear swatches such as the first-aid
+cross, glass, lights and alpha are unchanged.
+
+  Base.Cessna172Desert  Cessna 172 (RAF Desert) - WW2 desert camouflage, no markings
+
+RAF DESERT VARIANT: paint only, no markings (no roundels, fin flash, codes,
+serials or nose art). Top and sides are a two-tone disruptive camouflage of
+light sand (#C9A66B) with irregular dark earth (#8A6A44) patches; undersides are
+light azure blue (#9EC4D9) with a fairly sharp line along the lower fuselage and
+on the wing and tailplane undersides. Model/texture suffix is "Desert"
+(Vehicles_Cessna172_ShellDesert, C172BushDetail1Desert...); the readable name
+"RAF Desert" comes from C172Variants.labels.
+
+How the texture was made: the paint texels are exactly the ones the Black
+variant recolored (cream + red airframe paint), so every other texel and all
+alpha values are byte-identical to the red shell. Each paint texel was traced
+back through the meshes' UVs (body, bush details 1-5, wheels, nav lights, prop)
+to its 3D surface point and normal:
+  - The airframe meshes are double-sided (inverted twin faces share the same
+    UVs), so only faces visible from outside (26-direction depth test) count.
+  - Underside = surface normal more than ~16 degrees below horizontal.
+  - Texels shared by several faces (low-detail swatch areas, e.g. the rear
+    fuselage and tail) take an area-weighted vote biased toward the topside,
+    since the game camera looks down on the aircraft. The tail surfaces sample
+    one flat swatch, so they read as plain sand rather than patterned camo.
+  - The camo pattern is 3D noise on the surface position, mirrored left/right
+    so the shared left/right UV islands match.
+The original paint's luminance is carried over, so panel shading and the
+weathering chips stay as they were.
 
 The three duplicates use the same meshes, stats, part order, wheel physics,
 fuel system, 800-capacity baggage, pilot poses, spinning propeller, carrier and

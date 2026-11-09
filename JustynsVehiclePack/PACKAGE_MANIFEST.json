@@ -1,6 +1,6 @@
 {
   "mod_id": "EmreAdventureVehiclePack_B42",
-  "version": "1.0.43",
+  "version": "1.0.44",
   "sources": [
     "EmreRE9Motorcycle",
     "lrdisco1",
@@ -799,7 +799,7 @@
       "sources": [
         "Cessna172\\42\\media\\lua\\client\\Cessna172\\C172Presentation.lua"
       ],
-      "sha256": "2576e113d3d40dceb94b0f6814579cb635e1530583541d6820f6342eea8b1f0d"
+      "sha256": "ead49f5b2eb12c94d5a3e8ea4a0caac022dd21fbad0761c984040f22ed981592"
     },
     {
       "file": "42/media/lua/client/Cessna172/C172PropSpin.lua",
@@ -995,7 +995,7 @@
       "sources": [
         "Cessna172\\42\\media\\lua\\shared\\Cessna172\\C172Aviation.lua"
       ],
-      "sha256": "50b9922b795fcf159561b8274ad10945b22543706d9f0886d44eb8bbf781692c"
+      "sha256": "d360e5d6fa6e62bf7e04a14b47b6577f93a0c16fc8b04a1b98275bb219196c9e"
     },
     {
       "file": "42/media/lua/shared/Cessna172/C172Config.lua",
@@ -1041,7 +1041,7 @@
         "Cessna172\\42\\media\\lua\\shared\\Translate\\EN\\IG_UI.json"
       ],
       "merged": true,
-      "sha256": "bab13dae76842af1316fe503523e9268bea90207ca8a72eea54b5d9ffc65715b"
+      "sha256": "e664ed14fa87364bdea420b5a714194057cee6030f0a64e222b7a4b4e71a42e7"
     },
     {
       "file": "42/media/lua/shared/Translate/EN/ItemName.json",
@@ -1313,7 +1313,7 @@
       "sources": [
         "TENERE / JustynsVehiclePack adaptation"
       ],
-      "sha256": "eb88907ca7d894448bd760b3d6c9ec4baef597ea6a46c803d1365469b8787e9c"
+      "sha256": "b0cdd8c6587a66241b4cea2af964345698deac81d6d61d13802d21e59e6fe514"
     },
     {
       "file": "42/media/models_X/vehicles/tenere/JVP_TenereBodyDetail09.fbx",
@@ -2216,7 +2216,7 @@
       "sources": [
         "TENERE / JustynsVehiclePack adaptation"
       ],
-      "sha256": "84b590dce71d879d70a0fdb4498f8c5fe517831f2af4cf8d8a4e2defbe856d08"
+      "sha256": "51c0ca6f373e27ad01ff6a7a123939e7149655500da89ebd89aa8150e9401672"
     },
     {
       "file": "42/poster.png",
@@ -2237,7 +2237,7 @@
       "sources": [
         "TENERE / JustynsVehiclePack adaptation"
       ],
-      "sha256": "0d3c0afbcc3095bba140e6805544fe2717246a318a3719475d30d30333d69a1f"
+      "sha256": "1d066608ac7bc3737192b2b78bf605b2b9fa60f612bf64ab320e1909ee3ed234"
     },
     {
       "file": "common/media/AnimSets/c172_keep.txt",
@@ -2258,7 +2258,7 @@
       "sources": [
         "lrdisco1\\common\\media\\models_X\\vehicles\\JVP_LRInteriorCabin.fbx"
       ],
-      "sha256": "be47d09da49c78864bd719ddda767654df40f77386e741b8355a584bf42af46c"
+      "sha256": "eb5cde7d28996b9fecf9a0c1eeb19cfd851278c0e129c43e044ec762c93cfe7d"
     },
     {
       "file": "common/media/models_X/vehicles/JVP_LRSeatFrontLeft.fbx",
@@ -2419,7 +2419,7 @@
       "sources": [
         "lrdisco1\\common\\media\\textures\\Vehicles\\Vehicles_lrdisco1_Mask.png"
       ],
-      "sha256": "6f4ea626340900301dba1adef02c9658b33610fe6638fa8ffbbed62fa976fa9a"
+      "sha256": "d00fccf515c26e33b1803f9387f08502ccfe5c59152b245c9d28a1617619add4"
     },
     {
       "file": "common/media/textures/Vehicles/Vehicles_lrdisco1_OpaqueWindowMask.png",
@@ -2440,14 +2440,14 @@
       "sources": [
         "lrdisco1\\common\\media\\textures\\Vehicles\\Vehicles_lrdisco1_Shell.png"
       ],
-      "sha256": "166a5cf0ba18f3b872d30389d6dd482c02541217ef6283c650d012a18a2cb93b"
+      "sha256": "9c9fc343fcb558ffae00ff14bed6a06e1b1ac490cafdac954b755a01ea2cff50"
     },
     {
       "file": "common/media/textures/Vehicles/Vehicles_lrdisco1camel_Shell.png",
       "sources": [
         "lrdisco1\\common\\media\\textures\\Vehicles\\Vehicles_lrdisco1camel_Shell.png"
       ],
-      "sha256": "e9534e14d6afbeed556bca669ea76bb53ab2ddcf99648bd17df303b3bbbca0d0"
+      "sha256": "23eaddc5379ac2567811b56375b3f75a65e06c58ff01a9ce9ce7ac1774acaaf4"
     },
     {
       "file": "common/media/textures/Vehicles/vehicles_lrdisco1_wheel.png",
@@ -2510,7 +2510,7 @@
       "sources": [
         "TENERE / JustynsVehiclePack adaptation"
       ],
-      "sha256": "84b590dce71d879d70a0fdb4498f8c5fe517831f2af4cf8d8a4e2defbe856d08"
+      "sha256": "51c0ca6f373e27ad01ff6a7a123939e7149655500da89ebd89aa8150e9401672"
     },
     {
       "file": "poster.png",
@@ -2615,21 +2615,21 @@
       "sources": [
         "AutotsarTrailers\\42.20\\media\\lua\\server\\Trailers\\Trailers.lua; tsarslib\\common\\media\\lua\\server\\CommonTemplates\\CommonTemplates.lua (ported)"
       ],
-      "sha256": "e4b89fa2ba0c6121f2ae9d3de7b183edb44663cc5ed5e6e201dedf04399f0b6d"
+      "sha256": "9c7b86eabde0c1154feeb4b5bca03df42e036a640f58c4aeea9fc7e7fff24d25"
     },
     {
       "file": "42/media/lua/server/JVPGenTrailer/JVPGenTrailerCommands.lua",
       "sources": [
         "AutotsarTrailers\\42.20\\media\\lua\\server\\Trailers\\TrailerCommands.lua (ported)"
       ],
-      "sha256": "2ada33d8d0aead200ef39b9e7da877ca98350352e384920b0edfb28bb3e8b306"
+      "sha256": "432254b16d0d87fae145274a51b8126f4ce25a8fd6c8df99584d0f39925ddacb"
     },
     {
       "file": "42/media/lua/shared/TimedActions/JVPISActivateGenTrailer.lua",
       "sources": [
         "AutotsarTrailers\\42.20\\media\\lua\\shared\\TimedActions\\ISActivateTrailerGenerator.lua (ported)"
       ],
-      "sha256": "c30b1d41b7776641e13519321173d7391a43c1f05b3c4c1aff624085e8e2bf45"
+      "sha256": "9084f3c6f8ee2553624ac523b80f2d5b1ec975005d057424db1d735873aab0dd"
     },
     {
       "file": "42/media/lua/shared/TimedActions/JVPISConnectGenTrailer.lua",
@@ -3138,7 +3138,7 @@
     },
     {
       "file": "42/CESSNA_COLOR_VARIANTS.txt",
-      "sha256": "4a5f31d32167711e8e023f604e80431240be252edcd97a8a06784153d59208bb"
+      "sha256": "7ec4a38c25e83300dfda8ad70ba9d75112bb24c4e24e72d56708f5594b7a688b"
     },
     {
       "file": "42/CESSNA_FIXED_CRUISE.txt",
@@ -3626,7 +3626,7 @@
     },
     {
       "file": "42/media/lua/client/Cessna172/C172Flight.lua",
-      "sha256": "784bc311a39e2e66c0e964e56323b7a067af4ebdbd82ccb36b85119aa48ab0b2"
+      "sha256": "1b06a570b8649003f96d5a01885ff4fe0ac2b3b277bd5f668d3300296aa37603"
     },
     {
       "file": "42/media/lua/client/Cessna172/C172FlightXP.lua",
@@ -3674,7 +3674,7 @@
     },
     {
       "file": "42/media/lua/client/Cessna172/C172Presentation.lua",
-      "sha256": "3576ac748adb6a7fffc2dd905792a787aa23a973b124f355f150455138e1cc76"
+      "sha256": "ead49f5b2eb12c94d5a3e8ea4a0caac022dd21fbad0761c984040f22ed981592"
     },
     {
       "file": "42/media/lua/client/Cessna172/C172PropSpin.lua",
@@ -3782,11 +3782,11 @@
     },
     {
       "file": "42/media/lua/server/JVPGenTrailer/JVPGenTrailer.lua",
-      "sha256": "e4b89fa2ba0c6121f2ae9d3de7b183edb44663cc5ed5e6e201dedf04399f0b6d"
+      "sha256": "9c7b86eabde0c1154feeb4b5bca03df42e036a640f58c4aeea9fc7e7fff24d25"
     },
     {
       "file": "42/media/lua/server/JVPGenTrailer/JVPGenTrailerCommands.lua",
-      "sha256": "2ada33d8d0aead200ef39b9e7da877ca98350352e384920b0edfb28bb3e8b306"
+      "sha256": "432254b16d0d87fae145274a51b8126f4ce25a8fd6c8df99584d0f39925ddacb"
     },
     {
       "file": "42/media/lua/server/Vehicles/emre_re9_loot.lua",
@@ -3814,7 +3814,7 @@
     },
     {
       "file": "42/media/lua/shared/Cessna172/C172Aviation.lua",
-      "sha256": "8b9df2048c8b0e57ad395ae026ed69a7449a3ced4a027be67783bed053b7b877"
+      "sha256": "d360e5d6fa6e62bf7e04a14b47b6577f93a0c16fc8b04a1b98275bb219196c9e"
     },
     {
       "file": "42/media/lua/shared/Cessna172/C172Config.lua",
@@ -3842,7 +3842,7 @@
     },
     {
       "file": "42/media/lua/shared/Cessna172/C172Variants.lua",
-      "sha256": "93e03d30d4a0828af91700da044da329d0c3234abc284da22301ddd93a14d5d5"
+      "sha256": "5299f739cc58616f2dfef616161171d58565127e1896dd56260e8d665ce81b27"
     },
     {
       "file": "42/media/lua/shared/JVPGenTrailerSpawn.lua",
@@ -3850,7 +3850,7 @@
     },
     {
       "file": "42/media/lua/shared/TimedActions/JVPISActivateGenTrailer.lua",
-      "sha256": "c30b1d41b7776641e13519321173d7391a43c1f05b3c4c1aff624085e8e2bf45"
+      "sha256": "9084f3c6f8ee2553624ac523b80f2d5b1ec975005d057424db1d735873aab0dd"
     },
     {
       "file": "42/media/lua/shared/TimedActions/JVPISConnectGenTrailer.lua",
@@ -3870,7 +3870,7 @@
     },
     {
       "file": "42/media/lua/shared/Translate/EN/IG_UI.json",
-      "sha256": "1b315f60d3ed98a62d39b7c8bf26aa049b701d0d59a5997940c744567bee5d1d"
+      "sha256": "e664ed14fa87364bdea420b5a714194057cee6030f0a64e222b7a4b4e71a42e7"
     },
     {
       "file": "42/media/lua/shared/Translate/EN/ItemName.json",
@@ -4030,7 +4030,7 @@
     },
     {
       "file": "42/media/models_X/vehicles/tenere/JVP_TenereBodyDetail08.fbx",
-      "sha256": "eb88907ca7d894448bd760b3d6c9ec4baef597ea6a46c803d1365469b8787e9c"
+      "sha256": "b0cdd8c6587a66241b4cea2af964345698deac81d6d61d13802d21e59e6fe514"
     },
     {
       "file": "42/media/models_X/vehicles/tenere/JVP_TenereBodyDetail09.fbx",
@@ -4182,7 +4182,7 @@
     },
     {
       "file": "42/media/scripts/vehicles/jvp_tenere_vehicle.txt",
-      "sha256": "0bc98b3e849481c0177eec46813e2609ce71ccebac18df1a8dfb907afe47cf8f"
+      "sha256": "e598b6fd328db9c45328e1185e2f2839886e7a146ac4cad65299159eddfd452b"
     },
     {
       "file": "42/media/scripts/vehicles/lrdisco1.txt",
@@ -4206,7 +4206,7 @@
     },
     {
       "file": "42/media/scripts/vehicles/vehicle_cessna172_colors.txt",
-      "sha256": "29e095b89aaab68ab122c1f202227f824b8d24ca2135ea66bdebb2e821c1d66b"
+      "sha256": "65e53819867d115849aa0a8a1be880008edd82259803fa624a5504e514f0ad46"
     },
     {
       "file": "42/media/shaders/Cessna172_nav.frag",
@@ -4610,7 +4610,7 @@
     },
     {
       "file": "42/mod.info",
-      "sha256": "100d74ec2887792f3e16dbe1216d9de3aa727e05742f659d78d1c9039719cc86"
+      "sha256": "51c0ca6f373e27ad01ff6a7a123939e7149655500da89ebd89aa8150e9401672"
     },
     {
       "file": "42/poster.png",
@@ -4622,7 +4622,7 @@
     },
     {
       "file": "INSTALL_AND_USE.txt",
-      "sha256": "490d4e8b4de7e2d0aa3c8252124a3f6326752aa5cc733ba46c6da26b8ed9f90d"
+      "sha256": "1d066608ac7bc3737192b2b78bf605b2b9fa60f612bf64ab320e1909ee3ed234"
     },
     {
       "file": "MOBILE_GENERATOR.txt",
@@ -4638,7 +4638,7 @@
     },
     {
       "file": "common/media/models_X/vehicles/JVP_LRInteriorCabin.fbx",
-      "sha256": "be47d09da49c78864bd719ddda767654df40f77386e741b8355a584bf42af46c"
+      "sha256": "eb5cde7d28996b9fecf9a0c1eeb19cfd851278c0e129c43e044ec762c93cfe7d"
     },
     {
       "file": "common/media/models_X/vehicles/JVP_LRSeatFrontLeft.fbx",
@@ -4865,6 +4865,14 @@
       "sha256": "008118ad1aa8849e678fb7e58e324f211547fa2992c1a0340b84b628516b0151"
     },
     {
+      "file": "common/media/textures/Vehicles/Vehicles_Cessna172_ShellBlack.png",
+      "sha256": "ea13df6a79e647d8895f938e40952c4936748cf97ecae221d510ba2910863298"
+    },
+    {
+      "file": "common/media/textures/Vehicles/Vehicles_Cessna172_ShellDesert.png",
+      "sha256": "de09a110d35c413a72bbfc17e25411a66f7eb47e9f2b83725f0774403371eecc"
+    },
+    {
       "file": "common/media/textures/Vehicles/Vehicles_lrdisco1_Blood.png",
       "sha256": "2d118e53679089a473793ffdcc4db8352a8243040d28325066cb336ae25c9c20"
     },
@@ -4882,7 +4890,7 @@
     },
     {
       "file": "common/media/textures/Vehicles/Vehicles_lrdisco1_Mask.png",
-      "sha256": "6f4ea626340900301dba1adef02c9658b33610fe6638fa8ffbbed62fa976fa9a"
+      "sha256": "d00fccf515c26e33b1803f9387f08502ccfe5c59152b245c9d28a1617619add4"
     },
     {
       "file": "common/media/textures/Vehicles/Vehicles_lrdisco1_OpaqueWindowMask.png",
@@ -4894,11 +4902,11 @@
     },
     {
       "file": "common/media/textures/Vehicles/Vehicles_lrdisco1_Shell.png",
-      "sha256": "166a5cf0ba18f3b872d30389d6dd482c02541217ef6283c650d012a18a2cb93b"
+      "sha256": "9c9fc343fcb558ffae00ff14bed6a06e1b1ac490cafdac954b755a01ea2cff50"
     },
     {
       "file": "common/media/textures/Vehicles/Vehicles_lrdisco1camel_Shell.png",
-      "sha256": "e9534e14d6afbeed556bca669ea76bb53ab2ddcf99648bd17df303b3bbbca0d0"
+      "sha256": "23eaddc5379ac2567811b56375b3f75a65e06c58ff01a9ce9ce7ac1774acaaf4"
     },
     {
       "file": "common/media/textures/Vehicles/vehicles_lrdisco1_wheel.png",
@@ -4942,7 +4950,7 @@
     },
     {
       "file": "mod.info",
-      "sha256": "100d74ec2887792f3e16dbe1216d9de3aa727e05742f659d78d1c9039719cc86"
+      "sha256": "51c0ca6f373e27ad01ff6a7a123939e7149655500da89ebd89aa8150e9401672"
     },
     {
       "file": "poster.png",

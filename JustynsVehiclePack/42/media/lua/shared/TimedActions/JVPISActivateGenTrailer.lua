@@ -34,10 +34,7 @@ function JVPISActivateGenTrailer:perform()
 end
 
 function JVPISActivateGenTrailer:complete()
-    local gasTank = self.trailer:getPartById("GasTank")
-    if gasTank and gasTank:getContainerCapacity() > 0 then
-        self.generator:setFuel(gasTank:getContainerContentAmount() / gasTank:getContainerCapacity() * 100)
-    end
+    JVPGenTrailer.syncGeneratorFuel(self.generator, self.trailer:getPartById("GasTank"))
     -- Only starting can fail; the original also "failed" when switching off
     -- an empty generator.
     if self.activate and (self.generator:getCondition() < 1 or self.generator:getFuel() <= 0
