@@ -1,0 +1,81 @@
+module Base
+{
+    model BZ_LCJ80_SIDESTEPS_TYPE0
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_ADDON_SIDESTEPS_TYPE0,
+        texture = Vehicles/vehicles_BZ_LCJ80_addons_DTX,
+        shader = basicEffect,
+        invertX = FALSE,
+        scale = 0.5,
+    }
+    model BZ_LCJ80_SIDESTEPS_TYPE1
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_ADDON_SIDESTEPS_TYPE1,
+        texture = Vehicles/vehicles_BZ_LCJ80_addons_DTX,
+        shader = basicEffect,
+        invertX = FALSE,
+        scale = 0.5,
+    }
+
+    template vehicle BZ_LCJ80Sidesteps
+    {
+        part BZ_LCJ80Sidesteps
+        {
+            model Sidesteps0
+            {
+                file = BZ_LCJ80_SIDESTEPS_TYPE0,
+            }
+            model Sidesteps1
+            {
+                file = BZ_LCJ80_SIDESTEPS_TYPE1,
+            }
+			category = Other,
+			area = TireRearLeft,
+			specificItem = false,
+			itemType = Base.BZ_LCJ80SidestepsTypeStandard;Base.BZ_LCJ80SidestepsTypeLight,
+			mechanicRequireKey = false,
+			repairMechanic = true,
+			table install
+			{
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 150,
+				skills = Mechanics:4,
+				test = Vehicles.InstallTest.Default,
+				complete = BZ_LCJ80.InstallComplete.Sidesteps,
+			}
+			table uninstall
+			{
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 250,
+				skills = Mechanics:4,
+				test = Vehicles.UninstallTest.Default,
+				complete = BZ_LCJ80.UninstallComplete.Sidesteps,
+                requireEmpty = true,
+			}
+			lua
+			{
+				create = BZ_LCJ80.Create.Sidesteps,
+				init = BZ_LCJ80.Init.Sidesteps,
+			}
+        }
+    }
+}
+

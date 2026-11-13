@@ -1,0 +1,135 @@
+module Base
+{
+	
+	model 69fordMustangMufflerS
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_exhaust1,
+		texture = vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+    model 69fordMustangMufflerS2
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_exhaust1,
+		texture = vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+        invertX = TRUE,
+	}
+
+    model 69fordMustangMufflerL
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_exhaust2,
+		texture = vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+    model 69fordMustangMufflerL2
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_exhaust2,
+		texture = vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+        invertX = TRUE,
+	}
+
+    model 69fordMustangMufflerH
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_exhaust3,
+		texture = vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+    model 69fordMustangMufflerH2
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_exhaust3,
+		texture = vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+        invertX = TRUE,
+	}
+
+	template vehicle MST69MufflersAP
+		{
+		part Muffler
+       		{
+
+		model Muffler1
+			{
+                	file = 69fordMustangMufflerS,
+			}
+        model Muffler1S
+			{
+                	file = 69fordMustangMufflerS2,
+			}
+
+		model Muffler2
+			{
+                	file = 69fordMustangMufflerL,
+			}
+        model Muffler2S
+			{
+                	file = 69fordMustangMufflerL2,
+			}
+
+        model Muffler3
+			{
+                	file = 69fordMustangMufflerH,
+			}
+        model Muffler3S
+			{
+                	file = 69fordMustangMufflerH2,
+			}
+
+            area = TireRearLeft,
+            category = engine,
+            specificItem = false,
+            itemType = Base.69fordMustangMufflerSmall;Base.69fordMustangMufflerLarge;Base.69fordMustangMufflerHuge,
+	        mechanicRequireKey = false,
+            durability = 5,
+
+            table install
+            {
+                items
+                {
+                    item
+                    {
+                        tags = Wrench,
+                        count = 1,
+                        keep = true,
+                        equip = primary,
+                    }
+                }
+                time = 1000,
+                skills = Mechanics:4,
+                recipes = Intermediate Mechanics,
+                test = Vehicles.InstallTest.Default,
+		        complete = MST69.InstallComplete.Muffler,
+            }
+            table uninstall
+            {
+                items
+                {
+                    item
+                    {
+                        tags = Wrench,
+                        count = 1,
+                        keep = true,
+                        equip = primary,
+                    }
+                }
+                time = 1000,
+                skills = Mechanics:4,
+                recipes = Intermediate Mechanics,
+                test = Vehicles.UninstallTest.Default,
+		        complete = MST69.UninstallComplete.Muffler,
+            }
+            lua
+            {
+                create = MST69.Create.Muffler,
+                init = MST69.Init.Muffler,
+            }
+        }
+	}
+}
+

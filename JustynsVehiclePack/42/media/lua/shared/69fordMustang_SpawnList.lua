@@ -1,0 +1,2 @@
+-- JVP: the Exposed V6 is the only Mustang in this pack and it never spawns in the world:
+-- no zone spawns and no fixed preset spawn. It is only added by admin spawning.

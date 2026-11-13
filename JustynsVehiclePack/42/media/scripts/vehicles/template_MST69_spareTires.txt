@@ -1,0 +1,64 @@
+module Base
+{
+	template vehicle MST69SpareTire
+	{
+		part DAMNSpareTire
+        	{
+
+			category = tire,
+			area = TruckBed,
+			specificItem = false,
+			itemType = Base.69fordMustangTire3;Base.moparMagnum500TAtire3;damnCraft.SmallTire1,
+			mechanicRequireKey = false,
+            durability = 3,
+
+			table install
+			{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Wrench,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 750,
+                	skills = Mechanics:1,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = MST69.InstallComplete.SpareTire,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Wrench,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 800,
+					skills = Mechanics:1,
+					recipes = Intermediate Mechanics,
+	            	test = Vehicles.UninstallTest.Default,
+	            	complete = MST69.UninstallComplete.SpareTire,
+
+            		}
+
+	            lua
+	            {
+				create = MST69.Create.SpareTire,
+				init = MST69.Init.SpareTire,
+				}
+		}
+	}
+}
+

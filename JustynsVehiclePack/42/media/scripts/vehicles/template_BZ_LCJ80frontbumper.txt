@@ -1,0 +1,80 @@
+module Base
+{
+	model BZ_LCJ80FrontBumper0
+	{
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_FRONTBUMPER_TYPE2,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        scale = 0.5,
+	}
+    model BZ_LCJ80FrontBumper1
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_FRONTBUMPER,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        scale = 0.5,
+    }
+	template vehicle BZ_LCJ80FrontBumpers
+	{
+		part BZ_LCJ80FrontBumper
+		{		
+			model FrontBumper0
+			{
+				file = BZ_LCJ80FrontBumper0,
+			}
+			model FrontBumper1
+			{
+				file = BZ_LCJ80FrontBumper1,
+			}
+			category = bodywork,
+			area = Engine,
+			specificItem = false,
+			itemType = Base.BZ_LCJ80FrontBumper0;Base.BZ_LCJ80FrontBumper1,
+			mechanicRequireKey = false,
+			repairMechanic = true,
+			table install
+			{
+				items
+				{
+					1
+					{
+						type = Base.Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 150,
+				skills = Mechanics:1,
+				test = Vehicles.InstallTest.Default,
+				complete = BZ_LCJ80.InstallComplete.FrontBumper,
+			}
+			table uninstall
+			{
+				items
+				{
+					1
+					{
+						type = Base.Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 300,
+				skills = Mechanics:1,
+				test = Vehicles.UninstallTest.Default,
+				complete = BZ_LCJ80.UninstallComplete.FrontBumper,
+			}
+			lua
+			{
+				create = BZ_LCJ80.Create.FrontBumper,
+				init = BZ_LCJ80.Init.FrontBumper,
+			}
+		}
+
+	}
+}
+

@@ -1,0 +1,136 @@
+module Base
+{
+	model 69fordMustangFrontLip0
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_lip_front0,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+
+	template vehicle MST69FrontLip
+		{
+		part MST69FrontLip
+        	{
+
+			model Lip0
+				{
+                		file = 69fordMustangFrontLip0,
+				}
+
+				area = Engine,
+				category = bodywork,
+				itemType = Base.69fordMustangFrontLip,
+				mechanicRequireKey = false,
+                durability = 2,
+
+				table install
+				{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Wrench,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 450,
+                	skills = Mechanics:3,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = MST69.InstallComplete.FrontLip,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Wrench,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 500,
+					skills = Mechanics:3,
+					recipes = Intermediate Mechanics,
+                	test = Vehicles.UninstallTest.Default,
+					complete = MST69.UninstallComplete.FrontLip,
+            		}
+
+            		lua
+            		{
+					create = MST69.Create.FrontLip,
+                    init = MST69.Init.FrontLip,
+					}
+			}
+	}
+
+    template vehicle MST69FrontLipOFF
+		{
+		part MST69FrontLip
+        	{
+
+			model Lip0
+				{
+                		file = 69fordMustangFrontLip0,
+				}
+
+				area = Engine,
+				category = bodywork,
+				itemType = Base.69fordMustangFrontLip,
+				mechanicRequireKey = false,
+                durability = 2,
+
+				table install
+				{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Wrench,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 450,
+                	skills = Mechanics:3,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = Vehicles.InstallComplete.Default,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Wrench,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 500,
+					skills = Mechanics:3,
+					recipes = Intermediate Mechanics,
+                	test = Vehicles.UninstallTest.Default,
+					complete = Vehicles.UninstallComplete.Default,
+            		}
+
+            		lua
+            		{
+					create = DAMN.Create.Blank,
+					}
+			}
+	}
+}

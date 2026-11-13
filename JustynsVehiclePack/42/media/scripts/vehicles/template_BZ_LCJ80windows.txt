@@ -1,0 +1,309 @@
+module Base
+{
+    model BZ_LCJ80_WINDOW_FL
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_WINDOW_FL,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        static = FALSE,
+        scale = 0.5,
+        boneWeight = WINDOW_FL_BONE 1.0,
+    }
+    model BZ_LCJ80_WINDOW_FR
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_WINDOW_FR,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        static = FALSE,
+        scale = 0.5,
+        boneWeight = WINDOW_FR_BONE 1.0,
+    }
+    model BZ_LCJ80_WINDOW_RL
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_WINDOW_RL,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        static = FALSE,
+        scale = 0.5,
+        boneWeight = WINDOW_RL_BONE 1.0,
+    }
+    model BZ_LCJ80_WINDOW_RR
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_WINDOW_RR,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        static = FALSE,
+        scale = 0.5,
+        boneWeight = WINDOW_RR_BONE 1.0,
+    }
+    model BZ_LCJ80_WINDSHIELD_REAR
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_WINDSHIELD_REAR,
+        shader = vehicle_noreflect,
+        static = FALSE,
+        invertX = FALSE,
+        scale = 0.5,
+        boneWeight = TRUNKLID_TOP_BONE 1.0,
+    }
+
+    template vehicle BZ_LCJ80Windows
+    {
+        part WindowFrontLeft
+        {
+            model windowFL
+            {
+                file = BZ_LCJ80_WINDOW_FL,
+            }
+
+            anim ClosedToOpen
+            {
+                anim = DoorOpening,
+                animate = FALSE,
+            }
+            parent = DoorFrontLeft,
+            area = SeatFrontLeft,
+            itemType = Base.BZ_LCJ80FrontSideWindow,
+            table install
+            {
+                requireInstalled = DoorFrontLeft,
+            }
+            table uninstall
+            {
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 150,
+				skills = Mechanics:2,
+				test = Vehicles.UninstallTest.Default,
+            }
+        }
+        part WindowFrontRight
+        {
+            model windowFR
+            {
+                file = BZ_LCJ80_WINDOW_FR,
+            }
+
+            anim ClosedToOpen
+            {
+                anim = DoorOpening,
+                animate = FALSE,
+            }
+            parent = DoorFrontRight,
+            area = SeatFrontRight,
+            itemType = Base.BZ_LCJ80FrontSideWindow,
+            table install
+            {
+                requireInstalled = DoorFrontRight,
+            }
+            table uninstall
+            {
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 150,
+				skills = Mechanics:2,
+				test = Vehicles.UninstallTest.Default,
+            }
+        }
+        part WindowRearLeft
+        {
+            model windowRL
+            {
+                file = BZ_LCJ80_WINDOW_RL,
+            }
+
+            anim ClosedToOpen
+            {
+                anim = DoorOpening,
+                animate = FALSE,
+            }
+            parent = DoorRearLeft,
+            area = SeatRearLeft,
+            itemType = Base.BZ_LCJ80RearSideWindow,
+            table install
+            {
+                requireInstalled = DoorRearLeft,
+            }
+            table uninstall
+            {
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 150,
+				skills = Mechanics:2,
+				test = Vehicles.UninstallTest.Default,
+            }
+        }
+        part WindowRearRight
+        {
+            model windowRR
+            {
+                file = BZ_LCJ80_WINDOW_RR,
+            }
+
+            anim ClosedToOpen
+            {
+                anim = DoorOpening,
+                animate = FALSE,
+            }
+            parent = DoorRearRight,
+            area = SeatRearRight,
+            itemType = Base.BZ_LCJ80RearSideWindow,
+            table install
+            {
+                requireInstalled = DoorRearRight,
+            }
+            table uninstall
+            {
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 150,
+				skills = Mechanics:2,
+				test = Vehicles.UninstallTest.Default,
+            }
+        }
+        part WindshieldRear
+        {
+            category = bodywork,
+            model windshieldRear
+            {
+                file = BZ_LCJ80_WINDSHIELD_REAR,
+            }
+
+            anim ClosedToOpen
+            {
+                anim = DoorOpening,
+                animate = FALSE,
+            }
+            parent = TrunkDoor,
+            area = TruckBed,
+            itemType = Base.BZ_LCJ80RearWindshield,
+            table install
+            {
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 200,
+				skills = Mechanics:2,
+                requireInstalled = TrunkDoor,
+				test = Vehicles.InstallTest.Default,
+            }
+            table uninstall
+            {
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 200,
+				skills = Mechanics:2,
+				test = Vehicles.UninstallTest.Default,
+            }
+            lua
+            {
+                create = Vehicles.Create.Window,
+                init = Vehicles.Init.Window,
+            }
+            table armor
+			{
+				logic = LCJ_80,
+				condition = 100,
+				needs =
+				{
+					part = BZ_LCJ80RearBumper,
+					condition = 1,
+				}
+			}
+        }
+        part Window*
+        {
+            category = door,
+            mechanicRequireKey = true,
+            window
+            {
+                openable = true,
+            }
+			table install
+			{
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 150,
+				skills = Mechanics:2,
+				test = Vehicles.InstallTest.Default,
+                complete = Vehicles.InstallComplete.Window,
+			}
+            table uninstall
+            {
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 150,
+				skills = Mechanics:2,
+				test = Vehicles.UninstallTest.Default,
+                complete = Vehicles.UninstallComplete.Default,
+            }
+            lua
+            {
+                create = Vehicles.Create.Window,
+                init = Vehicles.Init.Window,
+            }
+        }
+    }
+}

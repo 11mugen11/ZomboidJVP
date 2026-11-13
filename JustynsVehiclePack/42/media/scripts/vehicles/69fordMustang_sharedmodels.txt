@@ -1,0 +1,107 @@
+/* JVP: model definitions the Exposed V6 shares with the other Mustang variants (their vehicles are not included). */
+module Base
+{
+    model 69fordMustangBase
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_body_common,
+		shader = damn_vehicle_shader,
+		static = TRUE,
+		scale = 0.1,
+	}
+	model 69fordMustang302Base
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_body_302,
+		shader = damn_vehicle_shader,
+		static = TRUE,
+		scale = 0.1,
+	}
+	model 69fordMustangInterior
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_interior,
+		texture = Vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+    model 69fordMustangInteriorStock
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_interior_stock,
+		texture = Vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+    model 69fordMustangInterior302
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_carb_302,
+		texture = Vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+	model 69fordMustangBattery
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_battery,
+		texture = Vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+	model 69fordMustangRadio
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_radio,
+		texture = Vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+	model 69fordMustangMuff
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_exhaust0,
+		texture = Vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+}
+
+module Base
+{
+	model 69fordMustangApocBase
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_body_apoc,
+		shader = damn_vehicle_shader,
+		static = TRUE,
+		scale = 0.1,
+	}
+	model 69fordMustangInteriorApoc
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_interior_apoc,
+		texture = Vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+	model 69fordMustangengine2
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_apoc_engine2,
+		texture = Vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+	model 69fordMustangengine3
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_apoc_engine_3,
+		texture = Vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+	model 69fordMustangApocFrameL
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_body_apoc_frame_l,
+		shader = damn_vehicle_shader,
+		static = TRUE,
+		scale = 0.1,
+	}
+	model 69fordMustangApocFrameR
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_body_apoc_frame_l,
+		shader = damn_vehicle_shader,
+		static = TRUE,
+		scale = 0.1,
+        invertX = TRUE,
+	}
+}

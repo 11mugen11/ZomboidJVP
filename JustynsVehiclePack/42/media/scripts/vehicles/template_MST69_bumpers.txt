@@ -1,0 +1,233 @@
+module Base
+{
+	model 69fordMustangfrontBumper0
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_bumper_front0,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+
+    model 69fordMustangfrontBumperA
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_bumper_frontA,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+
+	model 69fordMustangfrontbullbar
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_bullbar,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+
+    model 69fordMustangrearBumper0
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_bumper_rear0,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+
+    model 69fordMustangrearbullbar
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_bullbar_rearA,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+
+    model 69fordMustangrearBumpera
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_bumper_rearA,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+
+	template vehicle MST69Bumpers
+	{
+		part DAMNBumperFront
+        {
+
+			model FrontBumper0
+				{
+                		file = 69fordMustangfrontBumper0,
+				}
+
+            model FrontBumperA
+				{
+                		file = 69fordMustangfrontBumperA,
+				}
+
+			model FrontBullbarA
+				{
+                		file = 69fordMustangfrontbullbar,
+				}
+
+				area = Engine,
+				category = bodywork,
+				specificItem = false,
+				itemType = Base.69fordMustangFrontBumper0;Base.69fordMustangFrontBumperA;Base.69fordMustangFrontBullbar,
+				mechanicRequireKey = false,
+                durability = 5,
+
+				table install
+				{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Wrench,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 450,
+                	skills = Mechanics:3,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = MST69.InstallComplete.FrontBumper,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Wrench,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 500,
+					skills = Mechanics:3,
+					recipes = Intermediate Mechanics,
+                	test = Vehicles.UninstallTest.Default,
+					complete = MST69.UninstallComplete.FrontBumper,
+            		}
+
+            		lua
+            		{
+					create = MST69.Create.FrontBumper,
+					init = MST69.Init.FrontBumper,
+					}
+		}
+
+        part DAMNBumperRear
+        {
+
+			model RearBumper0
+				{
+                		file = 69fordMustangrearBumper0,
+				}
+            model RearBumperA
+				{
+                		file = 69fordMustangrearBumpera,
+				}
+            model RearBullbarA
+				{
+                		file = 69fordMustangrearbullbar,
+				}
+
+				area = TruckBed,
+				category = bodywork,
+				specificItem = false,
+				itemType = Base.69fordMustangRearBumper0;Base.69fordMustangRearBullbar;Base.69fordMustangRearBumperA,
+				mechanicRequireKey = false,
+                durability = 5,
+
+				table install
+				{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Wrench,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 450,
+                	skills = Mechanics:3,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = MST69.InstallComplete.RearBumper,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Wrench,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 500,
+					skills = Mechanics:3,
+					recipes = Intermediate Mechanics,
+                	test = Vehicles.UninstallTest.Default,
+					complete = MST69.UninstallComplete.RearBumper,
+            		}
+
+            		lua
+            		{
+					create = MST69.Create.RearBumper,
+                    init = MST69.Init.RearBumper,
+					}
+		}
+	}
+
+    template vehicle MST69BumpersAP
+	{
+        template! = MST69Bumpers,
+
+		part DAMNBumperFront
+        {
+
+				table install
+				{
+                complete = MST69.InstallComplete.FrontBumperAP,
+            	}
+
+            	table uninstall
+            	{
+				complete = MST69.UninstallComplete.FrontBumperAP,
+            	}
+
+            	lua
+            	{
+				create = MST69.Create.FrontBumperAP,
+				init = MST69.Init.FrontBumperAP,
+				}
+		}
+
+        part DAMNBumperRear
+        {
+				table install
+				{
+                complete = MST69.InstallComplete.RearBumperAP,
+            	}
+
+            	table uninstall
+            	{
+				complete = MST69.UninstallComplete.RearBumperAP,
+            	}
+
+            	lua
+            	{
+				create = MST69.Create.RearBumperAP,
+				init = MST69.Init.RearBumperAP,
+				}
+		}
+	}
+}

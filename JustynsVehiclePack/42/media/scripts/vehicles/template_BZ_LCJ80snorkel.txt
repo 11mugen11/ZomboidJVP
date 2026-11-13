@@ -1,0 +1,68 @@
+module Base
+{
+    model BZ_LCJ80_SNORKEL
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_ADDON_SNORKEL,
+        texture = Vehicles/vehicles_BZ_LCJ80_addons_DTX,
+        shader = basicEffect,
+        invertX = FALSE,
+        scale = 0.5,
+    }
+
+    template vehicle BZ_LCJ80Snorkel
+    {
+        part BZ_LCJ80Snorkel
+        {
+            model Snorkel0
+            {
+                file = BZ_LCJ80_SNORKEL,
+        		texture = Vehicles/vehicles_BZ_LCJ80_addons_DTX,
+            }
+			category = Other,
+			area = TireFrontRight,
+			itemType = Base.BZ_LCJ80Snorkel,
+			mechanicRequireKey = false,
+			repairMechanic = true,
+			table install
+			{
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 150,
+				skills = Mechanics:4,
+				test = Vehicles.InstallTest.Default,
+			}
+			table uninstall
+			{
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 300,
+				skills = Mechanics:4,
+				test = Vehicles.UninstallTest.Default,
+				complete = BZ_LCJ80.UninstallComplete.Snorkel,
+                requireEmpty = true,
+			}
+			lua
+			{
+				create = BZ_LCJ80.Create.Snorkel,
+				init = BZ_LCJ80.Init.Snorkel,
+			}
+        }
+    }
+}
+

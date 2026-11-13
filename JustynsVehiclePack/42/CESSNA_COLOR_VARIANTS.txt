@@ -5,13 +5,11 @@ Separate cheat/admin vehicle-spawn entries:
   Base.Cessna172Blue    Cessna 172 (Blue)
   Base.Cessna172Green   Cessna 172 (Green)
   Base.Cessna172Yellow  Cessna 172 (Yellow)
-  Base.Cessna172Black   Cessna 172 (Black) - all-black airframe, orange wingtip bands
 
-BLACK VARIANT: both airframe paints (the cream and the red) are black with
-their original shading, weathering spots kept. Only the red bands just inboard
-of each wingtip are orange (selected through the wing meshes' UVs; those texels
-are used nowhere else). Motorcycle islands, gear swatches such as the first-aid
-cross, glass, lights and alpha are unchanged.
+REMOVED 2026-11-12: Base.Cessna172Black (Cessna 172 Black) was taken out of the
+pack at the owner's request - its vehicle script, model definitions, paint
+texture, name and variant-list entry are gone. Any black Cessna already in a
+save is not loaded any more.
 
   Base.Cessna172Desert  Cessna 172 (RAF Desert) - WW2 desert camouflage, no markings
 

@@ -1,0 +1,74 @@
+module Base
+{
+    model BZ_LCJ80_ROOFRACK
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_ADDON_ROOFRACK,
+        texture = Vehicles/vehicles_BZ_LCJ80_addons_DTX,
+        shader = basicEffect,
+        invertX = FALSE,
+        scale = 0.5,
+    }
+    template vehicle BZ_LCJ80Roofrack
+    {
+        part BZ_LCJ80Roofrack
+        {
+            model Roofrack0
+            {
+                file = BZ_LCJ80_ROOFRACK,
+        		texture = Vehicles/vehicles_BZ_LCJ80_addons_DTX,
+            }
+			category = Other,
+			area = Roofrack,
+			itemType = Base.BZ_LCJ80Roofrack,
+			mechanicRequireKey = false,
+			repairMechanic = true,
+            container
+            {
+                conditionAffectsCapacity = false,
+                test = BZ_LCJ80.ContainerAccess.Roofrack,
+				capacity = 100,
+            }
+			table install
+			{
+				items
+				{
+					1
+					{
+						tags = base:Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 150,
+				skills = Mechanics:4,
+				test = Vehicles.InstallTest.Default,
+			}
+			table uninstall
+			{
+				items
+				{
+					1
+					{
+						tags = base:Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 300,
+				skills = Mechanics:3,
+				requireUninstalled = BZ_LCJ80Sidebox,
+				test = Vehicles.UninstallTest.Default,
+				complete = BZ_LCJ80.UninstallComplete.Roofrack,
+                requireEmpty = true,
+			}
+			lua
+			{
+				create = BZ_LCJ80.Create.Roofrack,
+				init = BZ_LCJ80.Init.Roofrack,
+			}
+        }
+    }
+}
+

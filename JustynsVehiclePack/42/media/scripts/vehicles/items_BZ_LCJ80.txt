@@ -1,0 +1,327 @@
+module Base
+{
+    model BZ_LCJ80FrontBumper0WM
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80_FRONTBUMPER0_WM,
+        texture = Vehicles/vehicles_BZ_LCJ80_WM,
+        shader = basicEffect,
+        invertX = FALSE,
+        scale = 0.52,
+    }
+    model BZ_LCJ80FrontBumper1WM
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80_FRONTBUMPER1_WM,
+        texture = Vehicles/vehicles_BZ_LCJ80_WM,
+        shader = basicEffect,
+        invertX = FALSE,
+        scale = 0.52,
+    }
+    model BZ_LCJ80EngineDoorWM
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80_ENGINEDOOR_WM,
+        texture = Vehicles/vehicles_BZ_LCJ80_WM,
+        shader = basicEffect,
+        invertX = FALSE,
+        scale = 0.52,
+    }
+    model BZ_LCJ80TrunkDoorWM
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80_TRUNKDOOR_WM,
+        texture = Vehicles/vehicles_BZ_LCJ80_WM,
+        shader = basicEffect,
+        invertX = FALSE,
+        scale = 0.52,
+    }
+    model BZ_LCJ80RearLadderWM
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80_REARLADDER_WM,
+        texture = Vehicles/vehicles_BZ_LCJ80_WM,
+        shader = basicEffect,
+        invertX = FALSE,
+        scale = 0.52,
+    }
+    model BZ_LCJ80RoofrackWM
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80_ROOFRACK_WM,
+        texture = Vehicles/vehicles_BZ_LCJ80_addons,
+        scale = 0.52,
+    }
+    model BZ_LCJ80SideboxWM
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80_SIDEBOX_WM,
+        texture = Vehicles/vehicles_BZ_LCJ80_addons,
+        scale = 0.52,
+    }
+    model BZ_LCJ80RearBumper0WM
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80_REARBUMPER0_WM,
+        texture = Vehicles/vehicles_BZ_LCJ80_WM,
+        shader = basicEffect,
+        invertX = FALSE,
+        scale = 0.52,
+    }
+    model BZ_LCJ80TireWM
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80_WHEEL_WM,
+        texture = Vehicles/vehicles_BZ_LCJ80_Wheel,
+        shader = basicEffect,
+        invertX = FALSE,
+        scale = 0.52,
+    }
+    model BZ_LCJ80PlaceholderWM
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80_PLACEHOLDER_WM,
+        texture = Vehicles/vehicles_BZ_LCJ80_WM,
+        shader = basicEffect,
+        invertX = FALSE,
+        scale = 0.52,   
+    }
+    model BZ_LCJ80FrontDoorWM
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80_DOORFRONT_WM,
+        texture = Vehicles/vehicles_BZ_LCJ80_WM,
+        shader = basicEffect,
+        invertX = FALSE,
+        scale = 0.52,
+    }
+
+    model BZ_LCJ80RearDoorWM
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80_DOORREAR_WM,
+        texture = Vehicles/vehicles_BZ_LCJ80_WM,
+        shader = basicEffect,
+        invertX = FALSE,
+        scale = 0.52,
+    }
+
+    item BZ_LCJ80FrontBumper0
+    {
+        DisplayCategory = VehicleMaintenance,
+        ConditionMax = 100,
+        Weight = 8.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Front Bumper,
+        Icon = frontBumper0BZ_LCJ80,
+        MechanicsItem = TRUE,
+        WorldStaticModel = BZ_LCJ80FrontBumper0WM,
+    }
+    
+    item BZ_LCJ80FrontBumper1
+    {
+        DisplayCategory = VehicleMaintenance,
+        ConditionMax = 100,
+        Weight = 12.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Bumper with Bullbar,
+        Icon = frontBumper1BZ_LCJ80,
+        MechanicsItem = TRUE,
+        WorldStaticModel = BZ_LCJ80FrontBumper1WM,
+    }
+    item BZ_LCJ80Tire2
+    {
+	    DisplayCategory = VehicleMaintenance,
+        Weight = 15.0,
+        ItemType = base:normal,
+        DisplayName	= Land Cruiser J80 Tire,
+        Icon = wheelBZ_LCJ80,
+        MechanicsItem = TRUE,
+        VehicleType = 2,
+        MaxCapacity = 40,
+        ChanceToSpawnDamaged = 0,
+        WheelFriction = 1.6,
+        ConditionMax = 100,
+        ConditionLowerStandard = 0.001,
+        ConditionLowerOffroad = 0.003,
+        WorldStaticModel = BZ_LCJ80TireWM,
+    }
+
+    item BZ_LCJ80RearBumper2
+    {
+        DisplayCategory = VehicleMaintenance,
+        ConditionMax = 100,
+        Weight = 15.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Rear Bumper,
+        Icon = rearBumper0BZ_LCJ80,
+        MetalValue = 25,
+        VehicleType = 2,
+        MechanicsItem = TRUE,
+        WorldStaticModel = BZ_LCJ80RearBumper0WM,
+    }
+
+    item BZ_LCJ80Hood2
+    {
+        DisplayCategory = VehicleMaintenance,
+        ConditionMax = 100,
+        Weight = 10.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Hood,
+        Icon = engineDoorBZ_LCJ80,
+        MetalValue = 25,
+        VehicleType = 2,
+        MechanicsItem = TRUE,
+        WorldStaticModel = BZ_LCJ80EngineDoorWM,
+    }
+
+    item BZ_LCJ80TrunkDoor2
+    {
+        DisplayCategory = VehicleMaintenance,
+        ConditionMax = 100,
+        Weight = 8.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Trunk Lid,
+        Icon = trunkDoorBZ_LCJ80,
+        MetalValue = 25,
+        VehicleType = 2,
+        MechanicsItem = TRUE,
+        WorldStaticModel = BZ_LCJ80TrunkDoorWM,
+    }
+
+    item BZ_LCJ80FrontDoor2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight = 10.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Front Door,
+        Icon = frontDoorBZ_LCJ80,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        VehicleType = 2,
+        WorldStaticModel = BZ_LCJ80FrontDoorWM,
+    }
+
+    item BZ_LCJ80RearDoor2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight = 10.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Rear Door,
+        Icon = rearDoorBZ_LCJ80,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        VehicleType = 2,
+        WorldStaticModel = BZ_LCJ80RearDoorWM,
+    }
+
+    item BZ_LCJ80FrontSideWindow2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight = 5.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Side Window Front,
+        Icon = frontWindowBZ_LCJ80,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        VehicleType = 2,
+    }
+
+    item BZ_LCJ80RearSideWindow2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight = 5.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Side Window Rear,
+        Icon = rearWindowBZ_LCJ80,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        VehicleType = 2,
+    }
+
+    item BZ_LCJ80Roofrack2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight = 15.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Roofrack,
+        Icon = roofrackBZ_LCJ80,
+        MaxCapacity = 150,
+        ConditionAffectsCapacity = false,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = BZ_LCJ80RoofrackWM,
+    }
+
+    item BZ_LCJ80Sidebox2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight = 4.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Side Gear Carrier,
+        Icon = sideboxBZ_LCJ80,
+        MaxCapacity = 30,
+        ConditionAffectsCapacity = false,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = BZ_LCJ80SideboxWM,
+    }
+
+    item BZ_LCJ80Centerconsole2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight = 4.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Side Center Console,
+        Icon = interiorBZ_LCJ80,
+        MaxCapacity = 24,
+        ConditionAffectsCapacity = false,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+    }
+
+    item BZ_LCJ80SidestepsTypeStandard
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight = 11.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Sidesteps Standard,
+        Icon = frontBZ_LCJ80,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+    }
+    item BZ_LCJ80SidestepsTypeLight
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight = 8.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Sidesteps Lightweight,
+        Icon = frontBZ_LCJ80,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+    }
+
+    item BZ_LCJ80RearLadder2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight = 4.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Ladder - Trunk-Mounted,
+        Icon = rearLadderBZ_LCJ80,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        VehicleType = 2,
+        WorldStaticModel = BZ_LCJ80RearLadderWM,
+    }
+
+    item BZ_LCJ80Snorkel2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight = 2.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Snorkel,
+        Icon = frontBZ_LCJ80,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+    }
+
+    item BZ_LCJ80RearWindshield2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight = 5.0,
+        ItemType = base:normal,
+        DisplayName = Land Cruiser J80 Rear Windshield,
+        Icon = rearWindshieldBZ_LCJ80,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        VehicleType = 2,
+    }
+}

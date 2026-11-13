@@ -1049,10 +1049,19 @@ module Base
            modelled axles (front fork feet z 0.766 y 0.347, rear sprocket z -0.752
            y 0.334), so the drawn hubs land on the axles. The hidden support wheels
            stay on the line between them so all four still share the load.
-           The carrier variant keeps the template offsets. */
+           The carrier variant keeps the template offsets.
+
+           Hidden support wheels sit at x = +/-0.36 (the chassis box edge), not
+           +/-0.26. Roll stiffness from two springs grows with the square of
+           their spread: at 0.26 it was only ~1.4x the gravity tipping moment
+           (COM ~0.19 m above the road), so one support bottoming out let the
+           bike fall onto the chassis box edge and ride there leaning until a
+           hard brake jolted it free. At 0.36 it is ~2.7x and the box edge is
+           reached before either support runs out of travel. They are not
+           drawn, so the visible bike is unchanged. */
         wheel FrontRight
         {
-            offset = -0.26 0.238347 0.007343,
+            offset = -0.36 0.238347 0.007343,
         }
         wheel FrontLeft
         {
@@ -1060,7 +1069,7 @@ module Base
         }
         wheel RearLeft
         {
-            offset = 0.26 0.238347 0.007343,
+            offset = 0.36 0.238347 0.007343,
         }
         wheel RearRight
         {
@@ -1259,7 +1268,20 @@ module Base
         suspensionStiffness = 30,
         suspensionCompression = 4.8,
         suspensionDamping = 4.4,
-        maxSuspensionTravelCm = 12,
+        /* Was 12. Stiffness 30 already compresses each wheel ~8.2 cm at rest
+           (g / stiffness), leaving under 4 cm before the native clamp. Past the
+           clamp the spring force stops growing, so the front sank under braking
+           and under the native coasting brake applied when the throttle is
+           released (10-15, more than this bike's brake pedal 12). The chassis
+           box then touched the road. The game reads that contact plus the
+           sudden speed loss as a FRONT crash (BaseVehicle.update ->
+           crash(delta*3, front)): it plays VehicleCrash and, because the bike
+           has no EngineDoor, addDamageFront damages the Engine directly.
+           20 cm leaves ~12 cm of working travel, so braking never reaches the
+           box (~11 cm above the road). Travel only limits compression: the
+           wheel ray still ends at rest length + radius, so ride height, droop
+           and the drawn wheels at rest are unchanged. */
+        maxSuspensionTravelCm = 20,
         suspensionRestLength = .12,
         wheelFriction = 2.4,
         frontEndHealth = 150,

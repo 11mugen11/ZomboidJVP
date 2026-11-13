@@ -1,0 +1,74 @@
+module Base
+{
+	model 69fordMustangGrilleCover0
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_grille_cover,
+		texture = vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+	template vehicle MST69GrilleCover
+		{
+		part MST69GrilleCover
+        	{
+
+			model Cover0
+				{
+                		file = 69fordMustangGrilleCover0,
+				}
+
+				area = Engine,
+				category = bodywork,
+				itemType = Base.69fordMustangGrilleCover,
+				mechanicRequireKey = false,
+                durability = 2,
+
+				table install
+				{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Wrench,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 450,
+                	skills = Mechanics:3,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = MST69.InstallComplete.Cover,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Wrench,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 500,
+					skills = Mechanics:3,
+					recipes = Intermediate Mechanics,
+                	test = Vehicles.UninstallTest.Default,
+					complete = MST69.UninstallComplete.Cover,
+            		}
+
+            		lua
+            		{
+                    init = MST69.Init.Cover,
+					create = MST69.Create.Cover,
+					}
+			}
+	}
+}

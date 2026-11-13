@@ -1,12 +1,12 @@
 -- Exact whitelist: paint variants share flight systems, never other aircraft.
 C172Variants = {}
 local V=C172Variants
-V.ids={"Base.Cessna172","Base.Cessna172Blue","Base.Cessna172Green","Base.Cessna172Yellow","Base.Cessna172Black",
+V.ids={"Base.Cessna172","Base.Cessna172Blue","Base.Cessna172Green","Base.Cessna172Yellow",
     "Base.Cessna172Desert"}
 -- The color string doubles as the model-name suffix (C172BushDetail1Desert, Cessna172_PropDesert...).
 V.colors={ ["Base.Cessna172"]="", ["Base.Cessna172Blue"]="Blue",
     ["Base.Cessna172Green"]="Green", ["Base.Cessna172Yellow"]="Yellow",
-    ["Base.Cessna172Black"]="Black", ["Base.Cessna172Desert"]="Desert" }
+    ["Base.Cessna172Desert"]="Desert" }
 -- Human-readable paint name where it differs from the suffix (suffixes cannot hold spaces).
 V.labels={ ["Base.Cessna172Desert"]="RAF Desert" }
 function V.label(id) return V.labels[id] or V.colors[id] end

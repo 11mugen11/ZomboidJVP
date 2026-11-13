@@ -1,0 +1,141 @@
+module Base
+{
+    fixing Fix LCJ80 Hood Welding
+    {
+        Require= Base.BZ_LCJ80Hood2,
+        GlobalItem = Base.BlowTorch=5,
+        ConditionModifier= 1.3,
+
+        Fixer= Base.SheetMetal; MetalWelding=1; Mechanics=2,
+        Fixer= Base.SmallSheetMetal=2; MetalWelding=1;Mechanics=2,
+    }
+    fixing Fix LCJ80 Hood
+    {
+        Require= Base.BZ_LCJ80Hood2,
+        GlobalItem = Base.Screws=8,
+        ConditionModifier= 0.5,
+
+        Fixer= Base.SheetMetal; Mechanics=2,
+    }
+    fixing Fix LCJ80 Front Door Welding
+    {
+        Require= Base.BZ_LCJ80FrontDoor2,
+        GlobalItem = Base.BlowTorch=5,
+        ConditionModifier= 1.3,
+
+        Fixer= Base.SheetMetal; MetalWelding=1; Mechanics=2,
+        Fixer= Base.SmallSheetMetal=2; MetalWelding=1;Mechanics=2,
+    }
+    fixing Fix LCJ80 Rear Door Welding
+    {
+        Require= Base.BZ_LCJ80RearDoor2,
+        GlobalItem = Base.BlowTorch=5,
+        ConditionModifier= 1.3,
+
+        Fixer= Base.SheetMetal; MetalWelding=1; Mechanics=2,
+        Fixer= Base.SmallSheetMetal=2; MetalWelding=1;Mechanics=2,
+    }
+    fixing Fix LCJ80 Front Side Window Welding
+    {
+        Require= Base.BZ_LCJ80FrontSideWindow2,
+        GlobalItem = Base.BlowTorch=5,
+        ConditionModifier= 1.3,
+
+        Fixer= Base.SheetMetal; MetalWelding=1; Mechanics=2,
+        Fixer= Base.SmallSheetMetal=2; MetalWelding=1;Mechanics=2,
+    }
+    fixing Fix LCJ80 Rear Side Window Welding
+    {
+        Require= Base.BZ_LCJ80RearSideWindow2,
+        GlobalItem = Base.BlowTorch=5,
+        ConditionModifier= 1.3,
+
+        Fixer= Base.SheetMetal; MetalWelding=1; Mechanics=2,
+        Fixer= Base.SmallSheetMetal=2; MetalWelding=1;Mechanics=2,
+    }
+    fixing Fix LCJ80 Rear Windshield Welding
+    {
+        Require= Base.BZ_LCJ80RearWindshield2,
+        GlobalItem = Base.BlowTorch=5,
+        ConditionModifier= 1.3,
+
+        Fixer= Base.SheetMetal; MetalWelding=1; Mechanics=2,
+        Fixer= Base.SmallSheetMetal=2; MetalWelding=1;Mechanics=2,
+    }
+    fixing Fix LCJ80 Trunklid Welding
+    {
+        Require= Base.BZ_LCJ80TrunkDoor2,
+        GlobalItem = Base.BlowTorch=5,
+        ConditionModifier= 1.3,
+
+        Fixer= Base.SheetMetal; MetalWelding=1; Mechanics=2,
+        Fixer= Base.SmallSheetMetal=2; MetalWelding=1;Mechanics=2,
+    }
+    fixing Fix LCJ80 Trunklid
+    {
+        Require= Base.BZ_LCJ80TrunkDoor2,
+        GlobalItem = Base.Screws=8,
+        ConditionModifier= 0.5,
+
+        Fixer= Base.SheetMetal; Mechanics=2,
+    }
+    fixing Fix LCJ80 Front Bumper Welding
+    {
+        Require= Base.BZ_LCJ80FrontBumper0,
+        GlobalItem = Base.BlowTorch=5,
+        ConditionModifier= 1.3,
+
+        Fixer= Base.SheetMetal; MetalWelding=1; Mechanics=2,
+        Fixer= Base.SmallSheetMetal=2; MetalWelding=1;Mechanics=2,
+    }
+    fixing Fix LCJ80 Front Bumper
+    {
+        Require= Base.BZ_LCJ80FrontBumper0,
+        GlobalItem = Base.Screws=8,
+        ConditionModifier= 0.5,
+
+        Fixer= Base.SheetMetal; Mechanics=2,
+    }
+    fixing Fix LCJ80 Front Bumper with Bullbar Welding
+    {
+        Require= Base.BZ_LCJ80FrontBumper1,
+        GlobalItem = Base.BlowTorch=5,
+        ConditionModifier= 1.3,
+
+        Fixer= Base.SheetMetal; MetalWelding=1; Mechanics=2,
+        Fixer= Base.SmallSheetMetal=2; MetalWelding=1;Mechanics=2,
+    }
+    fixing Fix LCJ80 Front Bumper with Bullbar
+    {
+        Require= Base.BZ_LCJ80FrontBumper1,
+        GlobalItem = Base.Screws=8,
+        ConditionModifier= 0.5,
+
+        Fixer= Base.SheetMetal; Mechanics=2,
+    }
+    fixing Fix LCJ80 Rear Bumper Welding
+    {
+        Require= Base.BZ_LCJ80RearBumper2,
+        GlobalItem = Base.BlowTorch=5,
+        ConditionModifier= 1.3,
+
+        Fixer= Base.SheetMetal; MetalWelding=1; Mechanics=2,
+        Fixer= Base.SmallSheetMetal=2; MetalWelding=1;Mechanics=2,
+    }
+    fixing Fix LCJ80 Front Door
+    {
+        Require= Base.BZ_LCJ80RearBumper2,
+        GlobalItem = Base.Screws=8,
+        ConditionModifier= 0.5,
+
+        Fixer= Base.SheetMetal; Mechanics=2,
+    }
+    fixing Fix LCJ80 Tire 
+    {
+        Require= Base.BZ_LCJ80Tire2,
+        ConditionModifier= 0.5,
+
+        Fixer= DuctTape=2;Mechanics=2,
+        Fixer= Glue=2;Mechanics=2,
+    }
+}

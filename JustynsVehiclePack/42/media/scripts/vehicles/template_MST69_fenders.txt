@@ -1,0 +1,186 @@
+module Base
+{
+
+	model 69fordMustangFenderfl
+    	{
+        mesh = vehicles/Vehicles_69fordMustang_Body|boss69_frame_f,
+		shader = damn_vehicle_shader,
+        scale = 0.1,
+    	}
+
+    model 69fordMustangFenderfr
+    	{
+        mesh = vehicles/Vehicles_69fordMustang_Body|boss69_frame_f,
+		shader = damn_vehicle_shader,
+        scale = 0.1,
+        invertX = TRUE,
+    	}
+
+    model 69fordMustangFenderrl
+    	{
+        mesh = vehicles/Vehicles_69fordMustang_Body|boss69_frame_r,
+		shader = damn_vehicle_shader,
+        scale = 0.1,
+    	}
+
+    model 69fordMustangFenderrr
+    	{
+        mesh = vehicles/Vehicles_69fordMustang_Body|boss69_frame_r,
+		shader = damn_vehicle_shader,
+        scale = 0.1,
+        invertX = TRUE,
+    	}
+	
+	template vehicle MST69FendersAP
+	{
+		part DAMNFenderFrontLeft
+		{
+			
+			model fenderFL
+			{
+				file = 69fordMustangFenderfl,
+			}
+			
+			area = TireFrontLeft,
+			itemType = Base.69fordMustangFrontFenderFrame,
+
+			table install
+			{
+				complete = MST69.InstallComplete.FenderFrontLeft,
+			}
+			table uninstall
+			{
+				complete = MST69.UninstallComplete.FenderFrontLeft,
+				requireUninstalled = HeadlightLeft,
+			}
+			lua
+			{
+				init = MST69.Init.FenderFrontLeft,
+				create = MST69.Create.FenderFrontLeft,
+			}
+		}
+
+		part DAMNFenderFrontRight
+		{
+
+			model fenderFR
+			{
+				file = 69fordMustangFenderfr,
+			}
+
+			area = TireFrontRight,
+			itemType = Base.69fordMustangFrontFenderFrame,
+
+			table install
+			{
+				complete = MST69.InstallComplete.FenderFrontRight,
+			}
+			table uninstall
+			{
+				complete = MST69.UninstallComplete.FenderFrontRight,
+				requireUninstalled = HeadlightRight,
+			}
+			lua
+			{
+				init = MST69.Init.FenderFrontRight,
+				create = MST69.Create.FenderFrontRight,
+			}
+		}
+
+		part DAMNFenderRearLeft
+		{
+
+			model fenderRL
+			{
+				file = 69fordMustangFenderrl,
+			}
+
+			area = TireRearLeft,
+			itemType = Base.69fordMustangRearFenderFrame,
+
+			table install
+			{
+				complete = MST69.InstallComplete.FenderRearLeft,
+			}
+			table uninstall
+			{
+				complete = MST69.UninstallComplete.FenderRearLeft,
+			}
+			lua
+			{
+				init = MST69.Init.FenderRearLeft,
+				create = MST69.Create.FenderRearLeft,
+			}
+		}
+
+		part DAMNFenderRearRight
+		{
+
+			model fenderRR
+			{
+				file = 69fordMustangFenderrr,
+			}
+
+			area = TireRearRight,
+			itemType = Base.69fordMustangRearFenderFrame,
+
+			table install
+			{
+				complete = MST69.InstallComplete.FenderRearRight,
+			}
+			table uninstall
+			{
+				complete = MST69.UninstallComplete.FenderRearRight,
+			}
+			lua
+			{
+				init = MST69.Init.FenderRearRight,
+				create = MST69.Create.FenderRearRight,
+			}
+		}
+
+		part DAMNFender*
+		{
+			specificItem = false,
+			category = bodywork,
+			mechanicRequireKey = true,
+            durability = 5,
+
+			table install
+			{
+				items
+				{
+					1
+					{
+						tags = Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 500,
+				skills = Mechanics:1,
+				recipes = Intermediate Mechanics,
+				test = DAMN.InstallTest.Default,
+			}
+			table uninstall
+			{
+				items
+				{
+					1
+					{
+						tags = Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 500,
+				skills = Mechanics:1,
+				recipes = Intermediate Mechanics,
+				test = DAMN.UninstallTest.Default,
+
+			}
+		}
+	}
+}

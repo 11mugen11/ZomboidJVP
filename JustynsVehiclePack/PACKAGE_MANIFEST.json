@@ -4865,10 +4865,6 @@
       "sha256": "008118ad1aa8849e678fb7e58e324f211547fa2992c1a0340b84b628516b0151"
     },
     {
-      "file": "common/media/textures/Vehicles/Vehicles_Cessna172_ShellBlack.png",
-      "sha256": "ea13df6a79e647d8895f938e40952c4936748cf97ecae221d510ba2910863298"
-    },
-    {
       "file": "common/media/textures/Vehicles/Vehicles_Cessna172_ShellDesert.png",
       "sha256": "de09a110d35c413a72bbfc17e25411a66f7eb47e9f2b83725f0774403371eecc"
     },

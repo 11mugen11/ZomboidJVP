@@ -1,5 +1,6 @@
 require "Cessna172/C172Variants"
--- Rear-mounted Bike carrier for the Camel Discovery, B42 single/multiplayer.
+-- Bike carrier for the Camel Discovery (rear rack), the Cessna and any vehicle
+-- registered with C.RegisterCar (e.g. the Navara tray), B42 single/multiplayer.
 -- The actual bike stays in the world: no inventory snapshots or cloned vehicles.
 JVPBike = JVPBike or {}
 require "jvp_bike_carrier_physics"
@@ -28,12 +29,50 @@ C.PLANE="Base.Cessna172"
 -- placeholder body safely outside the fuselage; never a towing constraint.
 C.AircraftOffset={x=0,y=0,z=0}
 function C.IsPlane(v) return C172Variants.isName(name(v)) end
-function C.IsCar(v) return name(v) == C.CAR or C.IsPlane(v) end
-local function offset(car) return C.IsPlane(car) and C.AircraftOffset or C.Offset end
+-- Ground carriers (everything except the aircraft). Each entry describes where
+-- the real bike rides: offset = car-local physics metres (x across the car,
+-- +x = the car's left; y above the chassis origin; z along the length),
+-- yaw = bike heading relative to the car's forward axis in degrees, positive
+-- toward +x (90 = crosswise, the Discovery), dropYaw = heading when unloaded,
+-- drop = car-local unload point, part = car part holding the pairing record,
+-- load/unload = radial menu labels. Other mods add vehicles with C.RegisterCar.
+C.Cars = {}
+function C.RegisterCar(script,def)
+    def.offset = def.offset or C.Offset
+    def.yaw = def.yaw or 90
+    def.dropYaw = def.dropYaw or def.yaw
+    def.drop = def.drop or {x=0,y=0,z=-4.2}
+    def.part = def.part or "TruckBed"
+    C.Cars[script] = def
+    return def
+end
+C.RegisterCar(C.CAR,{offset=C.Offset,yaw=90,dropYaw=90,drop={x=0,y=0,z=-4.2},part="TruckBed",
+    load="Load motorcycle onto rear carrier",unload="Unload motorcycle from rear carrier"})
+-- Nissan Navara D40 Tray: bike diagonal in the steel tray, front tyre in the front-left
+-- (driver) corner. Tray floor 0.393 m above the car origin, tray inside 1.828 x 1.776 m
+-- (heading atan(1.828/1.776) = 45.83 deg toward +x); bike centred on the diagonal with
+-- its tyres (0.864 m front / 0.852 m rear of the bike origin) clear of both corners and
+-- resting on the floor (origin 0.092 m above the tyre bottoms). Side cases overhang the
+-- right wall/tailgate. Unloads 4.4 m behind the truck, facing the truck's heading.
+C.RegisterCar("Base.JVPNavaraTray",{offset={x=0.025,y=0.485,z=-1.592},yaw=45.83,dropYaw=0,
+    drop={x=0,y=0,z=-4.4},part="TruckBedOpen",
+    load="Load motorcycle into tray",unload="Unload motorcycle from tray"})
+function C.CarDef(v) return C.Cars[name(v)] end
+function C.IsCar(v) return C.CarDef(v) ~= nil or C.IsPlane(v) end
+local function offset(car) return C.IsPlane(car) and C.AircraftOffset or C.CarDef(car).offset end
+-- Radial menu wording for a carrier ("load" or "unload").
+function C.Label(car,kind)
+    if C.IsPlane(car) then return kind=="load" and "Mount Tenere under aircraft" or "Unload Tenere behind aircraft" end
+    local def = C.CarDef(car)
+    return (def and def[kind]) or (kind=="load" and "Load motorcycle onto rear carrier" or "Unload motorcycle from rear carrier")
+end
 
 function C.IsBike(v) return JVPBike.Bikes.profiles[name(v)] ~= nil end
 local function part(v)
-    return v and v:getPartById(C.IsCar(v) and "TruckBed" or "Engine")
+    if not v then return nil end
+    if C.IsPlane(v) then return v:getPartById("TruckBed") end
+    local def = C.CarDef(v)
+    return v:getPartById(def and def.part or "Engine")
 end
 function C.Record(v)
     if not C.IsCar(v) and not C.IsBike(v) then return nil end
@@ -188,7 +227,18 @@ function C.Place(car,bike,offset,ground)
     t:transform(up); up:sub(origin)
     t:transform(forward); forward:sub(origin)
     BaseVehicle.releaseTransform(t)
-    local rx,ry,rz = C.Angles(right,up,forward)
+    local def = not C.IsPlane(car) and C.CarDef(car)
+    -- C.Angles yields R_car * R_y(90). A carrier with another heading feeds it
+    -- the car basis turned by (yaw - 90) about the car's up axis, giving
+    -- R_car * R_y(yaw). The Discovery (yaw 90) uses the car basis unchanged.
+    local mr,mf = right,forward
+    if def and def.yaw ~= 90 then
+        local a = math.rad(def.yaw-90)
+        local c,s = math.cos(a),math.sin(a)
+        mr = Vector3f.new(c*right:x()-s*forward:x(),c*right:y()-s*forward:y(),c*right:z()-s*forward:z())
+        mf = Vector3f.new(s*right:x()+c*forward:x(),s*right:y()+c*forward:y(),s*right:z()+c*forward:z())
+    end
+    local rx,ry,rz = C.Angles(mr,up,mf)
     if C.IsPlane(car) then
         -- Real hidden bike follows the aircraft basis; display uses baked geometry.
         ry=math.asin(math.max(-1,math.min(1,forward:x())))
@@ -199,7 +249,14 @@ function C.Place(car,bike,offset,ground)
     end
     if ground then
         rx,rz = 0,0
-        ry = C.IsPlane(car) and math.deg(atan2(forward:x(),forward:z())) or math.deg(atan2(right:x(),right:z()))
+        if C.IsPlane(car) then ry = math.deg(atan2(forward:x(),forward:z()))
+        elseif not def or def.dropYaw == 90 then ry = math.deg(atan2(right:x(),right:z()))
+        else
+            -- Heading dropYaw from the car's forward axis, toward its +x side.
+            local a = math.rad(def.dropYaw)
+            local hx,hz = math.sin(a)*right:x()+math.cos(a)*forward:x(),math.sin(a)*right:z()+math.cos(a)*forward:z()
+            ry = math.deg(atan2(hx,hz))
+        end
         z = ground + 0.08
         target:set(target:x(),z*C.HEIGHT_M,target:z())
     end
@@ -293,7 +350,7 @@ function C.Load(player,car,bike)
     BaseVehicle.releaseTransform(original)
     local token = tostring(getTimestampMs())..":"..tostring(ZombRand(1000000000))..":"..tostring(car:getId())
     write(car,{token=token,role="car",baseMass=car:getInitialMass(),bikeMass=bike:getMass()})
-    write(bike,{token=token,role="bike",carrier=C.IsPlane(car) and C.PLANE or C.CAR})
+    write(bike,{token=token,role="bike",carrier=C.IsPlane(car) and C.PLANE or name(car)})
     C.UpdatePair(car,bike)
     C.Scan(true)
     return true
@@ -307,7 +364,7 @@ function C.Unload(player,car,bike)
         or math.abs(player:getZ()-car:getZ())>0.8 then return false,"Stand near the car" end
     if math.abs(car:getCurrentSpeedKmHour())>0.5 then return false,"Park the car first" end
     if not aircraftGrounded(car,player) then return false,"Land the aircraft first" end
-    local drop = {x=0,y=0,z=C.IsPlane(car) and -5.4 or -4.2}
+    local drop = C.IsPlane(car) and {x=0,y=0,z=-5.4} or C.CarDef(car).drop
     local _,x,y = point(car,drop.x,drop.y,drop.z)
     local floor = math.floor(car:getZ())
     local cell = getCell()

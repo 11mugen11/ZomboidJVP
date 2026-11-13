@@ -1,0 +1,323 @@
+module Base
+{
+    model BZ_LCJ80_DOOR_FL
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_DOOR_FL,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        static = FALSE,
+        scale = 0.5,
+        boneWeight = DOOR_FL_BONE 1.0,
+    }
+
+    model BZ_LCJ80_DOOR_FR
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_DOOR_FR,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        static = FALSE,
+        scale = 0.5,
+        boneWeight = DOOR_FR_BONE 1.0,
+    }
+
+    model BZ_LCJ80_DOOR_RL
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_DOOR_RL,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        static = FALSE,
+        scale = 0.5,
+        boneWeight = DOOR_RL_BONE 1.0,
+    }
+
+    model BZ_LCJ80_DOOR_RR
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_DOOR_RR,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        static = FALSE,
+        scale = 0.5,
+        boneWeight = DOOR_RR_BONE 1.0,
+    }
+
+    template vehicle BZ_LCJ80Doors
+    {
+        part DoorFrontLeft
+        {
+            model DoorFrontLeft
+            {
+                file = BZ_LCJ80_DOOR_FL,
+            }
+
+            anim Close
+            {
+                anim = DoorOpening,
+                reverse = TRUE,
+                rate = 3,
+            }
+            anim Open
+            {
+                anim = DoorOpening,
+                rate = 3,
+            }
+            anim Opened
+            {
+                anim = DoorOpening,
+                reverse = TRUE,
+                animate = FALSE,
+            }
+            anim ActorOpen
+            {
+                anim = WindowOpenSuccess,
+                rate = 0.15,
+                angle = 0.0 0.0 0.0,
+            }
+            anim ActorClose
+            {
+                anim = Attack_Shove,
+                rate = 0.15,
+                angle = 0.0 180.0 0.0,
+            }
+            anim Closed
+            {
+                anim = DoorOpening,
+                animate = FALSE,
+            }
+            itemType = Base.BZ_LCJ80FrontDoor,
+            area = SeatFrontLeft,
+            table uninstall
+            {
+                requireUninstalled = WindowFrontLeft,
+            }
+            lua
+            {
+                create = Vehicles.Create.Door,
+                init = Vehicles.Init.Door,
+                use = Vehicles.Use.Door,
+            }
+        }
+        part DoorFrontRight
+        {
+            model DoorFrontRight
+            {
+                file = BZ_LCJ80_DOOR_FR,
+            }
+            itemType = Base.BZ_LCJ80FrontDoor,
+            area = SeatFrontRight,
+            table uninstall
+            {
+                requireUninstalled = WindowFrontRight,
+            }
+            anim ActorOpen
+            {
+                anim = WindowOpenSuccess,
+                rate = 0.15,
+                angle = 0.0 0.0 0.0,
+            }
+            anim ActorClose
+            {
+                anim = Attack_Shove,
+                rate = 0.15,
+                angle = 0.0 180.0 0.0,
+            }
+            anim Close
+            {
+                anim = DoorOpening,
+                reverse = TRUE,
+                rate = 1.0,
+            }
+            anim Open
+            {
+                anim = DoorOpening,
+                rate = 1.0,
+            }
+            anim Closed
+            {
+                anim = DoorOpening,
+                animate = FALSE,
+            }
+            anim Opened
+            {
+                anim = DoorOpening,
+                reverse = TRUE,
+                animate = FALSE,
+            }
+            lua
+            {
+                create = Vehicles.Create.Door,
+                init = Vehicles.Init.Door,
+                use = Vehicles.Use.Door,
+            }
+        }
+        part DoorRearLeft
+        {
+            model DoorRearLeft
+            {
+                file = BZ_LCJ80_DOOR_RL,
+            }
+            itemType = Base.BZ_LCJ80RearDoor,
+            area = SeatRearLeft,
+            table uninstall
+            {
+                requireUninstalled = WindowRearLeft,
+            }
+            anim ActorOpen
+            {
+                anim = WindowOpenSuccess,
+                rate = 0.15,
+                angle = 0.0 0.0 0.0,
+            }
+            anim ActorClose
+            {
+                anim = Attack_Shove,
+                rate = 0.15,
+                angle = 0.0 180.0 0.0,
+            }
+            anim Close
+            {
+                anim = DoorOpening,
+                reverse = TRUE,
+                rate = 1.0,
+            }
+            anim Open
+            {
+                anim = DoorOpening,
+                rate = 1.0,
+            }
+            anim Closed
+            {
+                anim = DoorOpening,
+                animate = FALSE,
+            }
+            anim Opened
+            {
+                anim = DoorOpening,
+                reverse = TRUE,
+                animate = FALSE,
+            }
+            lua
+            {
+                create = Vehicles.Create.Door,
+                init = Vehicles.Init.Door,
+                use = Vehicles.Use.Door,
+            }
+        }
+        part DoorRearRight
+        {
+            model DoorRearRight
+            {
+                file = BZ_LCJ80_DOOR_RR,
+            }
+            itemType = Base.BZ_LCJ80RearDoor,
+            area = SeatRearRight,
+            table uninstall
+            {
+                requireUninstalled = WindowRearRight,
+            }
+            anim ActorOpen
+            {
+                anim = WindowOpenSuccess,
+                rate = 0.15,
+                angle = 0.0 0.0 0.0,
+            }
+            anim ActorClose
+            {
+                anim = Attack_Shove,
+                rate = 0.15,
+                angle = 0.0 180.0 0.0,
+            }
+            anim Close
+            {
+                anim = DoorOpening,
+                reverse = TRUE,
+                rate = 1.0,
+            }
+            anim Open
+            {
+                anim = DoorOpening,
+                rate = 1.0,
+            }
+            anim Closed
+            {
+                anim = DoorOpening,
+                animate = FALSE,
+            }
+            anim Opened
+            {
+                anim = DoorOpening,
+                reverse = TRUE,
+                animate = FALSE,
+            }
+            lua
+            {
+                create = Vehicles.Create.Door,
+                init = Vehicles.Init.Door,
+                use = Vehicles.Use.Door,
+            }
+        }
+
+        part Door*
+        {
+            category = door,
+            door
+            {
+            }
+            anim Open
+            {
+                sound = VehicleDoorOpenStandard,
+            }
+            anim Close
+            {
+                sound = VehicleDoorCloseStandard,
+            }
+            anim Lock
+            {
+                sound = LockVehicleDoorStandard,
+            }
+            anim Unlock
+            {
+                sound = UnlockVehicleDoorStandard,
+            }
+            anim IsLocked
+            {
+                sound = VehicleDoorIsLockedStandard,
+            }
+
+            mechanicRequireKey = true,
+            table install
+            {
+                items
+                {
+                    item
+                    {
+                        type = Base.Wrench,
+                        count = 1,
+                        keep = true,
+                        equip = primary,
+                    }
+                }
+                time = 400,
+                skills = Mechanics:4,
+                test = Vehicles.InstallTest.Default,
+                complete = Vehicles.InstallComplete.Door,
+            }
+            table uninstall
+            {
+                items
+                {
+                    item
+                    {
+                        type = Base.Wrench,
+                        count = 1,
+                        keep = true,
+                        equip = primary,
+                    }
+                }
+                time = 400,
+                skills = Mechanics:4,
+                test = Vehicles.UninstallTest.Default,
+                complete = Vehicles.UninstallComplete.Door,
+            }
+        }
+    }
+}

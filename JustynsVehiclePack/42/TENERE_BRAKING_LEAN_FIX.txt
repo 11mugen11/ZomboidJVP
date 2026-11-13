@@ -1,0 +1,42 @@
+TENERE BRAKING CRASH NOISE, ENGINE DAMAGE AND LEAN - PENDING RELEASE (after 1.0.44)
+
+Symptoms
+- Releasing the throttle at road speed, or braking, sometimes played the
+  vehicle crash sound and took Engine condition.
+- The bike occasionally rode leaning to one side until braked hard.
+
+Cause (read from projectzomboid.jar, B42)
+- BaseVehicle.update() calls crash(delta * 3, front) whenever Bullet reports
+  a chassis contact (WorldSimulation sets jniIsCollide) and the horizontal
+  velocity changed by more than 1 m/s since the last update. A speed LOSS
+  points against the forward vector, so it counts as a FRONT crash.
+- addDamageFront() damages EngineDoor if present; with no EngineDoor (the
+  bike has none) it damages the Engine part directly, 1 to delta+3 per hit.
+- CarController.control_NoControl() applies a native coasting brake of 10
+  (15 above 1000 rpm) whenever the throttle is released, stronger than the
+  bike's pedal brakingForce of 12. Lift-off at speed is a hard brake.
+- suspensionStiffness 30 compresses each wheel g/30 = ~8.2 cm at rest, with
+  maxSuspensionTravelCm 12 leaving under 4 cm. Bullet stops increasing the
+  spring force at the travel clamp, so load transfer under braking let the
+  front sink until the chassis box (~11 cm above the road) touched it. That
+  contact plus the scrub of speed is the "crash".
+- The two hidden support wheels at x +/-0.26 (0.208 m) gave roll stiffness of
+  only ~1.4x the gravity tipping moment (centre of mass ~0.19 m above the
+  road). A support that reached its clamp (about 10 degrees of lean) let the
+  bike fall onto the chassis box edge and stay there.
+
+Change (rideable JVP_Tenere only; carrier and aircraft profiles unchanged)
+- maxSuspensionTravelCm 12 -> 20. Travel only limits compression; the wheel
+  ray still ends at rest length + radius, so ride height, droop and wheel
+  drawing at rest are unchanged.
+- Support wheels x +/-0.26 -> +/-0.36 (the chassis box edge). Roll stiffness
+  ~2.7x the tipping moment; the box edge (~20 degrees) is reached before a
+  support runs out of travel. They are invisible, so the model is unchanged.
+
+Not changed: engine power, braking forces, mass, centre of mass, chassis box,
+crash behaviour against real obstacles (walls, cars, zombies still damage).
+
+Status: physics calculated from the native code and script values. Not yet
+ridden in game. Test: ride at 60+ km/h, release the throttle, then brake hard;
+no crash sound, Engine condition unchanged; weave and stop several times and
+check the bike stays upright.

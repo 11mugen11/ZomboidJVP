@@ -1,0 +1,74 @@
+module Base
+{
+    model BZ_LCJ80_SIDEBOX
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_ADDON_SIDEBOX,
+        texture = Vehicles/vehicles_BZ_LCJ80_addons_DTX,
+        shader = basicEffect,
+        invertX = FALSE,
+        scale = 0.5,
+    }
+
+    template vehicle BZ_LCJ80Sidebox
+    {
+        part BZ_LCJ80Sidebox
+        {
+            model Sidebox0
+            {
+                file = BZ_LCJ80_SIDEBOX,
+        		texture = Vehicles/vehicles_BZ_LCJ80_addons_DTX,
+            }
+			category = Storage,
+			area = Sidebox,
+			itemType = Base.BZ_LCJ80Sidebox,
+			mechanicRequireKey = false,
+			repairMechanic = true,
+            container
+            {
+                conditionAffectsCapacity = false,
+                test = BZ_LCJ80.ContainerAccess.Sidebox,
+            }
+			table install
+			{
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 150,
+				skills = Mechanics:4,
+				requireInstalled = BZ_LCJ80Roofrack,
+				test = Vehicles.InstallTest.Default,
+			}
+			table uninstall
+			{
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 200,
+				skills = Mechanics:2,
+				test = Vehicles.UninstallTest.Default,
+				complete = BZ_LCJ80.UninstallComplete.Sidebox,
+                requireEmpty = true,
+			}
+			lua
+			{
+				create = BZ_LCJ80.Create.Sidebox,
+				init = BZ_LCJ80.Init.Sidebox,
+			}
+        }
+    }
+}
+

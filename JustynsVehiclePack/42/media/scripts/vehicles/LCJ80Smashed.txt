@@ -1,0 +1,70 @@
+module Base
+{
+	model BZ_LCJ80Smashed
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80_wrecked,
+        shader = vehicle_noreflect,
+        static = TRUE,
+        scale = 0.5,
+    }
+	vehicle BZ_LCJ80SmashedRear
+	{
+		template! = BZ_BZ_LCJ80,
+		model
+		{
+			file = BZ_LCJ80Smashed,
+			offset = 0.0000 0.0000 0.0000,
+			scale = 1.6900,
+		}
+
+		skin
+		{
+			texture = Vehicles/Vehicles_BZ_LCJ80_wrecked,
+		}
+	}
+	vehicle BZ_LCJ80SmashedRight
+	{
+		template! = BZ_LCJ80,
+		model
+		{
+			file = BZ_LCJ80Smashed,
+			offset = 0.0000 0.0000 0.0000,
+			scale = 1.6900,
+		}
+
+		skin
+		{
+			texture = Vehicles/Vehicles_BZ_LCJ80_wrecked,
+		}
+	}
+	vehicle BZ_LCJ80SmashedLeft
+	{
+		template! = BZ_LCJ80,
+		model
+		{
+			file = BZ_LCJ80Smashed,
+			offset = 0.0000 0.0000 0.0000,
+			scale = 1.6900,
+		}
+
+		skin
+		{
+			texture = Vehicles/Vehicles_BZ_LCJ80_wrecked,
+		}
+	}
+	vehicle BZ_LCJ80SmashedFront
+	{
+		template! = BZ_LCJ80,
+		model
+		{
+			file = BZ_LCJ80Smashed,
+			offset = 0.0000 0.0000 0.0000,
+			scale = 1.6900,
+		}
+
+		skin
+		{
+			texture = Vehicles/Vehicles_BZ_LCJ80_wrecked,
+		}
+	}
+}

@@ -23,8 +23,25 @@ Yamaha Tenere 700
   whose author is not identified in its files. Engine audio samples are
   attributed in that mod to a Backcountry ATV sound archive.
 
+Nissan Navara D40 Tray
+  Vehicle model converted from the Farming Simulator 25 mod "Nissan Navara 2013"
+  (BW25_Nissan_Navara_2013): Nissan Navara 2013 by BlueWolf; steel tray and
+  Pro Comp wheels by JFL Modding; roof rack by RossN Mods; roof rails by Edwards
+  Modding and MC-Mods. The roof rack and tray load and the fishing rods use
+  The Indie Stone's base-game models and textures.
+
 Mobile generator trailer
   Model, textures, icons and generator logic from Autotsar Trailers by iBrRus,
   with battery-charger slots from Tsar's Common Library.
+
+'69 Ford Mustang Exposed V6
+  Vehicle, parts, textures and scripts from the '69 Ford Mustang mod by KI5 and
+  bikinihorst, including two paints from its Extra Textures add-on. Requires
+  "that DAMN Library" by KI5. Trunk capacity changed for this pack.
+
+Toyota Land Cruiser 80 Series
+  Vehicle, parts, textures and scripts from the '90 Toyota 80 Series Land Cruiser
+  mod, originally by bolt and restored for B42 with thanks to beathoven. Silver
+  paint, trunk capacity and acceleration changed for this pack.
 
 All original authors retain ownership of their work.

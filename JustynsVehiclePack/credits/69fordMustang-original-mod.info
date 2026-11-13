@@ -1,0 +1,9 @@
+name='69 Ford Mustang
+id=69fordMustang
+require=\damnlib
+poster=preview.png
+icon=icon.png
+description=This mod adds Ford Mustang muscle car lineup from 1969
+author=KI5
+category=vehicle
+versionMin=42.13.0

@@ -1,0 +1,255 @@
+module Base
+{
+	model BZ_LCJ80TrunkLid
+	{
+		mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_TRUNKLID_TOP,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+		shader = vehicle_noreflect,
+		invertX = FALSE,
+        scale = 0.5,
+		static = FALSE,
+		boneWeight = TRUNKLID_TOP_BONE 1.0,
+	}
+	model BZ_LCJ80LowerTrunkLid
+	{
+		mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_TRUNKLID_BOTTOM,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+		shader = vehicle_noreflect,
+		invertX = FALSE,
+        scale = 0.5,
+		static = FALSE,
+		boneWeight = TRUNKLID_BOTTOM_BONE 1.0,
+	}
+
+    template vehicle BZ_LCJ80TrunkLid
+    {
+        part TrunkDoor
+        {
+			model TrunkLid
+			{
+				file = BZ_LCJ80TrunkLid,
+			}
+            category = bodywork,
+            area = TruckBed,
+
+            door
+            {
+            }
+
+            itemType = Base.BZ_LCJ80TrunkDoor,
+            mechanicRequireKey = false,
+            repairMechanic = true,
+
+			anim Open
+			{
+				sound = VehicleTrunkOpenSportsCar,
+				anim = DoorOpening,
+				rate = 0.5,
+			}
+
+			anim Close
+			{
+				sound = VehicleTrunkCloseSportsCar,
+				anim = DoorOpening,
+				reverse = TRUE,
+				rate = 1.0,
+			}
+
+			anim Closed
+			{
+				anim = DoorOpening,
+				animate = FALSE,
+			}
+
+			anim Opened
+			{
+				anim = DoorOpening,
+				reverse = TRUE,
+				animate = FALSE,
+			}
+
+			anim Lock
+			{
+				sound = LockVehicleDoorSportsCar,
+			}
+
+			anim Unlock
+			{
+				sound = UnlockVehicleDoorSportsCar,
+			}
+
+			anim IsLocked
+			{
+				sound = VehicleDoorIsLockedSportsCar,
+			}
+
+			table install
+			{
+				items
+				{
+					1
+					{
+						type = Base.Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 150,
+				skills = Mechanics:2,
+				test = Vehicles.InstallTest.Default,
+			}
+
+			table uninstall
+			{
+				items
+				{
+					1
+					{
+						type = Base.Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 300,
+				skills = Mechanics:2,
+				requireUninstalled = WindshieldRear;BZ_LCJ80RearLadder,
+				test = Vehicles.UninstallTest.Default,
+			}
+
+			lua
+			{
+				create = Vehicles.Create.TrunkDoor,
+				init = Vehicles.Init.Door,
+                update = Vehicles.Update.TrunkDoor,
+				use = BZ_LCJ80.Use.TrunkDoor,
+			}
+			table armor
+			{
+				logic = LCJ_80,
+				condition = 100,
+				needs =
+				{
+					part = BZ_LCJ80RearBumper,
+					condition = 1,
+				}
+			}
+        }
+        part BZ_LCJ80Lowerlid
+        {
+			model LowerTrunkLid
+			{
+				file = BZ_LCJ80LowerTrunkLid,
+			}
+            category = bodywork,
+			parent = TrunkDoor,
+            area = LowerTruckBed,
+
+            door
+            {
+            }
+
+            itemType = Base.BZ_LCJ80TrunkDoor,
+            mechanicRequireKey = false,
+            repairMechanic = true,
+
+			anim Open
+			{
+				sound = VehicleTrunkOpenStandard,
+				anim = DoorOpening,
+				rate = 0.5,
+			}
+
+			anim Close
+			{
+				sound = VehicleTrunkCloseStandard,
+				anim = DoorOpening,
+				reverse = TRUE,
+				rate = 1.0,
+			}
+
+			anim Closed
+			{
+				anim = DoorOpening,
+				animate = FALSE,
+			}
+
+			anim Opened
+			{
+				anim = DoorOpening,
+				reverse = TRUE,
+				animate = FALSE,
+			}
+
+			anim Lock
+			{
+				sound = LockVehicleDoorStandard,
+			}
+
+			anim Unlock
+			{
+				sound = UnlockVehicleDoorStandard,
+			}
+
+			anim IsLocked
+			{
+				sound = VehicleDoorIsLockedStandarde,
+			}
+
+			table install
+			{
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 150,
+				skills = Mechanics:2,
+				requireInstalled = TrunkDoor,
+				test = Vehicles.InstallTest.Default,
+			}
+
+			table uninstall
+			{
+				items
+				{
+					1
+					{
+						type = Base.Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 300,
+				skills = Mechanics:2,
+				requireUninstalled = TrunkDoor,
+				test = Vehicles.UninstallTest.Default,
+			}
+
+			lua
+			{
+				create = Vehicles.Create.TrunkDoor,
+				init = Vehicles.Init.Door,
+                update = Vehicles.Update.TrunkDoor,
+				use = BZ_LCJ80.Use.LowerTrunkDoor,
+			}
+				table armor
+			{
+				logic = LCJ_80,
+				condition = 100,
+				needs =
+				{
+					part = BZ_LCJ80RearBumper,
+					condition = 1,
+				}
+			}
+        }
+    }
+}

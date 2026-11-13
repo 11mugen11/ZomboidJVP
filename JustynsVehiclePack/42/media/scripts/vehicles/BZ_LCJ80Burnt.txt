@@ -1,0 +1,51 @@
+module Base
+{
+	model BZ_LCJ80Burnt 
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80_burnt,
+        shader = vehicle_noreflect,
+        static = TRUE,
+        scale = 0.5,
+    }
+	vehicle BZ_LCJ80Burnt
+	{
+		model
+		{
+			file = BZ_LCJ80Burnt,
+			offset = 0.0000 0.0000 0.0000,
+			scale = 1.6900,
+		}
+
+		skin
+		{
+			texture = Vehicles/vehicles_BZ_LCJ80_Base_DEGRADED_CMB1,
+		}
+
+		skin
+		{
+			texture = Vehicles/vehicles_BZ_LCJ80_Base_DEGRADED,
+		}
+
+
+		extents = 1.5455 1.4091 2.8864,
+		mass = 1100,
+		physicsChassisShape = 1.5795 1.4091 2.9091,
+		centerOfMassOffset = 0.1023 0.6648 -0.1023,
+		shadowExtents = 0.8732 2.5551,
+		shadowOffset = -0.0032 0.0857,
+
+		attachment trailer
+		{
+			offset = 0.0000 -0.4778 -2.3222,
+			rotate = 0.0000 0.0000 0.0000,
+			zoffset = -1.0000,
+		}
+
+		attachment trailerfront
+		{
+			offset = 0.0000 -0.4778 2.4000,
+			rotate = 0.0000 0.0000 0.0000,
+			zoffset = 1.0000,
+		}
+	}
+}

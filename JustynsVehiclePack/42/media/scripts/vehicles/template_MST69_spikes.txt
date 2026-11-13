@@ -1,0 +1,71 @@
+module Base
+{
+	
+	model 69fordMustangSpikes0
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_apoc_spikes,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+
+	template vehicle MST69SpikesAP
+		{
+		part MST69Spikes
+       		{
+
+            model Spikes0
+			{
+                	file = 69fordMustangSpikes0,
+			}
+
+            category = bodywork,
+            area = TruckBed,
+            specificItem = false,
+            itemType = Base.69fordMustangBodySpikes,
+            mechanicRequireKey = false,
+            durability = 2,
+
+            table install
+            {
+                items
+                {
+                    item
+                    {
+                        tags = Wrench,
+                        count = 1,
+                        keep = true,
+                        equip = primary,
+                    }
+                }
+                time = 1000,
+                skills = Mechanics:4,
+                recipes = Advanced Mechanics,
+                test = Vehicles.InstallTest.Default,
+                complete = Vehicles.InstallComplete.Default,
+                
+            }
+            table uninstall
+            {
+                items
+                {
+                    item
+                    {
+                        tags = Wrench,
+                        count = 1,
+                        keep = true,
+                        equip = primary,
+                    }
+                }
+                time = 1000,
+                skills = Mechanics:4,
+                recipes = Advanced Mechanics,
+                test = Vehicles.UninstallTest.Default,
+                complete = Vehicles.UninstallComplete.Default,
+            }
+            lua
+            {
+                create = Vehicles.Create.Default,
+            }
+        }
+	}
+}

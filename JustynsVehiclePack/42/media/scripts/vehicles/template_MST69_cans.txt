@@ -1,0 +1,146 @@
+module Base
+{
+	model 69fordMustangCan1P
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_gascan1,
+		texture = Vehicles/Items_USMIL_gasCan0,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+    model 69fordMustangCan1W
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_gascan1,
+		texture = Vehicles/Items_USMIL_waterCan0,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+    model 69fordMustangCan2P
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_gascan2,
+		texture = Vehicles/Items_USMIL_gasCan0,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+    model 69fordMustangCan2W
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_gascan2,
+		texture = Vehicles/Items_USMIL_waterCan0,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+    model 69fordMustangCan1T
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|TIS_GasCan1,
+		texture = Vehicles/Items_GasCan,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+    model 69fordMustangCan2T
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|TIS_GasCan2,
+		texture = Vehicles/Items_GasCan,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+    template vehicle MST69GasCansAP
+	{
+
+		part DAMNGasCanOne
+        {
+				model can1P
+				{
+                	file = 69fordMustangCan1P,
+				}
+                model can1W
+				{
+                	file = 69fordMustangCan1W,
+				}
+                model can1T
+				{
+                	file = 69fordMustangCan1T,
+				}
+
+				category = Other,
+				area = TruckBed,
+				specificItem = false,
+				itemType = USMIL.GasCan0;USMIL.WaterCan0;Base.PetrolCan,
+				mechanicRequireKey = false,
+
+				table install
+				{
+
+                	time = 350,
+                	skills = Mechanics:1,
+                	test = Vehicles.InstallTest.Default,
+                	complete = MST69.InstallComplete.CanOne,
+            	}
+
+            	table uninstall
+            	{
+
+					time = 250,
+					skills = Mechanics:1,
+		            test = Vehicles.UninstallTest.Default,
+					complete = MST69.UninstallComplete.CanOne,
+            	}
+
+            	lua
+            	{
+                    init = MST69.Init.CanOne,
+				    create = MST69.Create.CanOne,
+				}
+		}
+
+		part DAMNGasCanTwo
+        {
+				model can2P
+				{
+                	file = 69fordMustangCan2P,
+				}
+                model can2W
+				{
+                	file = 69fordMustangCan2W,
+				}
+                model can2T
+				{
+                	file = 69fordMustangCan2T,
+				}
+
+				category = Other,
+				area = TruckBed,
+				specificItem = false,
+				itemType = USMIL.GasCan0;USMIL.WaterCan0;Base.PetrolCan,
+				mechanicRequireKey = false,
+
+				table install
+				{
+
+                	time = 350,
+                	skills = Mechanics:1,
+                	test = Vehicles.InstallTest.Default,
+                	complete = MST69.InstallComplete.CanTwo,
+            	}
+
+            	table uninstall
+            	{
+
+					time = 250,
+					skills = Mechanics:1,
+		            test = Vehicles.UninstallTest.Default,
+					complete = MST69.UninstallComplete.CanTwo,
+            	}
+
+            	lua
+            	{
+                    init = MST69.Init.CanTwo,
+				    create = MST69.Create.CanTwo,
+				}
+		}
+	}
+}

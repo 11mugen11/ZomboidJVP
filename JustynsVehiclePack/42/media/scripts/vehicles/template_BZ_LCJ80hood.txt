@@ -1,0 +1,115 @@
+module Base
+{
+    model BZ_LCJ80Hood0
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_ENGINEDOOR,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        static = FALSE,
+        scale = 0.5,
+        boneWeight = HOOD_BONE 1.0,
+    }
+    template vehicle BZ_LCJ80Hood
+    {
+        part EngineDoor
+        {
+            model Hood0
+            {
+                file = BZ_LCJ80Hood0,
+            }
+			anim Open
+			{
+				sound = VehicleHoodOpenSportsCar,
+				anim = DoorOpening,
+				rate = 1.5,
+			}
+
+			anim Close
+			{
+				sound = VehicleHoodCloseSportsCar,
+				anim = DoorOpening,
+				reverse = TRUE,
+				rate = 4.0,
+			}
+
+			anim Closed
+			{
+				anim = DoorOpening,
+				animate = FALSE,
+			}
+
+			anim Opened
+			{
+				anim = DoorOpening,
+				reverse = TRUE,
+				animate = FALSE,
+			}
+
+            category = bodywork,
+            area = Engine,
+
+            door
+            {
+            }
+
+            itemType = Base.BZ_LCJ80Hood,
+            mechanicRequireKey = true,
+            repairMechanic = true,
+
+			table install
+			{
+				items
+				{
+					1
+					{
+						type = Base.Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 150,
+				skills = Mechanics:2,
+				test = Vehicles.InstallTest.Default,
+				complete = Vehicles.InstallComplete.Door,
+			}
+
+			table uninstall
+			{
+				items
+				{
+					1
+					{
+						type = Base.Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 300,
+				skills = Mechanics:2,
+				test = Vehicles.UninstallTest.Default,
+				complete = Vehicles.UninstallComplete.Door,
+			}
+
+            lua
+			{
+				create = Vehicles.Create.Default,
+				init = Vehicles.Init.Door,
+				update = Vehicles.Update.EngineDoor,
+				use = Vehicles.Use.EngineDoor,
+			}
+			table armor
+			{
+				logic = LCJ_80,
+				condition = 100,
+				needs =
+				{
+					part = BZ_LCJ80FrontBumper,
+					condition = 1,
+				}
+			}
+        }
+    }
+}

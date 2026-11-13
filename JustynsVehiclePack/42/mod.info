@@ -1,7 +1,8 @@
 name=Justyn's Adventure Pack
 id=JustynsVehiclePack
-modversion=1.0.44
+modversion=1.0.45
 versionMin=42.20.4
+require=\damnlib
 poster=poster.png
 icon=icon.png
-description=Justyn's Adventure Pack: Yamaha Tenere 700 motorcycle, Land Rover Discovery, flyable Cessna 172, and a towable mobile generator trailer that powers the area around it from its own fuel tank. All required assets bundled; no additional mods required.
+description=Justyn's Adventure Pack: Yamaha Tenere 700 motorcycle, Land Rover Discovery, Nissan Navara D40 tray ute that carries the Tenere, Toyota Land Cruiser 80 Series, '69 Ford Mustang Exposed V6, flyable Cessna 172, and a towable mobile generator trailer that powers the area around it from its own fuel tank. Requires that DAMN Library.

@@ -1,0 +1,75 @@
+module Base
+{
+    model BZ_LCJ80_REARLADDER
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_ADDON_REARLADDER,
+        shader = vehicle_noreflect,
+        static = FALSE,
+        invertX = FALSE,
+        scale = 0.5,
+        boneWeight = TRUNKLID_TOP_BONE 1.0,
+    }
+
+    template vehicle BZ_LCJ80RearLadder
+    {
+        part BZ_LCJ80RearLadder
+        {
+			category = Other,
+            model RearLadder0
+            {
+                file = BZ_LCJ80_REARLADDER,
+            }
+            anim ClosedToOpen
+            {
+                anim = DoorOpening,
+                animate = FALSE,
+            }
+            parent = TrunkDoor,
+			area = TruckBed,
+			itemType = Base.BZ_LCJ80RearLadder,
+			mechanicRequireKey = false,
+			repairMechanic = true,
+			table install
+			{
+				items
+				{
+					1
+					{
+						tags = base:Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 150,
+				skills = Mechanics:2,
+				requireInstalled = TrunkDoor,
+				test = Vehicles.InstallTest.Default,
+			}
+			table uninstall
+			{
+				items
+				{
+					1
+					{
+						tags = base:Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 300,
+				skills = Mechanics:3,
+				test = Vehicles.UninstallTest.Default,
+				complete = BZ_LCJ80.UninstallComplete.RearLadder,
+                requireEmpty = true,
+			}
+			lua
+			{
+				create = BZ_LCJ80.Create.RearLadder,
+				init = BZ_LCJ80.Init.RearLadder,
+			}
+        }
+    }
+}
+

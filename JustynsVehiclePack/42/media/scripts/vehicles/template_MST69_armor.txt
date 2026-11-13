@@ -1,0 +1,307 @@
+module Base
+{
+    model 69fordMustangwindowfla
+    	{
+        mesh = vehicles/Vehicles_69fordMustang_Body|boss69_window_fl_a,
+		shader = damn_vehicle_shader,
+        scale = 0.1,
+        static = FALSE,
+    	}
+
+    model 69fordMustangwindowfra
+    	{
+        mesh = vehicles/Vehicles_69fordMustang_Body|boss69_window_fr_a,
+		shader = damn_vehicle_shader,
+        scale = 0.1,
+        static = FALSE,
+    	}
+
+    model 69fordMustangwindshielda
+    	{
+        mesh = vehicles/Vehicles_69fordMustang_Body|boss69_windshield_front_a,
+		shader = damn_vehicle_shader,
+        scale = 0.1,
+    	}
+
+    model 69fordMustangwindshieldreara
+    	{
+        mesh = vehicles/Vehicles_69fordMustang_Body|boss69_windshield_rear_a,
+		shader = damn_vehicle_shader,
+        scale = 0.1,
+    	}
+    
+    model 69fordMustangwindshieldrearb
+    	{
+        mesh = vehicles/Vehicles_69fordMustang_Body|boss69_windshield_rear_b,
+		texture = Vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+        scale = 0.1,
+    	}
+
+	template vehicle MST69ArmorAP
+		{
+		part DAMNWindshieldArmor
+        	{
+
+			model winda
+				{
+                		file = 69fordMustangwindshielda,
+				}
+
+			area = Engine,
+			category = bodywork,
+			specificItem = false,
+			itemType = Base.69fordMustangWindshieldArmor,
+			mechanicRequireKey = false,
+            durability = 5,
+
+			table install
+			{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Screwdriver,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 550,
+                	skills = Mechanics:4,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = MST69.InstallComplete.WindshieldArmor,
+                	requireInstalled = Windshield,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Screwdriver,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+						time = 600,
+						skills = Mechanics:4,
+						recipes = Intermediate Mechanics,
+			            test = Vehicles.UninstallTest.Default,
+						complete = MST69.UninstallComplete.WindshieldArmor,
+            		}
+
+            		lua
+            		{
+					create = MST69.Create.WindshieldArmor,
+					init = MST69.Init.WindshieldArmor,
+					}
+		}
+
+		part DAMNFrontLeftArmor
+        {
+
+			model leftwindowa
+				{
+                		file = 69fordMustangwindowfla,
+				}
+
+			area = SeatFrontLeft,
+			category = bodywork,
+			parent = DoorFrontLeft,
+			specificItem = false,
+			itemType = Base.69fordMustangWindowArmor,
+			mechanicRequireKey = false,
+            durability = 5,
+
+			table install
+			{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Screwdriver,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 500,
+                	skills = Mechanics:4,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = MST69.InstallComplete.WindowLeftArmor,
+                	requireInstalled = WindowFrontLeft,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Screwdriver,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 550,
+					skills = Mechanics:4,
+					recipes = Intermediate Mechanics,
+		            test = Vehicles.UninstallTest.Default,
+					complete = MST69.UninstallComplete.WindowLeftArmor,
+            		}
+
+            		lua
+            		{
+					create = MST69.Create.WindowLeftArmor,
+					init = MST69.Init.WindowLeftArmor,
+					}
+		}
+
+		part DAMNFrontRightArmor
+        {
+
+			model rightwindowa
+				{
+                		file = 69fordMustangwindowfra,
+				}
+
+			area = SeatFrontRight,
+			category = bodywork,
+			parent = DoorFrontRight,
+			specificItem = false,
+			itemType = Base.69fordMustangWindowArmor,
+			mechanicRequireKey = false,
+            durability = 5,
+
+			table install
+			{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Screwdriver,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 500,
+                	skills = Mechanics:4,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = MST69.InstallComplete.WindowRightArmor,
+                	requireInstalled = WindowFrontRight,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Screwdriver,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 550,
+					skills = Mechanics:4,
+					recipes = Intermediate Mechanics,
+		            test = Vehicles.UninstallTest.Default,
+					complete = MST69.UninstallComplete.WindowRightArmor,
+            		}
+
+            		lua
+            		{
+					create = MST69.Create.WindowRightArmor,
+					init = MST69.Init.WindowRightArmor,
+					}
+		}
+	}
+
+    template vehicle MST69Armor
+		{
+            template! = MST69ArmorAP,
+
+		part DAMNWindshieldRearArmor
+        {
+
+				model windra
+				{
+                		file = 69fordMustangwindshieldreara,
+				}
+                model windrb
+				{
+                		file = 69fordMustangwindshieldrearb,
+				}
+
+			area = TruckBed,
+			category = bodywork,
+			specificItem = false,
+			itemType = Base.69fordMustangWindshieldRearArmor;Base.69fordMustangWindshieldRearLouver,
+			mechanicRequireKey = false,
+            durability = 5,
+
+			table install
+			{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Screwdriver,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 700,
+                	skills = Mechanics:4,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = MST69.InstallComplete.WindshieldRearArmor,
+                	requireInstalled = WindshieldRear,
+            }
+
+            table uninstall
+            {
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Screwdriver,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 750,
+					skills = Mechanics:4,
+					recipes = Intermediate Mechanics,
+		            test = Vehicles.UninstallTest.Default,
+					complete = MST69.UninstallComplete.WindshieldRearArmor,
+					requireUninstalled = DAMNSpareTire,
+            		}
+
+            		lua
+            		{
+					create = MST69.Create.WindshieldRearArmor,
+					init = MST69.Init.WindshieldRearArmor,
+			}
+		}
+	}
+}

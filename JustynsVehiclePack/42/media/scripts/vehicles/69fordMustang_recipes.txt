@@ -1,0 +1,756 @@
+module Base
+
+{
+    craftRecipe 69fordMustangMakeTire
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:2,
+        OnCreate = DAMN.OnCreate.PassSecondCond,
+
+        inputs
+        {
+            item 1 [damnCraft.SteelRimSmall],
+            item 1 [damnCraft.TireRubberNewSmall;damnCraft.TireRubberUsedSmall;damnCraft.TireRubberDestroyedSmall] mode:destroy,
+            item 1 [Base.Crowbar] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangTire3,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeTire2
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:2,
+        OnCreate = DAMN.OnCreate.PassSecondCond,
+
+        inputs
+        {
+            item 1 [damnCraft.SteelRimSmall],
+            item 1 [damnCraft.TireRubberNewSmall;damnCraft.TireRubberUsedSmall;damnCraft.TireRubberDestroyedSmall] mode:destroy,
+            item 1 [Base.Crowbar] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.moparMagnum500TAtire3,
+        }
+	}
+
+    craftRecipe 69fordMustang302MakeHood
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:5,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 2 [damnCraft.HingeLarge],
+            item 4 [Base.SheetMetal],
+            item 2 [Base.Screws],
+			item 9 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustang302EngineDoor3,
+        }
+	}
+
+    craftRecipe 69fordMustang429MakeHood
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:5,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 2 [damnCraft.HingeLarge],
+            item 4 [Base.SheetMetal],
+            item 2 [Base.Screws],
+			item 9 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustang429EngineDoor3,
+        }
+	}
+
+    craftRecipe 69fordMustangM1MakeHood
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:5,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 2 [damnCraft.HingeLarge],
+            item 4 [Base.SheetMetal],
+            item 2 [Base.Screws],
+			item 9 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangM1EngineDoor3,
+        }
+	}
+
+    craftRecipe 69fordMustangApocMakeHood
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:10,
+        SkillRequired = MetalWelding:2,
+        
+        inputs
+        {
+            item 1 [Base.69fordMustang302EngineDoor3],
+			item 4 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangApocEngineDoor3,
+        }
+	}
+
+	craftRecipe 69fordMustangMakeFrontDoor
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:25,
+        SkillRequired = MetalWelding:7,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 1 [damnCraft.HandleModern],
+            item 2 [damnCraft.HingeSmall],
+            item 2 [Base.SheetMetal],
+            item 2 [Base.SmallSheetMetal],
+            item 2 [Base.Screws],
+			item 10 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangDoor3,
+        }
+	}
+
+	craftRecipe 69fordMustangMakeTrunkLid
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:7,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 1 [damnCraft.HandleModern],
+            item 2 [damnCraft.HingeLarge],
+            item 2 [Base.SheetMetal],
+            item 2 [Base.Screws],
+			item 8 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangTrunkDoor3,
+        }
+	}
+
+	craftRecipe 69fordMustangMakeFrontSeat
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:3,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 1 [damnCraft.SeatFabric],
+            item 2 [damnCraft.SeatFoam],
+            item 1 [damnCraft.SeatFrameLarge],
+            item 1 [Base.Screws],
+            item 1 tags[Screwdriver] mode:keep flags[MayDegradeLight;NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangFrontSeat3,
+        }
+	}
+
+	craftRecipe 69fordMustangMakeRearSeat
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:3,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 1 [damnCraft.SeatFabric],
+            item 2 [damnCraft.SeatFoam],
+            item 1 [damnCraft.SeatFrameLarge],
+            item 1 [Base.Screws],
+            item 1 tags[Screwdriver] mode:keep flags[MayDegradeLight;NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangRearSeat3,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeFrontWindshield
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:3,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 3 [Base.GlassPanel],
+            item 4 [damnCraft.RubberStrip],
+            item 1 [Base.Scalpel] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangWindshield3,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeFrontSideWindow
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:3,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 3 [Base.GlassPanel],
+            item 4 [damnCraft.RubberStrip],
+            item 1 [Base.Scalpel] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangFrontSideWindow3,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeRearSideWindow
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:3,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 3 [Base.GlassPanel],
+            item 4 [damnCraft.RubberStrip],
+            item 1 [Base.Scalpel] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangRearSideWindow3,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeRearWindshield
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:3,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 2 [Base.GlassPanel],
+            item 4 [damnCraft.RubberStrip],
+            item 1 [Base.Scalpel] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangWindshieldRear3,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeFrontWindshieldArmor
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 2 [Base.SheetMetal],
+            item 3 [Base.SmallSheetMetal],
+            item 2 [Base.MetalPipe],
+            item 2 [Base.Screws],
+			item 10 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangWindshieldArmor,
+        }
+	}
+
+	craftRecipe 69fordMustangMakeFrontWindowArmor
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 1 [Base.SheetMetal],
+            item 3 [Base.SmallSheetMetal],
+            item 2 [Base.MetalPipe],
+            item 2 [Base.Screws],
+			item 7 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangWindowArmor,
+        }
+	}
+
+	craftRecipe 69fordMustangMakeRearWindshieldArmor
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 3 [Base.SheetMetal],
+            item 3 [Base.MetalPipe],
+            item 3 [Base.Screws],
+			item 7 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangWindshieldRearArmor,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeFrontBumper
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:5,
+
+        inputs
+        {
+            item 2 [Base.SheetMetal],
+            item 2 [Base.Screws],
+			item 6 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangFrontBumper0,
+        }
+	}
+
+	craftRecipe 69fordMustangMakeFrontBullbar
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:25,
+        SkillRequired = MetalWelding:5,
+
+        inputs
+        {
+            item 4 [Base.SheetMetal],
+            item 6 [Base.SmallSheetMetal],
+            item 6 [Base.MetalPipe],
+            item 4 [Base.Screws],
+			item 10 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangFrontBullbar,
+        }
+	}
+
+	craftRecipe 69fordMustangMakeReinforcedFrontBumper
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:25,
+        SkillRequired = MetalWelding:5,
+
+        inputs
+        {
+            item 1 [Base.69fordMustangFrontBumper0],
+            item 1 [Base.SmallSheetMetal],
+            item 6 [Base.MetalPipe],
+            item 2 [Base.Screws],
+			item 4 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangFrontBumperA,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeRearBumper
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:15,
+        SkillRequired = MetalWelding:5,
+
+        inputs
+        {
+            item 2 [Base.SheetMetal],
+            item 2 [Base.Screws],
+			item 5 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangRearBumper0,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeRearBullbar
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:15,
+        SkillRequired = MetalWelding:5,
+
+        inputs
+        {
+            item 2 [Base.SmallSheetMetal],
+            item 5 [Base.MetalPipe],
+            item 2 [Base.Screws],
+			item 7 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangRearBullbar,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeReinforcedRearBumper
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Armoring,
+        SkillRequired = Mechanics:2,
+
+        inputs
+        {
+            item 1 [Base.69fordMustangRearBumper0],
+            item 1 [Base.69fordMustangRearBullbar],
+            item 2 [Base.Screws],
+            item 1 tags[Screwdriver] mode:keep flags[MayDegradeLight;NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangRearBumperA,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeGrilleCover
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:12,
+        SkillRequired = MetalWelding:4,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 2 [Base.SheetMetal],
+            item 2 [Base.Screws],
+			item 3 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangGrilleCover3,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeFrontFenderFrame
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:15,
+        SkillRequired = MetalWelding:5,
+
+        inputs
+        {
+            item 1 [Base.SmallSheetMetal],
+            item 4 [Base.MetalPipe],
+            item 2 [Base.Screws],
+			item 7 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangFrontFenderFrame,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeRearFenderFrame
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:25,
+        SkillRequired = MetalWelding:5,
+
+        inputs
+        {
+            item 1 [Base.SheetMetal],
+            item 1 [Base.SmallSheetMetal],
+            item 8 [Base.MetalPipe],
+            item 4 [Base.Screws],
+			item 10 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangRearFenderFrame,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeBodySpikes
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:15,
+        SkillRequired = MetalWelding:2,
+
+        inputs
+        {
+            item 3 [Base.SmallSheetMetal],
+			item 9 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangBodySpikes,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeMufflerSmall
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:15,
+        SkillRequired = MetalWelding:2,
+
+        inputs
+        {
+            item 2 [Base.SheetMetal],
+            item 2 [Base.SmallSheetMetal],
+            item 2 [Base.Screws],
+			item 6 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangMufflerSmall,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeMufflerLarge
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:3,
+
+        inputs
+        {
+            item 3 [Base.SheetMetal],
+            item 3 [Base.SmallSheetMetal],
+            item 2 [Base.Screws],
+			item 7 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangMufflerLarge,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeMufflerHuge
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 3 [Base.SheetMetal],
+            item 4 [Base.SmallSheetMetal],
+            item 2 [Base.Screws],
+			item 8 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69fordMustangMufflerHuge,
+        }
+	}
+
+    craftRecipe 69fordMustangMakeInteriorStorage
+    {
+        timedAction = Making,
+		Time = 25,
+		Tags = InHandCraft;Packing,
+        category = Packing,
+        OnCreate = DAMN.OnCreate.PackStuff,
+
+		inputs
+		{
+            item 2 [USMIL.Crate0military],
+			
+		}
+		outputs
+		{
+            item 1 Base.69MustangCratesApoc,
+		}
+    }
+
+    craftRecipe 69fordMustangMakeExtraStorage
+    {
+        timedAction = Making,
+		Time = 25,
+		Tags = InHandCraft;Packing,
+        category = Packing,
+        OnCreate = DAMN.OnCreate.PackStuff,
+
+		inputs
+		{
+            item 1 [USMIL.Crate0],
+            item 1 [Base.Bag_DuffelBag],
+            item 1 [Base.Bag_ProtectiveCase;Base.Bag_ProtectiveCase_Tools;Base.Bag_ProtectiveCase_Survivalist;Base.Bag_ProtectiveCaseMilitary;Base.Bag_ProtectiveCaseMilitary_Tools;Base.Bag_ProtectiveCaseMilitary_Medical],
+			
+		}
+		outputs
+		{
+            item 1 Base.69MustangBoxesApoc,
+		}
+    }
+
+    craftRecipe 69fordMustangMakeHolster
+    {
+        timedAction = Sew,
+        time = 150,
+        Tags = AnySurfaceCraft,
+        category = Tailoring,
+        xpAward = Tailoring:20,
+        SkillRequired = Tailoring:3,
+
+        inputs
+        {
+            item 1 [Base.LeatherStrips],
+            item 1 [Base.Tarp],
+            item 5 [Base.Thread],
+            item 1 tags[SewingNeedle] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.69MustangGunHolsterApoc,
+        }
+    }
+}

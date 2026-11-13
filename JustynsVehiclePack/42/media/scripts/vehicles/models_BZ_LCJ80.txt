@@ -1,0 +1,110 @@
+module Base
+{
+    model BZ_LCJ80_BASE
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_BASE,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        scale = 0.5,
+    }
+
+    model BZ_LCJ80_WINDSHIELD_FRONT
+    {
+        mesh = vehicles/LCJ80_WINDSHIELD_FRONT,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        scale = 0.5,
+    }
+
+    model BZ_LCJ80_WINDSHIELD_REAR
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_WINDSHIELD_REAR,
+        shader = vehicle_noreflect,
+        static = FALSE,
+        invertX = FALSE,
+        scale = 0.5,
+        boneWeight = TRUNKLID_TOP_BONE 1.0,
+    }
+
+    model BZ_LCJ80_WINDOW_BL
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_WINDOW_BL,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        scale = 0.5,
+    }
+
+    model BZ_LCJ80_WINDOW_BR
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_WINDOW_BR,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        scale = 0.5,
+    }
+
+    model BZ_LCJ80_SEAT_FL
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_SEAT_FL,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        scale = 0.5,
+    }
+
+    model BZ_LCJ80_SEAT_FR
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_SEAT_FR,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        scale = 0.5,
+    }
+
+    model BZ_LCJ80_SEAT_RR
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_SEAT_RR,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        scale = 0.5,
+    }
+
+    model BZ_LCJ80_SEAT_RL
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_SEAT_RL,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        scale = 0.5,
+    }
+
+    model BZ_LCJ80_EXHAUST
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_EXHAUST,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        scale = 0.5,
+    }
+
+    model BZ_LCJ80_REARBUMPER
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_REARBUMPER,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+        shader = vehicle_noreflect,
+        invertX = FALSE,
+        scale = 0.5,
+    }
+
+    model BZ_LCJ80_WHEEL
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80_WHEEL,
+        texture = vehicles/vehicles_BZ_LCJ80_Wheel,
+        shader = basicEffect,
+        scale = 0.5,
+    }
+
+}

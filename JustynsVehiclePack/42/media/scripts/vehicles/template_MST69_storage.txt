@@ -1,0 +1,162 @@
+module Base
+{
+
+	model 69fordMustangHolster
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_holster,
+		shader = damn_vehicle_shader,
+        static = FALSE,
+		scale = 0.1,
+	}
+    model 69fordMustangMilCrates
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_internal_storage,
+		texture = vehicles/Items_USMIL_crate1_mil,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+	model 69fordMustangStorageConts
+	{
+		mesh = vehicles/Vehicles_69fordMustang_Body|boss69_rear_storage,
+		texture = vehicles/Vehicles_69fordMustang_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+	template vehicle MST69StorageAP
+	{
+		part MST69Holster
+		{
+
+			model holster0
+				{
+                		file = 69fordMustangHolster,
+				}
+
+			category = Other,
+			area = SeatFrontLeft,
+            parent = DoorFrontLeft,
+            specificItem = false,
+			itemType = Base.69MustangGunHolsterApoc,
+			mechanicRequireKey = false,
+            durability = 2,
+			repairMechanic = true,
+			container
+			{
+				conditionAffectsCapacity = false,
+				test = MST69.ContainerAccess.Holster,
+			}
+
+			table install
+			{
+                	time = 200,
+                	test = Vehicles.InstallTest.Default,
+                	complete = Vehicles.InstallComplete.Default,
+            		}
+
+            table uninstall
+            		{
+
+					time = 200,
+            		test = Vehicles.UninstallTest.Default,
+					complete = Vehicles.UninstallComplete.Default,
+					requireEmpty = true,
+
+            		}
+
+            lua
+            	{
+					create = Vehicles.Create.Default,
+				}
+		}
+
+		part MST69InteriorCrates
+		{
+
+			model crates0
+				{
+                		file = 69fordMustangMilCrates,
+				}
+
+			category = Other,
+			area = SeatFrontLeft,
+            specificItem = false,
+			itemType = Base.69MustangCratesApoc,
+			mechanicRequireKey = false,
+            durability = 2,
+			repairMechanic = true,
+			container
+			{
+				conditionAffectsCapacity = false,
+				test = MST69.ContainerAccess.TrunkInner,
+			}
+
+			table install
+			{
+                	time = 200,
+                	test = Vehicles.InstallTest.Default,
+                	complete = Vehicles.InstallComplete.Default,
+            		}
+
+            table uninstall
+            		{
+
+					time = 200,
+            		test = Vehicles.UninstallTest.Default,
+					complete = Vehicles.UninstallComplete.Default,
+					requireEmpty = true,
+
+            		}
+
+            lua
+            	{
+					create = Vehicles.Create.Default,
+				}
+		}
+
+        part MST69RearStorage
+		{
+
+			model boxes0
+				{
+                		file = 69fordMustangStorageConts,
+				}
+
+			category = Other,
+			area = TruckBed,
+            specificItem = false,
+			itemType = Base.69MustangBoxesApoc,
+			mechanicRequireKey = false,
+            durability = 2,
+			repairMechanic = true,
+			container
+			{
+				conditionAffectsCapacity = false,
+				test = Vehicles.ContainerAccess.TruckBed,
+			}
+
+			table install
+			{
+                	time = 200,
+                	test = Vehicles.InstallTest.Default,
+                	complete = Vehicles.InstallComplete.Default,
+            		}
+
+            table uninstall
+            		{
+
+					time = 200,
+            		test = Vehicles.UninstallTest.Default,
+					complete = Vehicles.UninstallComplete.Default,
+					requireEmpty = true,
+
+            		}
+
+            lua
+            	{
+					create = Vehicles.Create.Default,
+				}
+		}
+	}
+}
+

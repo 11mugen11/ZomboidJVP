@@ -1,0 +1,118 @@
+module Base
+{
+    model BZ_LCJ80_SPARETIRE
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_SPARETIRE,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+        shader = vehicle_noreflect,
+        static = FALSE,
+        invertX = FALSE,
+        scale = 0.5,
+        boneWeight = SPARETIRE_MOUNT_BONE 1.0,
+    }
+
+    model BZ_LCJ80_SPARETIRE_MOUNT
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_SPARETIRE_MOUNT,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+        shader = vehicle_noreflect,
+        static = FALSE,
+        invertX = FALSE,
+        scale = 0.5,
+        boneWeight = SPARETIRE_MOUNT_BONE 1.0,
+    }
+
+    model BZ_LCJ80_SPARETIRE_MOUNTED
+    {
+        mesh = vehicles/vehicle_BZ_LCJ80|LCJ80_SPARETIRE_MOUNTED,
+        texture = Vehicles/vehicles_BZ_LCJ80_Base,
+        shader = vehicle_noreflect,
+        static = FALSE,
+        invertX = FALSE,
+        scale = 0.5,
+        boneWeight = SPARETIRE_MOUNT_BONE 1.0,
+    }
+    template vehicle BZ_LCJ80SpareTireMounted
+    {
+        part BZ_LCJ80SpareTireMounted
+        {
+            category = tire,
+            model SpareTireMounted0
+            {
+                file = BZ_LCJ80_SPARETIRE_MOUNTED,
+            }
+            area= TruckBed,
+            door
+            {
+            }
+            itemType = Base.BZ_LCJ80Tire,
+            mechanicRequireKey = false,
+            repairMechanic = true,
+			anim Open
+			{
+				sound = VehicleTrunkOpenStandard,
+				anim = DoorOpening,
+				rate = 0.5,
+			}
+
+			anim Close
+			{
+				sound = VehicleTrunkCloseStandard,
+				anim = DoorOpening,
+				reverse = TRUE,
+				rate = 1.0,
+			}
+
+			anim Closed
+			{
+				anim = DoorOpening,
+				animate = FALSE,
+			}
+
+			anim Opened
+			{
+				anim = DoorOpening,
+				reverse = TRUE,
+				animate = FALSE,
+			}
+            table install
+            {
+                items
+                {
+                    1
+                    {
+                        type = Base.Screwdriver,
+                        count = 1,
+                        keep = true,
+                        equip = primary,
+                    }
+                }
+                time = 150,
+                skills = Mechanics:2,
+                test = Vehicles.InstallTest.Default,
+            }
+            table uninstall
+            {
+                items
+                {
+                    1
+                    {
+                        type = Base.Screwdriver,
+                        count = 1,
+                        keep = true,
+                        equip = primary,
+                    }
+                }
+                time = 150,
+                skills = Mechanics:2,
+                test = Vehicles.UninstallTest.Default,
+            }
+            lua
+            {
+				create = BZ_LCJ80.Create.SpareTireMounted,
+                use = BZ_LCJ80.Use.TrunkDoor,
+				init = BZ_LCJ80.Init.SpareTireMounted,
+            }
+        }
+    }
+}

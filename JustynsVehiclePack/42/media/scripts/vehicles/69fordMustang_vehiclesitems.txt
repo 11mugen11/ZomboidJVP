@@ -1,0 +1,591 @@
+module Base
+{
+    /************************ Magazine ************************/  
+
+	item 69fordMustangMagazine
+    {
+	    DisplayName = 69 Ford Mustang Auto Manual,
+		DisplayCategory = SkillBook,
+		ItemType = base:literature,
+		Weight = 0.5,
+		Icon = MST69_mag,
+		BoredomChange = -20,
+        StressChange = -15,
+		LearnedRecipes = 69fordMustang302MakeHood;69fordMustang429MakeHood;69fordMustangM1MakeHood;69fordMustangMakeFrontDoor;69fordMustangMakeTrunkLid;69fordMustangMakeFrontSeat;69fordMustangMakeRearSeat;69fordMustangMakeFrontWindshield;69fordMustangMakeFrontSideWindow;69fordMustangMakeRearSideWindow;69fordMustangMakeRearWindshield;69fordMustangMakeGrilleCover;damnCraftMakeSmallVintageRoofrack,
+		Tooltip = Tooltip_item_damnAutoManual,
+		StaticModel = Magazine,
+		WorldStaticModel = 69fordMustangMagazineWI,
+		Tags = base:magazine,
+    }
+
+	/************************ Tires ************************/  
+
+	item 69fordMustangTire3
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   10.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Steel Tire,
+        Icon    =   MST69_tire0,
+        MaxCapacity = 35,
+        ChanceToSpawnDamaged = 0,
+        WheelFriction = 1.60,
+        ConditionMax = 100,
+        ConditionLowerStandard = 0.05,
+        ConditionLowerOffroad = 0.10,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangTireWI,
+        Tags = base:isfirefuel;base:hasmetal;base:wholetire;damnlib:damnTire,
+		FireFuelRatio = 0.25,
+    }
+
+    /************************ Seats ************************/
+
+     item 69fordMustangFrontSeat3
+     {
+         DisplayCategory = VehicleMaintenance,
+         Weight =   15.0,
+         ItemType = base:normal,
+         VehicleType =   3,
+         DisplayName    =   69 Ford Mustang Front Seat,
+         Icon   =   MST69_seatf,
+         MaxCapacity = 25,
+         ChanceToSpawnDamaged = 20,
+         ConditionMax = 100,
+         MechanicsItem = TRUE,
+         WorldStaticModel = 69fordMustangFrontSeatWI,
+         Tags = base:hasmetal;damnlib:damnSeatLarge,
+     }
+
+     item 69fordMustangRearSeat3
+     {
+         DisplayCategory = VehicleMaintenance,
+         Weight =   15.0,
+         ItemType = base:normal,
+         VehicleType =   3,
+         DisplayName    =   69 Ford Mustang Rear Seat,
+         Icon   =   MST69_seatr,
+         MaxCapacity = 25,
+         ChanceToSpawnDamaged = 20,
+         ConditionMax = 100,
+         MechanicsItem = TRUE,
+         WorldStaticModel = 69fordMustangRearSeatWI,
+         Tags = base:hasmetal;damnlib:damnSeatLarge,
+     }
+
+     /************************ Hood ************************/
+
+    item 69fordMustang302EngineDoor3
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   12.7,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Boss 302 Hood,
+        Icon    =   MST69_hood1,
+        ChanceToSpawnDamaged = 25,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustang302EngineDoorWI,
+        Tags = base:hasmetal;damnlib:damnHood,
+    }
+
+    item 69fordMustang429EngineDoor3
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   13.2,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Boss 429 Hood,
+        Icon    =   MST69_hood2,
+        ChanceToSpawnDamaged = 25,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustang429EngineDoorWI,
+        Tags = base:hasmetal;damnlib:damnHood,
+    }
+
+    item 69fordMustangM1EngineDoor3
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   12.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Mach 1 Hood,
+        Icon    =   MST69_hood3,
+        ChanceToSpawnDamaged = 25,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangM1EngineDoorWI,
+        Tags = base:hasmetal;damnlib:damnHood,
+    }
+
+    item 69fordMustangApocEngineDoor3
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   11.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Cut-out Hood,
+        Icon    =   MST69_hood4,
+        ChanceToSpawnDamaged = 25,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangApocEngineDoorWI,
+        Tags = base:hasmetal;damnlib:damnHood,
+    }
+
+     /************************ Trunk Lid ************************/
+
+    item 69fordMustangTrunkDoor3
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   8.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Trunk Lid,
+        Icon    =   MST69_trunkd,
+        ChanceToSpawnDamaged = 25,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangTrunkDoorWI,
+        Tags = base:hasmetal;damnlib:damnTrunkLid,
+    }
+
+    /************************* Doors ************************/
+
+    item 69fordMustangDoor3
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   11.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Door,
+        Icon    =   MST69_doorf,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangDoorWI,
+        Tags = base:hasmetal;damnlib:damnDoorModern,
+    }
+
+    /************************ Windows ************************/
+
+    item 69fordMustangWindshield3
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   8.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Windshield,
+        Icon    =   MST69_windf,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangWindshieldWI,
+        Tags = base:glass;damnlib:damnWindshield,
+    }
+
+    item 69fordMustangFrontSideWindow3
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   5.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Front Side Window,
+        Icon    =   MST69_winf,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangFrontSideWindowWI,
+        Tags = base:glass;damnlib:damnWindow,
+    }
+
+    item 69fordMustangRearSideWindow3
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   5.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Rear Side Window,
+        Icon    =   MST69_winr,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangRearSideWindowWI,
+        Tags = base:glass;damnlib:damnWindow,
+    }
+
+    item 69fordMustangWindshieldRear3
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   6.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Rear Windshield,
+        Icon    =   MST69_windr,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangWindshieldRearWI,
+        Tags = base:glass;damnlib:damnWindshield,
+    }
+
+    /************************ Bumpers ************************/
+
+    item 69fordMustangFrontBumper0
+      {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   6.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Front Bumper,
+        Icon    =   MST69_bumpf,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangFrontBumperWI,
+        Tooltip = Tooltip_item_damnBumperFront,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+      }
+
+      item 69fordMustangFrontBullbar
+      {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   14.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Front Bullbar,
+        Icon    =   MST69_bullf,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangFrontBullbarWI,
+        Tooltip = Tooltip_item_damnBullbarFront,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+      }
+
+    item 69fordMustangFrontBumperA
+      {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   11.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Reinforced Front Bumper,
+        Icon    =   MST69_bumpfa,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangFrontBumperAWI,
+        Tooltip = Tooltip_item_damnBumperFront,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+      }
+
+    item 69fordMustangRearBumper0
+      {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   6.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Rear Bumper,
+        Icon    =   MST69_bumpr,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangRearBumperWI,
+        Tooltip = Tooltip_item_damnBumperRear,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+      }
+
+    item 69fordMustangRearBullbar
+      {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   12.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Rear Bullbar,
+        Icon    =   MST69_bullr,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangRearBullbarWI,
+        Tooltip = Tooltip_item_damnBullbarRear,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+      }
+
+    item 69fordMustangRearBumperA
+      {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   16.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Reinforced Rear Bumper,
+        Icon    =   MST69_bumpra,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangRearBumperAWI,
+        Tooltip = Tooltip_item_damnBumperRear,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+      }
+
+    /************************ Carmor ************************/
+
+    item 69fordMustangWindshieldArmor
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   13.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Windshield Armor,
+        Icon    =   MST69_windfa,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangWindshieldArmorWI,
+        Tooltip = Tooltip_item_damnWindshieldFrontArmor,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+    }
+
+    item 69fordMustangWindowArmor
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   8.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Window Armor,
+        Icon    =   MST69_winfa,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangWindowArmorWI,
+        Tooltip = Tooltip_item_damnSideArmor,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+    }
+
+    item 69fordMustangWindshieldRearArmor
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   9.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Rear Windshield Armor,
+        Icon    =   MST69_windra,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangWindshieldRearArmorWI,
+        Tooltip = Tooltip_item_damnWindshieldRearArmor,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+    }
+
+    item 69fordMustangWindshieldRearLouver
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   5.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Rear Windshield Louver,
+        Icon    =   MST69_windrb,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangWindshieldRearLouverWI,
+        Tooltip = Tooltip_item_damnWindshieldRearArmor,
+        Tags = damnlib:damnPlasticPart,
+    }
+
+    /************************ Spoilers ************************/
+
+    item 69fordMustangSpoiler3
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   1.1,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Spoiler,
+        Icon    =   MST69_spoiler0,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangSpoilerAWI,
+        Tags = damnlib:damnSpoiler,
+    }
+
+    item 69fordMustangFrontLip3
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   1.3,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Front Lip,
+        Icon    =   MST69_lip0,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangFrontLipWI,
+        Tags = damnlib:damnSpoiler,
+    }
+
+    /************************ Misc ************************/
+
+    item 69fordMustangGrilleCover3
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   1.3,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   69 Ford Mustang Grille Cover,
+        Icon    =   MST69_cover0,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangGrilleCoverWI,
+        Tags = base:hasmetal;damnlib:damnMetalPart,
+    }
+
+    /************************ Apoc ************************/
+
+    item 69fordMustangFrontFenderFrame
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   14.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   69 Ford Mustang Front Fender Frame,
+        Icon    =   MST69_framef,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangFrontFenderFrameWI,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+    }
+
+    item 69fordMustangRearFenderFrame
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   22.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   69 Ford Mustang Rear Fender Frame,
+        Icon    =   MST69_framer,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangRearFenderFrameWI,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+    }
+
+    item 69fordMustangBodySpikes
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   3.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   69 Ford Mustang Spikes,
+        Icon    =   MST69_spikes,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangBodySpikesWI,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+    }
+
+    /************************ Mufflers ************************/
+
+    item 69fordMustangMufflerSmall
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   5.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   69 Ford Mustang Small Apocalypse Muffler,
+        Icon    =   MST69_muffs,
+        ChanceToSpawnDamaged = 20,
+        EngineLoudness = 80,
+        ConditionMax = 100,
+        ConditionLowerStandard = 0.02,
+        ConditionLowerOffroad = 0.04,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangMufflerSmallWI,
+        Tags = base:hasmetal;damnlib:damnMetalPart,
+    }
+
+    item 69fordMustangMufflerLarge
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   8.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   69 Ford Mustang Large Apocalypse Muffler,
+        Icon    =   MST69_muffl,
+        ChanceToSpawnDamaged = 20,
+        EngineLoudness = 100,
+        ConditionMax = 100,
+        ConditionLowerStandard = 0.02,
+        ConditionLowerOffroad = 0.04,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangMufflerLargeWI,
+        Tags = base:hasmetal;damnlib:damnMetalPart,
+    }
+
+    item 69fordMustangMufflerHuge
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   11.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   69 Ford Mustang Huge Apocalypse Muffler,
+        Icon    =   MST69_muffh,
+        ChanceToSpawnDamaged = 20,
+        EngineLoudness = 120,
+        ConditionMax = 100,
+        ConditionLowerStandard = 0.02,
+        ConditionLowerOffroad = 0.04,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69fordMustangMufflerHugeWI,
+        Tags = base:hasmetal;damnlib:damnMetalPart,
+    }
+
+    /************************ Storage ************************/
+
+    item 69MustangGunHolsterApoc
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   2.0,
+        ItemType = base:normal,
+        DisplayName =   Apocalypse Gun Holster,
+        Icon    =   MST69_holster,
+        MaxCapacity = 12,
+        ConditionAffectsCapacity = false,
+        ConditionMax = 100,
+        ChanceToSpawnDamaged = 20,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69MustangGunHolsterApocWI,
+    }
+
+    item 69MustangCratesApoc
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   20.0,
+        ItemType = base:normal,
+        DisplayName =   Miltary Crates,
+        Icon    =   MST69_crates,
+        MaxCapacity = 60,
+        ConditionAffectsCapacity = false,
+        ConditionMax = 100,
+        ChanceToSpawnDamaged = 20,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69MustangCratesApocWI,
+    }
+
+    item 69MustangBoxesApoc
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   18.0,
+        ItemType = base:normal,
+        DisplayName =   Apocalypse Storage,
+        Icon    =   MST69_extra,
+        MaxCapacity = 67,
+        ConditionAffectsCapacity = false,
+        ConditionMax = 100,
+        ChanceToSpawnDamaged = 20,
+        MechanicsItem = TRUE,
+        WorldStaticModel = 69MustangBoxesApocWI,
+    }
+}

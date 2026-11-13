@@ -1,0 +1,254 @@
+module Base
+{
+    model 69fordMustangMagazineWI
+	{
+		mesh = WorldItems/Magazine,
+		texture = Vehicles/Objects_69fordMustang_Magazine,
+		scale = 0.4,
+	}
+
+	model 69fordMustangTireWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|mustang_tire0WI,
+		texture = Vehicles/Objects_69fordMustang_Wheel,
+		scale   = 0.6,
+	}
+
+	model 69fordMustangFrontSeatWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_seat_fWI,
+		texture = Vehicles/Objects_69fordMustang_Interior,
+		scale   = 0.6,
+	}
+
+	model 69fordMustangRearSeatWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_seat_rWI,
+		texture = Vehicles/Objects_69fordMustang_Interior,
+		scale   = 0.6,
+	}
+
+	model 69fordMustang302EngineDoorWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_hood_302WI,
+		texture = Vehicles/Objects_69fordMustangBoss302_Shell,
+		scale   = 0.6,
+	}
+
+	model 69fordMustang429EngineDoorWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_hood_429WI,
+		texture = Vehicles/Objects_69fordMustangBoss429_Shell,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangM1EngineDoorWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_hood_m1WI,
+		texture = Vehicles/Objects_69fordMustangMach1_Shell,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangApocEngineDoorWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_hood_apocWI,
+		texture = Vehicles/Objects_69fordMustangBossApoc_Shell,
+		scale   = 0.6,
+	}
+
+	model 69fordMustangTrunkDoorWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_trunkLidWI,
+		texture = Vehicles/Objects_69fordMustangBoss302_Shell,
+		scale   = 0.6,
+	}
+
+	model 69fordMustangDoorWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_door_flWI,
+		texture = Vehicles/Objects_69fordMustangBoss302_Shell,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangWindshieldWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_windshield_frontWI,
+		texture = Vehicles/Objects_69fordMustangBoss302_Shell,
+		scale   = 0.6,
+	}
+
+	model 69fordMustangFrontSideWindowWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_window_flWI,
+		texture = Vehicles/Objects_69fordMustangBoss302_Shell,
+		scale   = 0.6,
+	}
+
+	model 69fordMustangRearSideWindowWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_window_rlWI,
+		texture = Vehicles/Objects_69fordMustangBoss302_Shell,
+		scale   = 0.6,
+	}
+
+	model 69fordMustangWindshieldRearWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_windshield_rearWI,
+		texture = Vehicles/Objects_69fordMustangBoss302_Shell,
+		scale   = 0.6,
+	}
+
+	model 69fordMustangFrontBumperWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_bumper_front0WI,
+		texture = Vehicles/Objects_69fordMustangBoss302_Shell,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangFrontBullbarWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_bullbarWI,
+		texture = Vehicles/Objects_69fordMustangBossApoc_Shell,
+		scale   = 0.6,
+	}
+
+	model 69fordMustangFrontBumperAWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_bumper_frontAWI,
+		texture = Vehicles/Objects_69fordMustangBossApoc_Shell,
+		scale   = 0.6,
+	}
+
+	model 69fordMustangRearBumperWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_bumper_rear0WI,
+		texture = Vehicles/Objects_69fordMustangBoss302_Shell,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangRearBullbarWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_bullbar_rearAWI,
+		texture = Vehicles/Objects_69fordMustangBossApoc_Shell,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangRearBumperAWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_bumper_rearAWI,
+		texture = Vehicles/Objects_69fordMustangBossApoc_Shell,
+		scale   = 0.6,
+	}
+
+	model 69fordMustangWindshieldArmorWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_windshield_front_aWI,
+		texture = Vehicles/Objects_69fordMustangBossApoc_Shell,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangWindowArmorWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_window_fl_aWI,
+		texture = Vehicles/Objects_69fordMustangBossApoc_Shell,
+		scale   = 0.6,
+	}
+
+	model 69fordMustangWindshieldRearArmorWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_windshield_rear_aWI,
+		texture = Vehicles/Objects_69fordMustangBossApoc_Shell,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangWindshieldRearLouverWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_windshield_rear_bWI,
+		texture = Vehicles/Objects_69fordMustang_Interior,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangSpoilerAWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_spoiler0WI,
+		texture = Vehicles/Objects_69fordMustangBoss302_Shell,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangFrontLipWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_lip_front0WI,
+		texture = Vehicles/Objects_69fordMustangBoss302_Shell,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangGrilleCoverWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_grille_coverWI,
+		texture = Vehicles/Objects_69fordMustang_Interior,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangFrontFenderFrameWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_frame_fWI,
+		texture = Vehicles/Objects_69fordMustangBossApoc_Shell,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangRearFenderFrameWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_frame_rWI,
+		texture = Vehicles/Objects_69fordMustangBossApoc_Shell,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangBodySpikesWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_apoc_spikesWI,
+		texture = Vehicles/Objects_69fordMustangBossApoc_Shell,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangMufflerSmallWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_exhaust1WI,
+		texture = Vehicles/Objects_69fordMustang_Interior,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangMufflerLargeWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_exhaust2WI,
+		texture = Vehicles/Objects_69fordMustang_Interior,
+		scale   = 0.6,
+	}
+
+    model 69fordMustangMufflerHugeWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_exhaust3WI,
+		texture = Vehicles/Objects_69fordMustang_Interior,
+		scale   = 0.6,
+	}
+
+    model 69MustangCratesApocWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_internal_storageWI,
+		texture = Vehicles/Objects_USMIL_crate1_mil,
+		scale   = 0.6,
+	}
+
+    model 69MustangBoxesApocWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_rear_storageWI,
+		texture = Vehicles/Objects_69fordMustang_Interior,
+		scale   = 0.6,
+	}
+
+    model 69MustangGunHolsterApocWI
+	{
+		mesh    = vehicles/Vehicles_69fordMustang_Objects|boss69_holsterWI,
+		texture = Vehicles/Objects_69fordMustangBossApoc_Shell,
+		scale   = 0.6,
+	}
+}

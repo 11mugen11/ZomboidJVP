@@ -1,0 +1,22 @@
+module Base
+{
+    template vehicle BZ_LCJ80Centerconsole
+    {
+        part BZ_LCJ80Centerconsole
+        {
+            category = Other,
+			itemType = Base.BZ_LCJ80Centerconsole,
+            area = SeatFrontLeft,
+			container
+			{
+				capacity = 12,
+				test = BZ_LCJ80.ContainerAccess.Centerconsole,
+			}
+
+			lua
+			{
+				create = BZ_LCJ80.Create.Centerconsole,
+			}
+        }
+    }
+}
