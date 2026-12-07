@@ -1,0 +1,644 @@
+module Base
+{
+/************************ Magazine ************************/  
+
+	item JVPDefenderMagazine
+    {
+	    DisplayName = 89 LR Defender Auto Manual,
+		DisplayCategory = SkillBook,
+		ItemType = base:literature,
+		Weight = 0.5,
+		Icon = JVPDEF89_mag,
+		BoredomChange = -20,
+        StressChange = -15,
+		LearnedRecipes = JVPDefenderMakeHood;JVPDefenderMakeFrontDoor;JVPDefenderMakeRearDoor;JVPDefenderMakeTrunkDoor;JVPDefenderMakeTrunkLid;JVPDefenderMakeFrontSeat;JVPDefenderMakeRearSeat;JVPDefenderMakeFrontWindshield;JVPDefenderMakeFrontSideWindow;JVPDefenderMakeRearSideWindow;JVPDefenderMakeBackSideWindow;JVPDefenderMakeRearWindshield;JVPDefenderMakeRearWindshield130;JVPDefenderMakeRoofrack;JVPDefenderMakeBedTarp;JVPDefenderMakeBedCap;JVPDefenderMakeSideStepsShort;JVPDefenderMakeSideStepsLong;JVPDefenderMakeMudflaps;JVPDefenderWolfMakeFrontDoor;JVPDefenderWolfMakeStorageLid;JVPDefenderWolfMakeFrontSideWindow;JVPDefenderWolfMakeRollcage;JVPDefenderWolfMakeTarpRoof;JVPDefenderWolfMakeHardRoof,
+		Tooltip = Tooltip_item_damnAutoManual,
+		StaticModel = Magazine,
+		WorldStaticModel = JVPDefenderMagazineWI,
+		Tags = base:magazine,
+    }
+
+/************************ Tires ************************/  
+
+    /* JVP: the three Defender tyre items (89defenderTire2, 89defenderDakarTire2, 89defenderMilitaryTire2)
+       are defined by the DAMN Library (required mod), so they are not repeated here. */
+
+/************************ Seats ************************/
+
+     item JVPDefenderSeatFront2
+     {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   13.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Front Seat,
+        Icon    =   JVPDEF89_seat_f,
+        MaxCapacity = 25,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderSeatFrontWI,
+        Tags = base:hasmetal;damnlib:damnSeatLarge,
+     }
+
+     item JVPDefenderSeatRear2
+     {
+     DisplayCategory = VehicleMaintenance,
+         Weight =   13.0,
+         ItemType = base:normal,
+         VehicleType =   2,
+         DisplayName    =   89 LR Defender Rear Seat,
+         Icon   =   JVPDEF89_seat_r,
+         MaxCapacity = 25,
+         ChanceToSpawnDamaged = 20,
+         ConditionMax = 100,
+         MechanicsItem = TRUE,
+         WorldStaticModel = JVPDefenderSeatRearWI,
+         Tags = base:hasmetal;damnlib:damnSeatLarge,
+     }
+
+/************************* Doors ************************/
+
+    item JVPDefenderFrontDoor2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   10.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Front Door,
+        Icon    =   JVPDEF89_door_fl,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderFrontDoorWI,
+        Tags = base:hasmetal;damnlib:damnDoorModern,
+    }
+
+    item JVPDefenderRearDoor2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   11.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Rear Door,
+        Icon    =   JVPDEF89_door_rl,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderRearDoorWI,
+        Tags = base:hasmetal;damnlib:damnDoorModern,
+    }
+
+    item JVPDefenderWolfFrontDoor2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   12.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Wolf Front Door,
+        Icon    =   JVPDEF89F_door_fl,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderWolfFrontDoorWI,
+        Tags = base:hasmetal;damnlib:damnDoorModern,
+    }
+
+/************************ Windows ************************/
+
+    item JVPDefenderWindshield2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   7.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Windshield,
+        Icon    =   JVPDEF89_windf,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderWindshieldWI,
+        Tags = base:glass;damnlib:damnWindshield,
+    }
+
+    item JVPDefenderFrontSideWindow2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   3.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Front Side Window,
+        Icon    =   JVPDEF89_winf,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderFrontSideWindowWI,
+        Tags = base:glass;damnlib:damnWindow,
+    }
+
+    item JVPDefenderWolfFrontSideWindow2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   4.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Wolf Front Side Window,
+        Icon    =   JVPDEF89F_winf,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderWolfFrontSideWindowWI,
+        Tags = base:glass;damnlib:damnWindow,
+    }
+
+    item JVPDefenderRearSideWindow2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  = 3.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName = 89 LR Defender Rear Side Window,
+        Icon  = JVPDEF89_winr,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderRearSideWindowWI,
+        Tags = base:glass;damnlib:damnWindow,
+    }
+
+    item JVPDefenderBackSideWindow2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  = 5.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName = 89 LR Defender Back Side Window,
+        Icon  = JVPDEF89_winb,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderBackSideWindowWI,
+        Tags = base:glass;damnlib:damnWindow,
+    }
+
+    item JVPDefenderWindshieldRear2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   4.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender 90/110 Rear Windshield,
+        Icon    =   JVPDEF89_windr,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderWindshieldRearWI,
+        Tags = base:glass;damnlib:damnWindshield,
+    }
+
+    item JVPDefender130WindshieldRear2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   6.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender 130 Rear Windshield,
+        Icon    =   JVPDEF89_windr2,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefender130WindshieldRearWI,
+        Tags = base:glass;damnlib:damnWindshield,
+    }
+
+/************************ Carmor ************************/
+
+    item JVPDefenderWindshieldArmor
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   10.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Windshield Armor,
+        Icon    =   JVPDEF89_windfa,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderWindshieldArmorWI,
+        Tooltip = Tooltip_item_damnWindshieldFrontArmor,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+    }
+
+    item JVPDefenderFrontWindowArmor
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   6.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Front Side Window Armor,
+        Icon    =   JVPDEF89_winfa,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderFrontWindowArmorWI,
+        Tooltip = Tooltip_item_damnSideArmor,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+    }
+
+    item JVPDefenderRearWindowArmor
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  = 6.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName = 89 LR Defender Rear Side Window Armor,
+        Icon  = JVPDEF89_winra,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderRearWindowArmorWI,
+        Tooltip = Tooltip_item_damnSideArmor,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+    }
+
+    item JVPDefenderBackWindowArmor
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  = 4.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName = 89 LR Defender Back Side Window Armor,
+        Icon  = JVPDEF89_winba,
+        ChanceToSpawnDamaged = 20,
+        MaxCapacity = 15,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderBackWindowArmorWI,
+        Tooltip = Tooltip_item_damnSideArmor,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+    }
+
+    item JVPDefenderWindshieldRearArmor
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   3.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Rear Windshield Armor,
+        Icon    =   JVPDEF89_windra,
+        ChanceToSpawnDamaged = 20,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderWindshieldRearArmorWI,
+        Tooltip = Tooltip_item_damnWindshieldRearArmor,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+    }
+
+/************************ Hood ************************/
+
+    item JVPDefenderEngineDoor2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   10.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Hood,
+        Icon    =   JVPDEF89_hood,
+        ChanceToSpawnDamaged = 25,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderEngineDoorWI,
+        Tags = base:hasmetal;damnlib:damnHood,
+    }
+
+    /************************ Roofracks ************************/
+
+    item JVPDefenderRoofrackM2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   15.0,
+        ItemType = base:normal,
+        VehicleType =   3,
+        DisplayName =   89 LR Defender Medium Roofrack,
+        Icon    =   JVPDEF89_rackm,
+        MaxCapacity = 75,
+        ConditionAffectsCapacity = false,
+        ConditionMax = 100,
+        ChanceToSpawnDamaged = 20,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderRoofrackMWI,
+        Tooltip = Tooltip_item_damnRoofrack,
+        Tags = base:hasmetal;damnlib:damnMetalRoofrack,
+    }
+
+    /************************ Trunk Lids ************************/
+
+    item JVPDefenderTrunkDoor2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   10.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Trunk Door,
+        Icon    =   JVPDEF89_trunkd,
+        ChanceToSpawnDamaged = 25,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderTrunkDoorWI,
+        Tags = base:hasmetal;damnlib:damnTrunkLid,
+    }
+
+    item JVPDefenderTrunkLid2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   10.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Trunk Lid,
+        Icon    =   JVPDEF89_trunkl,
+        ChanceToSpawnDamaged = 25,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderTrunkLidWI,
+        Tags = base:hasmetal;damnlib:damnTrunkLid,
+    }
+
+    item JVPDefenderStorageLid2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   4.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Wolf Storage Lid,
+        Icon    =   JVPDEF89F_storagel,
+        ChanceToSpawnDamaged = 25,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderWolfStorageLidWI,
+        Tags = base:hasmetal;damnlib:damnTrunkLid,
+    }
+
+    /************************ Sidesteps ************************/
+
+    item JVPDefenderSidestepsShort2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   4.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Short Sidesteps,
+        Icon    =   JVPDEF89_sides,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderSidestepsShortWI,
+        Tags = base:hasmetal;damnlib:damnMetalSidesteps,
+    }
+
+    item JVPDefenderSidestepsLong2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   7.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Long Sidesteps,
+        Icon    =   JVPDEF89_sidel,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderSidestepsLongWI,
+        Tags = base:hasmetal;damnlib:damnMetalSidesteps,
+    }
+
+    /************************ Mudflaps ************************/
+
+    item JVPDefenderMudflaps2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   2.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Mudflaps,
+        Icon    =   JVPDEF89_mud,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderMudflapsWI,
+        Tags = damnlib:damnMudflaps,
+    }
+
+    /************************ Bumpers ************************/
+
+    item JVPDefenderBumperFront0
+    {
+       DisplayCategory = VehicleMaintenance,
+        Weight  =   5.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Front Bumper,
+        Icon    =   JVPDEF89_bumpf0,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderBumperFront0WI,
+        Tooltip = Tooltip_item_damnBumperFront,
+        Tags = base:hasmetal;damnlib:damnMetalBumper,
+    }
+
+    item JVPDefenderBullbarFrontA
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   13.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Front Bullbar,
+        Icon    =   JVPDEF89_bullfa,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderBullbarFrontAWI,
+        Tooltip = Tooltip_item_damnBullbarFront,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+    }
+
+    item JVPDefenderBumperRear0
+    {
+       DisplayCategory = VehicleMaintenance,
+        Weight  =   5.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Rear Bumper,
+        Icon    =   JVPDEF89_bumpr0,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderBumperRear0WI,
+        Tooltip = Tooltip_item_damnBumperRear,
+        Tags = base:hasmetal;damnlib:damnPlasticBumper,
+    }
+
+    item JVPDefender130Bumperettes0
+    {
+       DisplayCategory = VehicleMaintenance,
+        Weight  =   1.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender 130 Rear Bumperettes,
+        Icon    =   JVPDEF89_bumprt,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefender130Bumperettes0WI,
+        Tooltip = Tooltip_item_damnBumperRear,
+        Tags = base:hasmetal;damnlib:damnMetalBumper,
+    }
+
+    item JVPDefenderWolfBumperettes0
+    {
+       DisplayCategory = VehicleMaintenance,
+        Weight  =   3.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Wolf Rear Bumperettes,
+        Icon    =   JVPDEF89F_bumprt,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderWolfBumperettes1WI,
+        Tooltip = Tooltip_item_damnBumperRear,
+        Tags = base:hasmetal;damnlib:damnMetalBumper,
+    }
+
+    /************************ TruckBed Stuff ************************/
+
+    item JVPDefenderRollbarWithToolbox2
+    {
+       DisplayCategory = VehicleMaintenance,
+        Weight  =   14.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        MaxCapacity = 30,
+        ConditionAffectsCapacity = false,
+        DisplayName =   89 LR Defender Rollbar with Toolbox,
+        Icon    =   JVPDEF89_rollbar,
+        ConditionMax = 100,
+        ChanceToSpawnDamaged = 20,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderRollbarWithToolboxWI,
+        Tags = base:hasmetal;damnlib:damnToolbox,
+    }
+
+    item JVPDefenderTarpCover2
+    {
+       DisplayCategory = VehicleMaintenance,
+        Weight  =   13.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Tarp Bed Cover,
+        Icon    =   JVPDEF89_tarpc,
+        ConditionMax = 100,
+        ChanceToSpawnDamaged = 20,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderTarpCoverWI,
+        Tags = damnlib:damnTarpSmall,
+    }
+
+    item JVPDefenderHardCover2
+    {
+       DisplayCategory = VehicleMaintenance,
+        Weight  =   18.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Hard Bed Cover,
+        Icon    =   JVPDEF89_hardc,
+        ConditionMax = 100,
+        ChanceToSpawnDamaged = 20,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderHardCoverWI,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+    }
+
+    item JVPDefenderWolfTarpCover2
+    {
+       DisplayCategory = VehicleMaintenance,
+        Weight  =   18.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Wolf Tarp Bed Cover,
+        Icon    =   JVPDEF89F_tarpc,
+        ConditionMax = 100,
+        ChanceToSpawnDamaged = 20,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderWolfTarpCoverWI,
+        Tags = damnlib:damnTarpLarge,
+    }
+
+    item JVPDefenderWolfHardCover2
+    {
+       DisplayCategory = VehicleMaintenance,
+        Weight  =   22.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Wolf Hard Bed Cover,
+        Icon    =   JVPDEF89F_hardc,
+        ConditionMax = 100,
+        ChanceToSpawnDamaged = 20,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderWolfHardCoverWI,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+    }
+
+    /************************ Snorkel ************************/
+
+    item JVPDefenderSnorkel2
+    {
+       DisplayCategory = VehicleMaintenance,
+        Weight  =   1.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Defender Snorkel,
+        Icon    =   JVPDEF89_snork,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderSnorkelWI,
+        Tags = damnlib:damnSnorkel,
+    }
+
+    item JVPDefenderWolfSnorkel2
+    {
+       DisplayCategory = VehicleMaintenance,
+        Weight  =   1.5,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Wolf Snorkel,
+        Icon    =   JVPDEF89F_snork,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderWolfSnorkelWI,
+        Tags = damnlib:damnSnorkel,
+    }
+
+    /************************ Rollcage ************************/
+
+    item JVPDefenderWolfRollcage2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   14.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Wolf Rollcage,
+        Icon    =   JVPDEF89F_cage,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderWolfCageWI,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+    }
+
+    /************************ Guards ************************/
+
+    item JVPDefenderWolfGuards2
+    {
+        DisplayCategory = VehicleMaintenance,
+        Weight  =   14.0,
+        ItemType = base:normal,
+        VehicleType =   2,
+        DisplayName =   89 LR Wolf Light Guards,
+        Icon    =   JVPDEF89F_guards,
+        ConditionMax = 100,
+        MechanicsItem = TRUE,
+        WorldStaticModel = JVPDefenderWolfGuardsWI,
+        Tags = base:hasmetal;damnlib:damnMetalArmor,
+    }
+}

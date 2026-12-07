@@ -1,0 +1,91 @@
+module Base
+{
+    /*
+        JVP Bell 47G audio (2026-12-03) - the EC135's sound set (jvpec135_sounds.txt) under this aircraft's own
+        names, played by client/JVPBell47/Audio.lua exactly as the EC135's are. The clips are the Bell 47's own
+        from MrChow's FS25 mod (credited in CREDITS.txt): its exterior engine/rotor loop, its start-up and its
+        shut-down - all mono, so they place in the world like the EC135's.
+
+        The vehicle script points engine / engineStart / engineTurnOff at these, which is what keeps the car
+        engine audio off a helicopter: the slots are filled, not muted.
+    */
+
+    sound JVPBell47_RotorLoop
+    {
+        category = Vehicle,
+        master = VehicleEngine,
+        loop = true,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/JVPBell47/rotor_loop.ogg,
+            distanceMin = 4,
+            distanceMax = 150,
+            volume = 0.5,
+        }
+    }
+
+    sound JVPBell47_Startup
+    {
+        category = Vehicle,
+        loop = false,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/JVPBell47/startup.ogg,
+            distanceMin = 4,
+            distanceMax = 150,
+            volume = 0.5,
+        }
+    }
+
+    sound JVPBell47_Shutdown
+    {
+        category = Vehicle,
+        loop = false,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/JVPBell47/shutdown.ogg,
+            distanceMin = 4,
+            distanceMax = 150,
+            volume = 0.5,
+        }
+    }
+
+    /* The vehicle's ENGINE slot: silent (the EC135's reason - Audio.lua plays the rotor loop itself and fades it
+       with the distance). The slot has to hold a real looping sound: an empty one falls back to a car engine. */
+    sound JVPBell47_EngineSlot
+    {
+        category = Vehicle,
+        loop = true,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/JVPBell47/silence.wav,
+            distanceMin = 1,
+            distanceMax = 2,
+            volume = 0.0,
+        }
+    }
+
+    /* A real, silent clip for vehicle sound slots that must say nothing (handBrake). */
+    sound JVPBell47_Silent
+    {
+        category = Vehicle,
+        loop = false,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/JVPBell47/silence.wav,
+            distanceMin = 1,
+            distanceMax = 2,
+            volume = 0.0,
+        }
+    }
+}

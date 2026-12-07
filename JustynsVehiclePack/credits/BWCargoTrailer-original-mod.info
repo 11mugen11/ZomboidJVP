@@ -1,0 +1,10 @@
+name=BW - Military Cargo Trailer
+id=BWCargoTrailer
+description=A single-axle military cargo trailer with a canvas tarp, in desert tan, olive drab or woodland camo. A big cargo bed behind a drop tailgate; roll the tarp up to reach the load from any side. Requires BW - Vehicle Library.
+poster=poster.png
+icon=icon.png
+author=BlizzardWolf
+modversion=1.0
+versionMin=42.12
+require=BWVehicleLib
+url=

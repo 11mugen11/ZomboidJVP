@@ -1,0 +1,138 @@
+module Base
+{
+
+	model JVPDefenderSidestepsLong
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|defender_sidesteps1,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+
+	model JVPDefenderSidestepsShort
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|defender_sidesteps0,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+	
+	template vehicle JVPDEF89SidestepsLong
+	{
+		part DAMNSideSteps
+		{
+			
+			model JVPDEF89step1
+			{
+				file = JVPDefenderSidestepsLong,
+			}
+			
+			area = GasTank,
+			itemType = Base.JVPDefenderSidestepsLong,
+			category = Other,
+			mechanicRequireKey = true,
+            durability = 3,
+
+			table install
+			{
+				items
+				{
+					1
+					{
+						tags = Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 600,
+				skills = Mechanics:1,
+				recipes = Intermediate Mechanics,
+				test = Vehicles.InstallTest.Default,
+				complete = JVPDEF89.InstallComplete.SidestepsLong,
+			}
+			table uninstall
+			{
+				items
+				{
+					1
+					{
+						tags = Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 600,
+				skills = Mechanics:1,
+				recipes = Intermediate Mechanics,
+				test = Vehicles.UninstallTest.Default,
+				complete = JVPDEF89.UninstallComplete.SidestepsLong,
+			}
+			lua
+			{
+				init = JVPDEF89.Init.SidestepsLong,
+				create = JVPDEF89.Create.SidestepsLong,
+			}
+		}
+	}
+
+	template vehicle JVPDEF89SidestepsShort
+	{
+		part DAMNSideSteps
+		{
+			
+			model JVPDEF89step0
+			{
+				file = JVPDefenderSidestepsShort,
+			}
+			
+			area = GasTank,
+			itemType = Base.JVPDefenderSidestepsShort,
+			category = Other,
+			mechanicRequireKey = true,
+            durability = 3,
+
+			table install
+			{
+				items
+				{
+					1
+					{
+						tags = Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 600,
+				skills = Mechanics:1,
+				recipes = Intermediate Mechanics,
+				test = Vehicles.InstallTest.Default,
+				complete = JVPDEF89.InstallComplete.SidestepsShort,
+			}
+			table uninstall
+			{
+				items
+				{
+					1
+					{
+						tags = Screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 600,
+				skills = Mechanics:1,
+				recipes = Intermediate Mechanics,
+				test = Vehicles.UninstallTest.Default,
+				complete = JVPDEF89.UninstallComplete.SidestepsShort,
+			}
+			lua
+			{
+				init = JVPDEF89.Init.SidestepsShort,
+				create = JVPDEF89.Create.SidestepsShort,
+			}
+		}
+	}
+}
+

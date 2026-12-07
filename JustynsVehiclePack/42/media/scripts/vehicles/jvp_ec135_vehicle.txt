@@ -1,0 +1,883 @@
+/*
+    JVP EC135 air ambulance  (Base.JVPEC135Helicopter)   - added to JVP 2026-12-03
+
+    The EC135 from the Heli Pack (credited in CREDITS.txt), copied in under JVP names
+    (EC135 -> JVPEC135 everywhere: script, models, textures, shaders, sounds, clips, Lua) so it runs
+    without that mod and coexists with it. JVP changes, see 42/EC135_AIR_AMBULANCE.txt:
+      - one skin only: the yellow / blue rescue livery (tools/ec135livery)
+      - EC135Storage capacity 100 -> 500
+      - no world spawns (WorldSpawns / SpawnRules not copied): admin / debug spawn only
+      - seated pilots fixed: the pose clips now ship with CRLF line endings (the game failed to
+        load the LF originals, so the crew was drawn at the ground-level shared root, in the floor)
+
+    Flown by Lua alone, like the MH-92 Nightfang it was cloned from. Nothing here needs a jar or
+    ZombieBuddy.
+
+    HOW THE CAR IS REMOVED WITHOUT JAVA
+      A Java aircraft patches vanilla's car code out of the way. This script leaves nothing for
+      that code to do instead: no engine force, no brakes, no steering, no suspension, no tyre
+      grip, and a single pin-sized wheel. The wheel is there only because a vehicle with zero
+      wheels has its speed cut to a tenth every frame.
+      The body is a set of physics boxes (cabin, ESSS stub wings, tail boom, fin, stabilator and
+      two belly rails under the wheels) and rests on the rails. Lua lifts and steers it with
+      forces, the same way a crash pushes a car.
+
+    UNITS AND SIDES
+      Every length below is in MODEL units. The vehicle scale of 2.5 multiplies all of them on
+      load (extents, wheels, physics boxes, areas, seats), exactly as on the Nightfang.
+      Part model offsets are the one exception: they stay in model units.
+      +x is the aircraft's LEFT here (seats, areas, boxes and part offsets alike). The .x meshes
+      are the other way round - mesh +x is drawn on the aircraft's right - so every point measured
+      on the mesh comes in with its x negated. All of them are in tools/airframe.json, measured
+      from the model by tools/convert_model.py; tools/tests/check_scripts.py holds this file to
+      them.
+*/
+module Base
+{
+	/* 0.1.3 SHADER JVPEC135_vehicle (42/media/shaders, built by tools/build_shaders.py) on EVERY model
+	   this aircraft draws - the stub, the airframe and the four rotor models. Jay: "on both choppers
+	   glass isnt good cant see player inside". It is the game's own vehicle_noreflect with two
+	   changes: the skin's window texels (alpha 128, tools/convert_model.py) draw as see-through
+	   glass, and every model of the aircraft can be moved in depth to agree with the crew drawn in
+	   it (client/JVPEC135/PilotView.lua). The game hands every part model the vehicle's own depth
+	   anchor and paint colour (Model.DrawVehicle), so all six must use it or they would sort apart. */
+	model JVPEC135_Hidden
+	{
+		mesh = vehicles/JVPEC135_Airframe|JVPEC135_Hidden,
+		shader = JVPEC135_vehicle,
+		invertX = false,
+		scale = 1.0,
+	}
+	model JVPEC135_Body
+	{
+		mesh = vehicles/JVPEC135_Airframe|JVPEC135_Body,
+		shader = JVPEC135_vehicle,
+		invertX = false,
+		scale = 1.0,
+	}
+	model JVPEC135_Blades
+	{
+		mesh = vehicles/JVPEC135_Rotor|JVPEC135_Blades,
+		shader = JVPEC135_vehicle,
+		invertX = false,
+		scale = 1.0,
+	}
+	model JVPEC135_Hub
+	{
+		mesh = vehicles/JVPEC135_Rotor|JVPEC135_Hub,
+		shader = JVPEC135_vehicle,
+		invertX = false,
+		scale = 1.0,
+	}
+	model JVPEC135_SwashRing
+	{
+		mesh = vehicles/JVPEC135_Rotor|JVPEC135_SwashRing,
+		shader = JVPEC135_vehicle,
+		invertX = false,
+		scale = 1.0,
+	}
+	model JVPEC135_Tail
+	{
+		mesh = vehicles/JVPEC135_Rotor|JVPEC135_Tail,
+		shader = JVPEC135_vehicle,
+		invertX = false,
+		scale = 1.0,
+	}
+
+	vehicle JVPEC135Helicopter
+	{
+		mechanicType = 1,
+		engineRepairLevel = 5,
+		playerDamageProtection = 1.0,
+		/* The vehicle's own model is an invisible stub; the airframe and rotors are part
+		   models, so every piece shares one transform and one scale. */
+		model
+		{
+			file = JVPEC135_Hidden,
+			scale = 2.5000,
+			offset = 0.0000 0.0000 0.0000,
+		}
+		/* The JVPEC135's own textures packed into one 2048 x 1024 atlas (tools/convert_model.py):
+		   alpha 128 on the windows' block - the JVPEC135_vehicle shader's glass - and 255 everywhere
+		   else, so the random paint never tints the airframe. The companion sheets below are the Nightfang's blank ones,
+		   renamed. The shadow is projected from the mesh (tools/build_shadow_texture.py), which
+		   also writes shadowExtents / shadowOffset - the quad that texture is framed for. */
+		/* JVP: one livery only - yellow with the blue rescue sweep (tools/ec135livery/Livery.cs,
+		   painted from the original's air ambulance skin; glass alpha kept). */
+		skin
+		{
+			texture = Vehicles/JVPEC135_Skin,
+		}
+		/* Every slot that would otherwise fall back to a CAR sound is filled: an empty slot is
+		   what plays "VehicleHandBrake" when SPACE is held with the engine running. */
+		sound
+		{
+			engine = JVPEC135_EngineSlot,
+			engineStart = JVPEC135_Silent,          /* 10-17: played by Audio.lua, at the player's volume */
+			engineTurnOff = JVPEC135_Silent,
+			ignitionFail = JVPEC135_Shutdown,
+			handBrake = JVPEC135_Silent,
+		}
+		textureMask = Vehicles/JVPEC135_Mask,
+		textureLights = Vehicles/JVPEC135_Lights,
+		textureDamage1Overlay = Vehicles/JVPEC135_Overlay1,
+		textureDamage2Overlay = Vehicles/JVPEC135_Overlay2,
+		textureDamage1Shell = Vehicles/JVPEC135_Damage1,
+		textureDamage2Shell = Vehicles/JVPEC135_Damage2,
+		textureRust = Vehicles/JVPEC135_Rust,
+		textureShadow = Vehicles/JVPEC135_Shadow,
+		shadowExtents = 4.2168 5.0851,
+		shadowOffset = 0.0000 -0.4341,
+
+		/* ============ BODY ============
+		   extents is the footprint the game's own Java checks use (zombies, fences, plants,
+		   corpses, walking into it). Lua turns it inside out (negative width and length) while
+		   the aircraft is clear of the ground, which makes every one of those checks find
+		   nothing, and puts these numbers back on the way down (client/JVPEC135/Collision.lua) -
+		   keep JVPEC135.CFG.EXTENTS equal to them x 2.5.
+		   Here it is the cabin's width and the stretch between the tail wheel and the main
+		   wheels, centred on the body origin like the boxes' rails - the Nightfang's footprint is
+		   likewise the middle of its airframe, not the whole length (the nose, the external tanks
+		   and the tail stick out past it).
+		   The physics boxes are what Bullet collides with; extents is not used for that here
+		   because useChassisPhysicsCollision is off.
+		   centerOfMassOffset y and the wheel are both set so the spawn height
+		   (the lower of wheel bottom and extents bottom) is 2 cm under the rails. */
+		extents = 0.5889 0.9000 2.5641,
+		physicsChassisShape = 0.5889 0.9000 2.5641,
+		useChassisPhysicsCollision = false,
+		centerOfMassOffset = 0.0000 0.2320 0.0000,
+		extentsOffset = 0.5 0.5,
+		mass = 1200,
+		/* The boxes are fitted to the JVPEC135's own mesh (tools/airframe.json physics_boxes_suggested, written by
+		   tools/apply_airframe.py). Their bounding box, 2.50 x 3.26 x 9.97 m, is what Bullet takes the rotational
+		   inertia from - keep JVPEC135.CFG.INERTIA equal to it. How far they reach is CFG.BODY_FRONT / BODY_REAR / BODY_SIDE. */
+		/* hull: The cabin from 0.8 m behind the mast to the windshield's foot (2.6 ahead), up to the engine deck. */
+		physics box
+		{
+			extents = 0.5878 0.9224 1.1637,
+			offset = -0.0000 0.4181 0.2145,
+			rotate = 0 0 0,
+		}
+		/* nose: The nose ahead of the windshield's foot, only as tall as it is. */
+		physics box
+		{
+			extents = 0.5889 0.5659 0.4795,
+			offset = -0.0000 0.2992 1.0423,
+			rotate = 0 0 0,
+		}
+		/* tail_boom: The tail boom between the cabin and the stabilizer. */
+		physics box
+		{
+			extents = 0.4123 0.7687 1.0825,
+			offset = -0.0000 0.3922 -0.9103,
+			rotate = 0 0 0,
+		}
+		/* tail_fin: The Fenestron and the fin. */
+		physics box
+		{
+			extents = 0.1876 1.0301 0.8803,
+			offset = -0.0000 0.5785 -2.2642,
+			rotate = 0 0 0,
+		}
+		/* stabilizer: The horizontal stabilizer with its endplates. */
+		physics box
+		{
+			extents = 0.9991 0.3356 0.2601,
+			offset = -0.0000 0.3641 -1.7592,
+			rotate = 0 0 0,
+		}
+		/* rail_left: The LEFT skid, tip to tip. */
+		physics box
+		{
+			extents = 0.0800 0.0800 1.2815,
+			offset = 0.3601 -0.1700 0.2927,
+			rotate = 0 0 0,
+		}
+		/* rail_right: The RIGHT skid. */
+		physics box
+		{
+			extents = 0.0800 0.0800 1.2815,
+			offset = -0.3601 -0.1700 0.2927,
+			rotate = 0 0 0,
+		}
+		/* ============ NO CAR ============ */
+		engineForce = 0,
+		engineQuality = 90,
+		engineLoudness = 140,
+		maxSpeed = 90f,
+		brakingForce = 0,
+		stoppingMovementForce = 0.0f,
+		steeringClamp = 0.0,
+		steeringIncrement = 0.0,
+		rollInfluence = 0.0f,
+		suspensionStiffness = 0,
+		suspensionCompression = 0,
+		suspensionDamping = 0,
+		suspensionRestLength = 0.0f,
+		maxSuspensionTravelCm = 0,
+		wheelFriction = 0.0f,
+		gearRatioCount = 1,
+		gearRatioR = 1.0,
+		gearRatio1 = 1.0,
+		frontEndHealth = 150,
+		rearEndHealth = 150,
+		seats = 4,
+		isSmallVehicle = false,
+		wheel FrontLeft
+		{
+			front = true,
+			offset = 0.0000 -0.2100 0.0000,
+			radius = 0.008f,
+			width = 0.008f,
+		}
+
+		/* SEATS. Six, like the Nightfang (PassengerSeat6). Inside = ON the seat cushion the model
+		   has there (tools/airframe.json seats: the top of the cushion, x negated from the mesh) -
+		   except the two cockpit seats, which are drawn (0.1.3, below). The other four are not drawn
+		   (showPassenger is off); the position still decides where the game keeps you while you ride.
+		   Outside = on the ground (the rails' bottom, -0.21) beside
+		   that seat's door, 2.05 m out from the centreline; the area of the same name is drawn
+		   over the same spot: where the game walks you to climb in, and where you step out. The two
+		   front seats use the cockpit doors, the gunners the front half of the sliding cabin door,
+		   the troop seats its rear half.
+		   0.1.1 (Jay: "i couldnt get in blackhawk"): the game only offers a door when you stand within
+		   6.0 tiles of the aircraft's centre (BaseVehicle.getUseablePart: DistTo > 6.0 -> nothing), and
+		   in 42.21 getBestSeat always answers -1, so a door is the ONLY way in. The cockpit doors sat
+		   5.81 m forward = 6.16 tiles out, beyond reach on every side. Their outside spots and areas are
+		   now 4.95 m forward (5.36 tiles out): just behind the cockpit doors, at the front of the cabin
+		   door. tools/tests/check_scripts.py holds every door area inside that radius.
+		   0.1.2 (Jay: "should have large get in box"): those outside spots are now only where the game
+		   walks you to climb in and where you step out. E itself works from the BOARDING AREAS below,
+		   which 0.1.1 still got wrong twice over (read from the 42.21 jar):
+		   - DistTo is the MANHATTAN distance in world tiles (IsoUtils.DistanceManhatten), so 6.0 of it
+		     holds at every heading the aircraft can be parked at only within 6 / sqrt 2 = 4.24 m of
+		     the centre. The cockpit door spot, 5.36 m out, was in reach at 56 headings in 360 - never
+		     when parked square to the map.
+		   - E must face a point on the centreline level with the area, unless the area's centre is
+		     past the footprint's ends (4.05 m): then the point is level with the CENTRE, behind a
+		     player at the cockpit door. Facing the door, give or take 25 deg, E answered 60 presses
+		     in 32,076 there (tools/tests/entry_check.py).
+		   So each side has five boarding areas that tile the ground beside the cabin from 3.35 m
+		   behind the centre to 3.35 m ahead of it, out to 1.0 to 2.4 m from the hull, every corner
+		   within 4.17 m of the centre; none is longer than 2.23 m, so E works facing the aircraft or
+		   up to 25 deg off from every spot in them. They touch but never overlap (the game tries only
+		   the first area you stand in). Each one boards the PILOT's seat while it is free, then the
+		   free seats on your own side front to back, then the far side's (JVPEC135Parts.Use.Board, in
+		   lua/shared/JVPEC135/Parts.lua); vanilla then walks you to that seat's outside spot - round the
+		   nose if it is on the other side - opens the cockpit door if it has one, and climbs in.
+		   tools/tests/entry_check.py replays the game's whole E-key chain on these numbers.
+		   "seatui" and "seatuiexit" are only where vanilla's seat window ("Enter Vehicle" on the V
+		   menu, "Switch Seat" inside) draws each seat and its exit: three rows of two inside the
+		   footprint outline it draws, the exits beside them (client/JVPEC135/SeatChart.lua swaps them
+		   in while that window draws this aircraft, and back - it never reads "inside", so the
+		   cockpit pair's shared root below changes nothing there).
+		   0.1.3, YOU CAN SEE THE CREW (Jay: "on both choppers glass isnt good cant see player
+		   inside"). The cockpit glass is see-through (the JVPEC135_vehicle shader above) and the two
+		   cockpit seats say showPassenger = true. The MiG-29's recipe (seen working in Jay's game)
+		   in the Cessna 172's two-seat form:
+		   - WHY "inside" IS DOWN AT THE GROUND. B42 draws a seated character from this offset (his
+		     draw root) and depth-sorts him from where that root is at the floor of his level, while
+		     the aircraft is sorted from its body at its true height. So both cockpit seats share ONE
+		     root on the centre line under the body origin at ground level, y = -(0.5250 - 0.0848) /
+		     2.5 = -0.1761 (0.5250 = the resting height measured on the game's real physics,
+		     tools/tests/engine_facts.lua; 0.0848 = the character's depth bias), where the aircraft
+		     needs no push at all while parked, and each seat's own clip (JVPEC135_PilotL /
+		     JVPEC135_PilotR, tools/build_pilot_pose.py) carries the body from there onto its cushion:
+		     pelvis drawn at (-0.6103, 0.945, 5.5112) left and (+0.6110, 0.945, 5.5112) right in the
+		     mesh frame (x = the aircraft's right). One shared root means ONE depth push per
+		     aircraft fits both of them in flight (client/JVPEC135/PilotView.lua).
+		   - "vanillastates" is used while vanilla's own clips play (aim, eat, read...): standing
+		     clips, their pelvis 0.737 above the root (Bob_IdleAim1Hand through the game's own
+		     importer, tools/pilotfit/PoseBody.java), so the pelvis is again on that seat and the feet
+		     on the cockpit floor.
+		   - The outside positions and every boarding area are untouched: getting in still walks you
+		     to the same spots. */
+		template = PassengerSeat4,
+		passenger FrontLeft
+		{
+			showPassenger = true,
+			hasRoof = true,
+			/* the cockpit pair's shared root (client/JVPEC135/PilotView.lua; the clip carries the body onto the cushion) */
+			position inside
+			{
+				offset = 0.0000 -0.1761 0.0000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position vanillastates
+			{
+				offset = 0.1718 -0.0332 0.6720,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position outside
+			{
+				offset = 0.5400 -0.2100 0.7100,
+				rotate = 0.0000 0.0000 0.0000,
+				area = SeatFrontLeft,
+			}
+			position seatui
+			{
+				offset = 0.0730 0.1958 0.8020,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position seatuiexit
+			{
+				offset = 0.6290 -0.2100 0.8020,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+		}
+		passenger FrontRight
+		{
+			showPassenger = true,
+			hasRoof = true,
+			/* the cockpit pair's shared root (client/JVPEC135/PilotView.lua; the clip carries the body onto the cushion) */
+			position inside
+			{
+				offset = 0.0000 -0.1761 0.0000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position vanillastates
+			{
+				offset = -0.1717 -0.0332 0.6720,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position outside
+			{
+				offset = -0.5400 -0.2100 0.7100,
+				rotate = 0.0000 0.0000 0.0000,
+				area = SeatFrontRight,
+			}
+			position seatui
+			{
+				offset = -0.0730 0.1958 0.2670,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position seatuiexit
+			{
+				offset = -0.6290 -0.2100 0.2670,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+		}
+		/* the two rear seats behind the pilots (airframe.json rear_left / rear_right: on the cushion) */
+		passenger RearLeft
+		{
+			position inside
+			{
+				offset = 0.1718 0.1958 0.0622,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position outside
+			{
+				offset = 0.5400 -0.2100 0.0600,
+				rotate = 0.0000 0.0000 0.0000,
+				area = SeatRearLeft,
+			}
+			position seatui
+			{
+				offset = 0.0730 0.1958 -0.2670,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position seatuiexit
+			{
+				offset = 0.6290 -0.2100 -0.2670,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+		}
+		passenger RearRight
+		{
+			position inside
+			{
+				offset = -0.1717 0.1958 0.0622,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position outside
+			{
+				offset = -0.5400 -0.2100 0.0600,
+				rotate = 0.0000 0.0000 0.0000,
+				area = SeatRearRight,
+			}
+			position seatui
+			{
+				offset = -0.0730 0.1958 -0.8020,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position seatuiexit
+			{
+				offset = -0.6290 -0.2100 -0.8020,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+		}
+		/* Where the mechanic reaches the engine: behind the cabin under the mast - inside the footprint, out of reach from the ground. */
+		area Engine
+		{
+			xywh = 0.0000 -0.3000 0.3000 0.3000,
+		}
+		/* Storage is reachable from anywhere close around the aircraft. */
+		area TruckBed
+		{
+			xywh = 0.0000 -0.2000 2.4000 3.4000,
+		}
+		area SeatFrontLeft
+		{
+			xywh = 0.5400 0.7100 0.3000 0.3000,
+		}
+		area SeatFrontRight
+		{
+			xywh = -0.5400 0.7100 0.3000 0.3000,
+		}
+		area SeatRearLeft
+		{
+			xywh = 0.5400 0.0600 0.3000 0.3000,
+		}
+		area SeatRearRight
+		{
+			xywh = -0.5400 0.0600 0.3000 0.3000,
+		}
+		/* The boarding areas (tools/apply_airframe.py, from the footprint): an inner row of 5 a side from the
+		   footprint's edge (0.29) to 0.71, an outer row of 3 to 1.06 (2.66 m); touching, never overlapping; every
+		   corner within 4.24 m of the centre (tools/tests/entry_check.py replays the game's E-key chain on them). */
+		area JVPEC135BoardFrontLeft
+		{
+			xywh = 0.5040 0.9295 0.4200 0.4650,
+		}
+		area JVPEC135BoardFrontRight
+		{
+			xywh = -0.5040 0.9295 0.4200 0.4650,
+		}
+		area JVPEC135BoardIn2Left
+		{
+			xywh = 0.5040 0.4645 0.4200 0.4650,
+		}
+		area JVPEC135BoardIn2Right
+		{
+			xywh = -0.5040 0.4645 0.4200 0.4650,
+		}
+		area JVPEC135BoardIn3Left
+		{
+			xywh = 0.5040 0.0000 0.4200 0.4640,
+		}
+		area JVPEC135BoardIn3Right
+		{
+			xywh = -0.5040 0.0000 0.4200 0.4640,
+		}
+		area JVPEC135BoardIn4Left
+		{
+			xywh = 0.5040 -0.4645 0.4200 0.4650,
+		}
+		area JVPEC135BoardIn4Right
+		{
+			xywh = -0.5040 -0.4645 0.4200 0.4650,
+		}
+		area JVPEC135BoardIn5Left
+		{
+			xywh = 0.5040 -0.9295 0.4200 0.4650,
+		}
+		area JVPEC135BoardIn5Right
+		{
+			xywh = -0.5040 -0.9295 0.4200 0.4650,
+		}
+		area JVPEC135BoardOut1Left
+		{
+			xywh = 0.8890 0.7415 0.3500 0.7410,
+		}
+		area JVPEC135BoardOut1Right
+		{
+			xywh = -0.8890 0.7415 0.3500 0.7410,
+		}
+		area JVPEC135BoardOut2Left
+		{
+			xywh = 0.8890 0.0000 0.3500 0.7420,
+		}
+		area JVPEC135BoardOut2Right
+		{
+			xywh = -0.8890 0.0000 0.3500 0.7420,
+		}
+		area JVPEC135BoardOut3Left
+		{
+			xywh = 0.8890 -0.7415 0.3500 0.7410,
+		}
+		area JVPEC135BoardOut3Right
+		{
+			xywh = -0.8890 -0.7415 0.3500 0.7410,
+		}
+		/* the fuel filler: left side, behind the cabin */
+		area GasTank
+		{
+			xywh = 0.5400 -0.5500 0.3000 0.2500,
+		}
+
+		/* No Tire, Brake or Suspension templates: those parts belong to the four wheels of a
+		   car, and this vehicle has one stub wheel that nothing should be fitted to. */
+		template = Seat/part/SeatFrontLeft,
+		template = Seat/part/SeatFrontRight,
+		template = Seat/part/SeatRearLeft,
+		template = Seat/part/SeatRearRight,
+		template = GloveBox,
+		template = GasTank,
+		template = Battery,
+		template = Engine,
+		template = Muffler,
+		template = EngineDoor,
+		/* 10-07 (Jay: "none of my aircraft should have a car door open noise or a horn"): metal hatch sounds and a
+		   plain metal lock click for every door, lid and cover - vanilla's are a car's (and its Lock/Unlock is the
+		   key-fob chirp). */
+		part EngineDoor
+		{
+			anim Open
+			{
+				sound = LockerMetalOpen,
+			}
+			anim Close
+			{
+				sound = LockerMetalClose,
+			}
+		}
+		template = Windshield/part/Windshield,
+		template = Window/part/WindowFrontLeft,
+		template = Window/part/WindowFrontRight,
+		template = Door/part/DoorFrontLeft,
+		template = Door/part/DoorFrontRight,
+		template = Radio,
+		template = Headlight,
+
+		/* A found aircraft must be startable: vanilla can roll an empty tank or a dead engine,
+		   and either one removes the Start Engine option entirely. Only "create" is changed. */
+		part GasTank
+		{
+			lua
+			{
+				create = JVPEC135Parts.Create.GasTank,
+				update = JVPEC135Parts.Update.GasTank,
+				checkEngine = Vehicles.CheckEngine.GasTank,
+			}
+		}
+		part Engine
+		{
+			lua
+			{
+				create = JVPEC135Parts.Create.Engine,
+				update = Vehicles.Update.Engine,
+				checkEngine = Vehicles.CheckEngine.Engine,
+			}
+		}
+		/* The cockpit doors are vanilla doors (open, close, lock, key) except for two things
+		   (0.1.2): their area is the front boarding area on their side (the V menu offers to open
+		   or close the door from there), and E there runs JVPEC135Parts.Use.Board instead of
+		   vanilla's "enter this door's own seat". A lua block here REPLACES the template's whole
+		   set (VehicleScript.LoadPart), so vanilla's create and init are named again. */
+		part DoorFrontLeft
+		{
+			area = JVPEC135BoardFrontLeft,
+			anim Open
+			{
+				sound = LockerMetalOpen,
+			}
+			anim Close
+			{
+				sound = LockerMetalClose,
+			}
+			lua
+			{
+				create = Vehicles.Create.Door,
+				init = Vehicles.Init.Door,
+				use = JVPEC135Parts.Use.Board,
+			}
+			anim Lock
+			{
+				sound = MetalDoorLock,
+			}
+			anim Unlock
+			{
+				sound = MetalDoorLock,
+			}
+			anim IsLocked
+			{
+				sound = MetalDoorLocked,
+			}
+		}
+		part DoorFrontRight
+		{
+			area = JVPEC135BoardFrontRight,
+			anim Open
+			{
+				sound = LockerMetalOpen,
+			}
+			anim Close
+			{
+				sound = LockerMetalClose,
+			}
+			lua
+			{
+				create = Vehicles.Create.Door,
+				init = Vehicles.Init.Door,
+				use = JVPEC135Parts.Use.Board,
+			}
+			anim Lock
+			{
+				sound = MetalDoorLock,
+			}
+			anim Unlock
+			{
+				sound = MetalDoorLock,
+			}
+			anim IsLocked
+			{
+				sound = MetalDoorLocked,
+			}
+		}
+		/* The other boarding areas: parts that are nothing but an area and what E does there (hidden from the
+		   mechanics window, no item, nothing to repair). Every right-hand one's id ends in Right - Use.Board reads the
+		   side from it. Written by tools/apply_airframe.py. */
+		part JVPEC135BoardIn2Left
+		{
+			area = JVPEC135BoardIn2Left,
+			category = nodisplay,
+			lua
+			{
+				use = JVPEC135Parts.Use.Board,
+			}
+		}
+		part JVPEC135BoardIn2Right
+		{
+			area = JVPEC135BoardIn2Right,
+			category = nodisplay,
+			lua
+			{
+				use = JVPEC135Parts.Use.Board,
+			}
+		}
+		part JVPEC135BoardIn3Left
+		{
+			area = JVPEC135BoardIn3Left,
+			category = nodisplay,
+			lua
+			{
+				use = JVPEC135Parts.Use.Board,
+			}
+		}
+		part JVPEC135BoardIn3Right
+		{
+			area = JVPEC135BoardIn3Right,
+			category = nodisplay,
+			lua
+			{
+				use = JVPEC135Parts.Use.Board,
+			}
+		}
+		part JVPEC135BoardIn4Left
+		{
+			area = JVPEC135BoardIn4Left,
+			category = nodisplay,
+			lua
+			{
+				use = JVPEC135Parts.Use.Board,
+			}
+		}
+		part JVPEC135BoardIn4Right
+		{
+			area = JVPEC135BoardIn4Right,
+			category = nodisplay,
+			lua
+			{
+				use = JVPEC135Parts.Use.Board,
+			}
+		}
+		part JVPEC135BoardIn5Left
+		{
+			area = JVPEC135BoardIn5Left,
+			category = nodisplay,
+			lua
+			{
+				use = JVPEC135Parts.Use.Board,
+			}
+		}
+		part JVPEC135BoardIn5Right
+		{
+			area = JVPEC135BoardIn5Right,
+			category = nodisplay,
+			lua
+			{
+				use = JVPEC135Parts.Use.Board,
+			}
+		}
+		part JVPEC135BoardOut1Left
+		{
+			area = JVPEC135BoardOut1Left,
+			category = nodisplay,
+			lua
+			{
+				use = JVPEC135Parts.Use.Board,
+			}
+		}
+		part JVPEC135BoardOut1Right
+		{
+			area = JVPEC135BoardOut1Right,
+			category = nodisplay,
+			lua
+			{
+				use = JVPEC135Parts.Use.Board,
+			}
+		}
+		part JVPEC135BoardOut2Left
+		{
+			area = JVPEC135BoardOut2Left,
+			category = nodisplay,
+			lua
+			{
+				use = JVPEC135Parts.Use.Board,
+			}
+		}
+		part JVPEC135BoardOut2Right
+		{
+			area = JVPEC135BoardOut2Right,
+			category = nodisplay,
+			lua
+			{
+				use = JVPEC135Parts.Use.Board,
+			}
+		}
+		part JVPEC135BoardOut3Left
+		{
+			area = JVPEC135BoardOut3Left,
+			category = nodisplay,
+			lua
+			{
+				use = JVPEC135Parts.Use.Board,
+			}
+		}
+		part JVPEC135BoardOut3Right
+		{
+			area = JVPEC135BoardOut3Right,
+			category = nodisplay,
+			lua
+			{
+				use = JVPEC135Parts.Use.Board,
+			}
+		}
+		/* Search light: vanilla headlights moved to the centreline at the JVPEC135's landing lights
+		   (5.41 m ahead of the body origin, under the nose) and widened into one pool. F toggles it
+		   like any headlight. yOffset is a fraction of HALF the footprint length, so it is
+		   JVPEC135.CFG.LIGHT_FORWARD / (CFG.EXTENTS[3] / 2) = 5.41 / 4.054. In game Lua
+		   (client/JVPEC135/Lights.lua) reshapes the beam for height and re-anchors it while the
+		   ground-contact footprint is switched off; these are the values it starts from. */
+		part HeadlightLeft
+		{
+			table headlight
+			{
+				xOffset = 0.0,
+				yOffset = 0.7987,
+				distance = 45,
+				intensity = 1.0,
+				dot = 0.35,
+			}
+		}
+		part HeadlightRight
+		{
+			table headlight
+			{
+				xOffset = 0.0,
+				yOffset = 0.7987,
+				distance = 45,
+				intensity = 1.0,
+				dot = 0.35,
+			}
+		}
+
+		/* ============ VISUALS ============
+		   Part models are hidden until something shows them; JVPEC135Parts.Init.Show does it each
+		   time the vehicle loads. */
+		part JVPEC135_Airframe
+		{
+			category = nodisplay,
+			model body
+			{
+				file = JVPEC135_Body,
+				offset = 0.0000 0.0000 0.0000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			lua
+			{
+				init = JVPEC135Parts.Init.Show,
+			}
+		}
+		/* The spinning meshes are centred on their own axis, and `offset` puts that axis back
+		   where it belongs on the airframe: the main rotor's mast and the tail rotor's hub on the
+		   RIGHT of the tail pylon (script x negative). Lua turns them by writing `rotate` on a
+		   private copy of this part, one copy per aircraft (see client/JVPEC135/Rotor.lua). Keep the
+		   offsets equal to JVPEC135.CFG.MAIN_PIVOT and TAIL_PIVOT (tools/airframe.json
+		   rotors.*.part_offset_script). */
+		part JVPEC135_Rotor
+		{
+			category = nodisplay,
+			model blades
+			{
+				file = JVPEC135_Blades,
+				offset = -0.0000 0.0000 0.0000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			model hub
+			{
+				file = JVPEC135_Hub,
+				offset = -0.0000 0.0000 0.0000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			model swashring
+			{
+				file = JVPEC135_SwashRing,
+				offset = 0.0000 0.0000 0.0000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			model tail
+			{
+				file = JVPEC135_Tail,
+				offset = -0.0176 0.4650 -2.2442,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			lua
+			{
+				init = JVPEC135Parts.Init.Show,
+			}
+		}
+		part JVPEC135Storage
+		{
+			area = TruckBed,
+			category = bodywork,
+			container
+			{
+				capacity = 500,      /* JVP: 100 -> 500 */
+				test = Vehicles.ContainerAccess.TruckBed,
+			}
+			table install
+			{
+				time = 10,
+			}
+			table uninstall
+			{
+				time = 10,
+			}
+		}
+		part GloveBox
+		{
+			container
+			{
+				capacity = 8,
+			}
+		}
+		part Heater
+		{
+			category = engine,
+			lua
+			{
+				update = Vehicles.Update.Heater,
+			}
+		}
+		part PassengerCompartment
+		{
+			category = nodisplay,
+			lua
+			{
+				update = Vehicles.Update.PassengerCompartment,
+			}
+		}
+	}
+}

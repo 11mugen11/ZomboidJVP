@@ -1,0 +1,932 @@
+module Base
+{
+	craftRecipe JVPDefenderMakeTire
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:2,
+        OnCreate = DAMN.OnCreate.PassSecondCond,
+
+        inputs
+        {
+            item 1 [damnCraft.SteelRimSmall],
+            item 1 [damnCraft.TireRubberNewSmall;damnCraft.TireRubberUsedSmall;damnCraft.TireRubberDestroyedSmall] mode:destroy,
+            item 1 tags[base:crowbar] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.89defenderTire2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeDakarTire
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:2,
+        OnCreate = DAMN.OnCreate.PassSecondCond,
+
+        inputs
+        {
+            item 1 [damnCraft.SteelRimSmall],
+            item 1 [damnCraft.TireRubberNewSmall;damnCraft.TireRubberUsedSmall;damnCraft.TireRubberDestroyedSmall] mode:destroy,
+            item 1 tags[base:crowbar] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.89defenderDakarTire2,
+        }
+	}
+
+    craftRecipe JVPDefenderWolfMakeMilitaryTire
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:2,
+        OnCreate = DAMN.OnCreate.PassSecondCond,
+
+        inputs
+        {
+            item 1 [damnCraft.SteelRimSmall],
+            item 1 [damnCraft.TireRubberNewSmall;damnCraft.TireRubberUsedSmall;damnCraft.TireRubberDestroyedSmall] mode:destroy,
+            item 1 tags[base:crowbar] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.89defenderMilitaryTire2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeHood
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:5,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 2 [damnCraft.HingeLarge],
+            item 3 [Base.SheetMetal],
+            item 2 [Base.Screws],
+			item 9 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderEngineDoor2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeFrontDoor
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:25,
+        SkillRequired = MetalWelding:7,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 1 [damnCraft.HandleModern],
+            item 2 [damnCraft.HingeSmall],
+            item 2 [Base.SheetMetal],
+            item 2 [Base.SmallSheetMetal],
+            item 2 [Base.Screws],
+			item 10 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderFrontDoor2,
+        }
+	}
+
+    craftRecipe JVPDefenderWolfMakeFrontDoor
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:25,
+        SkillRequired = MetalWelding:7,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 1 [damnCraft.HandleModern],
+            item 2 [damnCraft.HingeSmall],
+            item 2 [Base.SheetMetal],
+            item 2 [Base.SmallSheetMetal],
+            item 2 [Base.Screws],
+			item 10 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderWolfFrontDoor2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeRearDoor
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:25,
+        SkillRequired = MetalWelding:7,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 1 [damnCraft.HandleModern],
+            item 2 [damnCraft.HingeSmall],
+            item 2 [Base.SheetMetal],
+            item 2 [Base.SmallSheetMetal],
+            item 2 [Base.Screws],
+			item 10 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderRearDoor2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeTrunkDoor
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:7,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 1 [damnCraft.HandleModern],
+            item 2 [damnCraft.HingeSmall],
+            item 3 [Base.SheetMetal],
+            item 2 [Base.Screws],
+			item 8 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderTrunkDoor2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeTrunkLid
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:7,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 1 [damnCraft.HandleModern],
+            item 2 [damnCraft.HingeLarge],
+            item 2 [Base.SheetMetal],
+            item 2 [Base.Screws],
+			item 8 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderTrunkLid2,
+        }
+	}
+
+    craftRecipe JVPDefenderWolfMakeStorageLid
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:6,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 1 [damnCraft.HandleModern],
+            item 2 [damnCraft.HingeLarge],
+            item 2 [Base.SheetMetal],
+            item 2 [Base.Screws],
+			item 6 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderStorageLid2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeFrontSeat
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:3,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 1 [damnCraft.SeatFabric],
+            item 2 [damnCraft.SeatFoam],
+            item 1 [damnCraft.SeatFrameLarge],
+            item 1 [Base.Screws],
+            item 1 tags[Screwdriver] mode:keep flags[MayDegradeLight;NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderSeatFront2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeRearSeat
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:3,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 1 [damnCraft.SeatFabric],
+            item 1 [damnCraft.SeatFoam],
+            item 1 [damnCraft.SeatFrameSmall],
+            item 1 [Base.Screws],
+            item 1 tags[Screwdriver] mode:keep flags[MayDegradeLight;NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderSeatRear2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeFrontWindshield
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:3,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 2 [Base.GlassPanel],
+            item 4 [damnCraft.RubberStrip],
+            item 1 [Base.Scalpel] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderWindshield2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeFrontSideWindow
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:3,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 1 [Base.GlassPanel],
+            item 2 [damnCraft.RubberStrip],
+            item 1 [Base.Scalpel] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderFrontSideWindow2,
+        }
+	}
+
+    craftRecipe JVPDefenderWolfMakeFrontSideWindow
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:3,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 1 [Base.GlassPanel],
+            item 2 [damnCraft.RubberStrip],
+            item 1 [Base.Scalpel] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderWolfFrontSideWindow2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeRearSideWindow
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:3,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 1 [Base.GlassPanel],
+            item 2 [damnCraft.RubberStrip],
+            item 1 [Base.Scalpel] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderRearSideWindow2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeBackSideWindow
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:3,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 2 [Base.GlassPanel],
+            item 2 [damnCraft.RubberStrip],
+            item 1 [Base.Scalpel] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderBackSideWindow2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeRearWindshield
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:3,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 3 [Base.GlassPanel],
+            item 4 [damnCraft.RubberStrip],
+            item 1 [Base.Scalpel] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderWindshieldRear2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeRearWindshield130
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:3,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 3 [Base.GlassPanel],
+            item 4 [damnCraft.RubberStrip],
+            item 1 [Base.Scalpel] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefender130WindshieldRear2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeFrontWindshieldArmor
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:25,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 3 [Base.SheetMetal],
+            item 2 [Base.SmallSheetMetal],
+            item 2 [Base.MetalPipe],
+            item 2 [Base.Screws],
+			item 8 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderWindshieldArmor,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeFrontWindowArmor
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:25,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 1 [Base.SheetMetal],
+            item 3 [Base.MetalPipe],
+            item 2 [Base.Screws],
+			item 6 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderFrontWindowArmor,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeRearWindowArmor
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:25,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 1 [Base.SheetMetal],
+            item 3 [Base.MetalPipe],
+            item 2 [Base.Screws],
+			item 6 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderRearWindowArmor,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeBackWindowArmor
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 2 [Base.SheetMetal],
+            item 2 [Base.SmallSheetMetal],
+            item 5 [Base.MetalPipe],
+            item 2 [Base.Screws],
+			item 8 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderBackWindowArmor,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeRearWindshieldArmor
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 6 [Base.MetalPipe],
+            item 2 [Base.Screws],
+			item 7 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderWindshieldRearArmor,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeFrontBumper
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:15,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 2 [Base.SheetMetal],
+            item 1 [Base.SmallSheetMetal],
+            item 2 [Base.Screws],
+			item 7 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderBumperFront0,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeFrontBullbar
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:25,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 3 [Base.SheetMetal],
+            item 2 [Base.SmallSheetMetal],
+            item 5 [Base.MetalPipe],
+            item 3 [Base.Screws],
+			item 10 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderBullbarFrontA,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeRearBumper
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 3 [Base.SheetMetal],
+            item 2 [Base.Screws],
+			item 6 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderBumperRear0,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeRearBumperettes
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:10,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 2 [Base.SmallSheetMetal],
+            item 4 [Base.Screws],
+			item 5 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefender130Bumperettes0,
+        }
+	}
+
+    craftRecipe JVPDefenderWolfMakeRearBumperettes
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:15,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 2 [Base.SmallSheetMetal],
+            item 4 [Base.Screws],
+			item 5 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderWolfBumperettes0,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeRoofrack
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:20,
+        SkillRequired = MetalWelding:5,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 4 [Base.SheetMetal],
+            item 6 [Base.MetalPipe],
+            item 2 [Base.Screws],
+            item 1 [Base.Tarp],
+			item 10 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderRoofrackM2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeRollbar
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:25,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 3 [Base.SmallSheetMetal],
+            item 6 [Base.MetalPipe],
+            item 4 [Base.Screws],
+			item 10 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderRollbarWithToolbox2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeBedTarp
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:2,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 2 [Base.Tarp],
+            item 4 [damnCraft.RubberStrip],
+            item 1 tags[SharpKnife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderTarpCover2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeBedCap
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:25,
+        SkillRequired = MetalWelding:5,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 4 [damnCraft.RubberStrip],
+            item 4 [Base.SheetMetal],
+            item 3 [Base.SmallSheetMetal],
+            item 4 [Base.Screws],
+			item 10 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderHardCover2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeSideStepsShort
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:15,
+        SkillRequired = MetalWelding:3,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 1 [Base.SmallSheetMetal],
+            item 1 [Base.Screws],
+            item 1 [Base.MetalPipe],
+			item 2 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderSidestepsShort2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeSideStepsLong
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:15,
+        SkillRequired = MetalWelding:4,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 2 [Base.SheetMetal],
+            item 1 [Base.Screws],
+            item 1 [Base.MetalPipe],
+			item 3 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderSidestepsLong2,
+        }
+	}
+
+    craftRecipe JVPDefenderMakeMudflaps
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:2,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 2 [Base.Glue],
+            item 4 [damnCraft.RubberStrip;Base.TirePiece] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderMudflaps2,
+        }
+	}
+
+    craftRecipe JVPDefenderWolfMakeRollcage
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:25,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 4 [Base.SmallSheetMetal],
+            item 8 [Base.MetalPipe],
+            item 4 [Base.Screws],
+			item 10 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderWolfRollcage2,
+        }
+	}
+
+    craftRecipe JVPDefenderWolfMakeTarpRoof
+	{
+        timedAction = Making,
+        time = 200,
+        Tags = InHandCraft,
+        category = Mechanical,
+        xpAward = Mechanics:2,
+        SkillRequired = Mechanics:2,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 2 [Base.Tarp],
+            item 6 [damnCraft.RubberStrip],
+            item 1 tags[SharpKnife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderWolfTarpCover2,
+        }
+	}
+
+    craftRecipe JVPDefenderWolfMakeHardRoof
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Mechanical,
+        xpAward = MetalWelding:25,
+        SkillRequired = MetalWelding:5,
+        NeedToBeLearn = True,
+
+        inputs
+        {
+            item 6 [damnCraft.RubberStrip],
+            item 5 [Base.SheetMetal],
+            item 3 [Base.SmallSheetMetal],
+            item 4 [Base.Screws],
+			item 10 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderWolfHardCover2,
+        }
+	}
+
+    craftRecipe JVPDefenderWolfMakeLightGuards
+	{
+        timedAction = Welding,
+        time = 200,
+        Tags = InHandCraft;Welding,
+        category = Armoring,
+        xpAward = MetalWelding:15,
+        SkillRequired = MetalWelding:4,
+
+        inputs
+        {
+            item 2 [Base.MetalPipe],
+            item 2 [Base.Screws],
+			item 5 [Base.BlowTorch],
+            item 1 tags[WeldingMask] mode:keep,
+        }
+        outputs
+        {
+            item 1 Base.JVPDefenderWolfGuards2,
+        }
+	}
+}

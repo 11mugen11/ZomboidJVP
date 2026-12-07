@@ -1,0 +1,152 @@
+Camel Trophy Discovery kit (Base.lrdisco1camel), 2026-11-26 - not yet tested in game
+
+Only the Camel variant has the roof rack, so all of this is on it (plain and bull-bar Discoveries unchanged).
+
+1. Navara Pro Comp 33" tyres + lift
+   - Same wheel meshes as the Navara (Vehicles_JVPRover_Wheel{Left,Right}.x = the Navara's with new UVs),
+     model scale 0.75 -> radius 0.318 model units (stock tyre mesh 0.262), a 33" tyre at the Discovery's
+     proportions. Sided meshes, so the left wheels lost their old rotate lines (as on the Navara).
+   - Physics radius 0.23 -> 0.318 (now matches the mesh, like the Navara), width 0.2 -> 0.25.
+   - Mounts y -0.0317 -> -0.0877 (now -0.0507 with the stiffer springs, see 2c) (lowered by the tyre growth, 0.056) so the tyre tops keep the stock gap to
+     the arches; the body rides ~0.14 model units (~0.17 m) higher.
+   - Tuning: ride height follows the mount y almost 1:1 (Navara notes). Body too high -> y less negative;
+     tyres in the arches -> y more negative. Tyre size -> model scale in the 4 wheel model blocks AND radius
+     (radius = 0.4239 x scale).
+   - The spare on the back door is part of the body mesh and keeps the stock size.
+
+2. Roof-rack load + fishing rod (decoration, not lootable)
+   - Vehicles_JVPRover_RoofLoad.x, shown by the nodisplay part JVPRoverRoofLoad (JVPDiscoveryInterior.Init).
+   - Rear basket: black + green hunting rifle cases with a shovel on top (driver side), cooler and red tool
+     box (passenger side).
+   - Low front section: looped rope and a brown tackle box (driver side), olive military jerry can lying on
+     its broad side, spout inward (passenger side).
+   - One fishing rod strapped (two black straps) to the outside of the passenger-side rail (game right; the
+     Discovery is left-hand drive): handle and reel at the front, tip near the back of the rack, on a straight
+     line from mid-rail at the low front section up to mid-rail at the taller rear basket (~4 deg rise),
+     reel facing outward. (Replaced the Navara-style bonnet cradle with two rods, 2026-11-26.)
+   - All base-game models (RifleCase_Ground, Shovel, Cooler_Ground, ToolBox_Ground, Rope_Looped,
+     Tacklebox, JerryCan, FishingRod_Modern), sized like the Navara's in game.
+
+2b. Roof-rack light bar (2026-11-26)
+   - Four round spotlights on short black brackets on a cross bar along the rack's front rail (x -0.375,
+     -0.125, 0.125, 0.375; centres y 1.31, z 0.165; 0.16 model units across), part of RoofLoad.x. The lamp is
+     the Cessna's rack lamp (C172BushDetail2 housing + lens), turned to face straight ahead (axis from the
+     lens disc's face normal), aimed 3 deg down, housing in the rack's black, depth cut to 45% (55% thinner).
+   - First in-game test: black lamp faces that never lit. The Cessna lens disc is single-sided and wound
+     facing INTO the lamp (the Cessna shader draws both sides); vehicle parts cull back faces, so the lens
+     vanished and the housing's black inside showed. Lens triangles are now reversed (LightBar.cs).
+     roverkit previews now cull RoofLoad back faces like the game.
+   - Lens glow: the lenses use two "lens cells" in the Camel skin whose texels are headlight zones in the
+     shared Vehicles_lrdisco1_Mask.png (192,0,0 = Lights L H, 64,0,0 = Lights R H) and lit in
+     Vehicles_lrdisco1_Lights.png, so the vehicle shader lights them whenever that headlight is on - the
+     same mechanism as the Discovery's own headlight lenses. Left pair = HeadlightLeft, right pair =
+     HeadlightRight; a broken/removed bulb darkens its pair. Only those two cells changed in the shared mask
+     and lights textures (texels no Discovery mesh uses).
+   - Beams: HeadlightLeft/Right get `table headlight` distance 54 / intensity 1.0 (template 36 / 0.75), read
+     by vanilla initHeadlight on create and on every load.
+
+2c. Suspension (2026-11-26): the Navara's fix - rollInfluence 1.0 -> 0.2, stiffness 35 -> 100, compression
+   4.83 -> 5.0, damping 3.88 -> 6.0 (was bouncy and dipped hard in fast sharp turns). Stiffer springs sag
+   less (g / (4 x stiffness): 0.070 -> 0.025 m = 0.037 model units), so the wheel mounts went -0.0877 ->
+   -0.0507 to keep the lifted ride height.
+
+3. Textures
+   Vehicle-shader part models only sample the vehicle's own skin, so the wheel colours and the prop
+   textures are painted into free texels of Vehicles_lrdisco1camel_Shell.png (texels no Discovery body,
+   cabin or seat mesh uses, white = no zone in the shared mask, unlit in the lights map). Rows 0-280 only;
+   the rest of the skin is untouched. Larger prop textures are halved to 128 px to fit.
+
+4. Durability (bonnet / front end / glass x2)
+   - JVPRoverArmour.lua (server): gives back half of every condition loss on EngineDoor, HeadlightLeft/Right,
+     Windshield, WindshieldRear and the four windows, from any source. Needed because crashes
+     (addDamageFront/Rear) and zombie window hits ignore every script value; only weapon hits read a part's
+     durability. Limit: one hit that takes a window straight to 0 still breaks it.
+   - frontEndHealth 250 -> 500 (feeds only an internal counter in 42.21, doubled for consistency).
+
+Rebuild: ZomboidJVP/tools/roverkit (README there). It reads the untouched skin from tools/roverkit/source.
+
+5. Defender interior + Defender trunk icon (2026-12-06, reworked 2026-12-07) - not yet tested in game
+   User: Defender dash, steering wheel and seats in the Discovery, resized; Defender load area as inspiration;
+   the Defender's trunk icon. (A side-hinged rear door opening like the Defender's was built on 2026-12-06 and
+   removed again on 2026-12-07 at the user's request: the body is the stock FBX again, scale 0.0001, and the
+   TrunkDoor part is the stock one.)
+   Built by ZomboidJVP/tools/discokit (discokit.exe build <outDir>, README there); every interior mesh is a .x in
+   the Discovery model frame (mesh +X = game right), so model scale 1.0, offset 0 0 0.
+   - Interior: part JVPInteriorCabin draws the trimmed shell (JVP_LRInteriorCabinDef.x: the old cabin minus its
+     dash; normals smoothed, the source FBX is ASCII) and model DefDash = JVP_LRDefDash.x: KI5 Defender
+     binnacle, wheel + column, centre console and the 90's dash panels, centred and scaled x0.75 about the wheel,
+     plus the cargo floor. JVPDiscoveryInterior.InitCabin shows both.
+   - Seats: JVP_LRSeat* models point at JVP_LRDefSeat*.x. Defender seat_fl fitted to the old FL seat box
+     (x0.90 wide, x0.69 high/deep, backrest at z -0.091; moved back on 2026-12-07, see 9 below). Right seats are mirrors. Occupant positions are
+     unchanged (SEAT_ALIGNMENT_FIX), the seats were fitted to them.
+   - Defender pieces use texture Vehicles_JVPDefender_Interior with damn_wheel_shader (a non-vehicle shader, so
+     it samples its own texture, as on the Defender 90).
+   - Trunk icon: lua/client/JVPDiscoveryTrunkIcon.lua wraps ISInventoryPage.addContainerButton: the Camel's
+     TruckBed button gets media/textures/Container_JVPDEF89_110trunk.png. The part keeps the id TruckBed so
+     existing trunks keep their loot.
+   2026-12-07 fixes (user screenshots, Interior.cs):
+   1) Rear seats came through the rear side windows. The rear bench is now three seats across |x| <= 0.53
+      (side glass is at |x| 0.58 by the backrests): outer seats = Defender seat_rl x0.78 wide over
+      x -0.53..-0.24 (and its mirror), centre seat = Defender seat_rm x0.62, slimmer than the outer two
+      (0.23 m against 0.29 m); x0.745 high/deep, backrest z -0.758.
+   2) Dash came through the windscreen at the A-pillar corners (the straight windscreen line used before did
+      not follow the glass's curve). The dash is now 5 cm further into the cabin and 3 cm lower (DashBack /
+      DashDown), and every vertex is clamped 3 cm under the body's real surface (ray down through the body
+      mesh, Disco.TopAt) as well as under the windscreen line; nothing past z 0.63 (engine bay).
+   3) Front door inner panels were missing: the dash cut took them with it. The cut (InDashCut) now keeps
+      side-facing faces at |x| > 0.5 (door cards) and the firewall.
+   4) Gap in the cargo floor (one dropped triangle and open wheel-box ends). The load area is now a closed
+      profile: ledge - slope - floor - slope - ledge (x +-0.625, ledges y 0.40, floor y 0.228) from z -0.77
+      to -1.385 on the Defender load-floor texture strip, wheel boxes capped at both ends.
+   Checked offline (discokit slices: poke_*, slice_rear_z*, cargo_top/rear): nothing shows outside the body.
+   2026-12-07 second round (user screenshots from the driver's seat, Project Viewpoint):
+   5) Slit between the dash top and the windscreen base (looking into the engine bay), and the footwells under
+      the dash: a cowl wall (Liner.cs CowlWall, in JVP_LRDefDash.x, Defender dash-top texel) across the cabin at
+      z 0.625, from the floor up to the underside of the glass / cowl (ray down through the body).
+   6) Gaps along the tops of the door cards and at the base of the door mirrors, and 7) inside pillars that did not
+      match the outside (the old shell has no B-pillar and a diagonal pillar across the rear quarter window):
+      the shell's upper side walls / pillars / rear window frame are gone (InWindowBand), replaced by a LINER =
+      the body's own outer panels copied 2 mm inward and turned to face the cabin (Liner.cs), so every pillar,
+      sill, header and window frame inside has exactly its outside shape. Glass is left out by the skin MASK
+      (window zones, as the shaders and Viewpoint decide glass); where a glass edge crosses a body triangle the
+      liner is cut along it (edge found on the triangle sides by bisection), running a few texels past it so no
+      seam shows. One flat trim texel of the Camel skin (uv 0.900, 0.680, the shell's own roof-liner colour).
+      Covered: above the door-card tops over the cabin length, the whole door/side panels behind the cards, the
+      front door corners and the cowl. Inset tried at 7 mm (thin strips slipped out of line from the seat) and
+      along face normals (seams at creases): 2 mm along averaged normals is what closes it.
+      Checked with discokit eye (perspective from the driver's eye with back-face culling and per-pixel glass,
+      magenta = see-through): no holes left in the forward, side, right and down views; a hairline above the
+      tailgate window in the rearward view (a 3 mm sliver of the body there).
+   8) Suspension (user: retrofit the Defender's suspension that connects the wheels to the body): the KI5
+      Defender's four suspension A-arms (defender_interior / defender_90_interior pieces under the arches;
+      Susp.cs), each moved so its apex sits on the Discovery hub (wheel centres from lrdisco1camel.txt, which are
+      model units: (+-0.548, -0.031, 1.040 / -0.825)), x/z x0.73 (tyre ratio), y squashed so the chassis end is
+      just inside the body underside: the Discovery's body comes down to hub height, so the arms run nearly
+      level. Plus an axle tube and diff housing per axle (not in the Defender's meshes; added so the wheels
+      read as connected from a low front view; front diff right of centre). All in JVP_LRDefDash.x with the
+      Defender interior texture (the arms' dark texel, rgb 15,15,15). Static, like the Defender's: they do not
+      follow suspension travel (max 14 cm) or steering.
+   2026-12-07 third round (user screenshots from outside, 1.0.56):
+   9) Front seats too far forward (the driver's body came out through the backrest). Measured against the
+      Defender 90, where KI5 set the driver position (0.4111 0.2667 0.0889, scale 0.9) against its own seat and
+      wheel: the backrest front was 23-27 cm behind the driver point there, only 6-10 cm here. SeatFront now
+      places seat_fl around the Discovery driver point (0.3016 0.3968 0.0238, scale 1.23) exactly as on the
+      Defender (same size in metres, 0.732 of the Defender frame), so it moved 0.12-0.14 model units (15-17 cm)
+      back and ~5 cm up; the base below the cushion is stretched down to the floor. Backrest rear now z -0.235,
+      11 cm clear of the rear seat cushions. Occupant positions are still unchanged.
+   10) Hands on the wheel: the seated pose's hands follow the driver point, so the wheel rim and the wheel end of
+      the column are moved (Interior.cs WheelShift, +0.061 up, 0.051 back) to sit 0.275 m above and 0.286 m ahead
+      of the driver point, as on the Defender; the column stretches back to the dash, the dash itself stays.
+      discokit drvside renders both cars' seat + wheel around the driver point in metres: they now coincide.
+   11) Axles fell short of the wheels: the Navara wheel is dished and its hub disc sits on the wheel's centre
+      plane, 12.5 cm beyond the tyre's inner sidewall where the tubes stopped. Tubes now run to |x| 0.542.
+      (The in-game rear screenshot also confirmed the drawn hub height: the tube sits at the rim centre.)
+   12) Rear arms did not reach the body: their chassis ends were at a fixed y 0.03, the body underside over the
+      rear axle is 0.03-0.10. Each arm's top now meets the body underside straight above it (Kit.BottomAt) and
+      sinks 1.5 cm in; discokit under prints the underside heights.
+   13) Diffs read as tall ovals (the sphere was squashed to 0.8 across): now true spheres (24 x 12, smooth) with
+      a round flat cover plate, facing back on the rear axle and forward on the front.
+   Check in game: the driver's view (dash to windscreen, door tops, mirror bases, pillars), the rear windows from
+   outside (pillars inside should line up with the outside), the axles from a low angle, seats/dash/door cards/cargo floor from the iso camera, nothing pokes through the windscreen,
+   side glass or bonnet, the trunk button shows the Defender icon, driving and passenger seats still line up,
+   hands on the wheel, the driver's back against the backrest, axle ends inside the wheel hubs.

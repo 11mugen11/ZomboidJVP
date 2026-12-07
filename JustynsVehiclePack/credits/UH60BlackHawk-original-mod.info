@@ -1,0 +1,6 @@
+name=Heli Pack - Black Hawk, Apache, Little Bird, EC135, Kiowa
+id=UH60BlackHawk
+author=RentCollectorClips
+description=Heli pack: the UH-60M Black Hawk, the AH-64 Apache, the MH-6 Little Bird, the EC135 (police or air ambulance) and the OH-58D Kiowa Warrior, flyable. Lua only: no Java, no ZombieBuddy. Instrument panel, map, search light; the Black Hawk, the Apache and the Kiowa carry guns and rockets with craftable ammo (the Little Bird and the EC135 are unarmed). Flies on servers too. Build 42.
+poster=poster.png
+modversion=0.5.2

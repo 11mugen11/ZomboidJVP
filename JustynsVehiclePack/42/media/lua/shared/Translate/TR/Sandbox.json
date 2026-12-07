@@ -1,4 +1,7 @@
 {
+  "Sandbox_JVP": "Justyn's Adventure Pack",
+  "Sandbox_JVP_WorldVehicleSpawns": "Paket araçlarını haritada oluştur",
+  "Sandbox_JVP_WorldVehicleSpawns_tooltip": "Kapalı (varsayılan): bu paketin araçları otoparklarda, trafik sıkışıklıklarında veya araç olaylarında kendiliğinden çıkmaz - yalnızca kayıtta zaten olan ve yöneticilerin eklediği araçlar vardır. Açık: yeni keşfedilen bölgelerde bulunabilirler. Haritadaki mevcut araçlar asla silinmez.",
   "Sandbox_JVPBike": "Yamaha Tenere Motosiklet",
   "Sandbox_JVPBike_EnableSpawns": "Haritada Tenere motosiklet oluştur",
   "Sandbox_JVPBike_EnableSpawns_tooltip": "Yeni keşfedilen uygun araç bölgelerinde Tenere bulunabilir. Mevcut araçları silmez. Oyunun genel araç oluşturma ayarı da açık olmalı.",

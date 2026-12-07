@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+    <m_Name>JVPEC135_PilotLExit</m_Name>
+    <m_AnimName>JVPEC135_PilotLExit</m_AnimName>
+    <m_Looped>false</m_Looped>
+    <m_BlendTime>0.01</m_BlendTime>
+    <m_SpeedScale>1.0</m_SpeedScale>
+    <m_Conditions x_name="a70dbf2f-abea-56d3-8906-bb074b71744c">
+        <m_Name>JVPEC135Pose</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_Value>L</m_Value>
+    </m_Conditions>
+    <m_Events x_name="2d402d74-6a0c-5985-981b-20e999416e5a">
+        <m_EventName>SetVariable</m_EventName>
+        <m_Time>End</m_Time>
+        <m_ParameterValue>ExitAnimationFinished=true</m_ParameterValue>
+    </m_Events>
+</animNode>

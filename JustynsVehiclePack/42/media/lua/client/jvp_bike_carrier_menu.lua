@@ -15,6 +15,10 @@ local function unload(player,car,bike)
     notify(player,ok,reason)
 end
 local originalMenu = ISVehicleMenu.doTowingMenu
+-- Returns true when the vehicle is a carried/carrying bike, whose native tow options must stay
+-- hidden. A car keeps its native hitch options next to the carrier ones, so a trailer can be
+-- hitched or unhitched with the Tenere loaded (the bike has no tow points, so the native menu
+-- never offers it).
 local function carrierMenu(player,vehicle,menu)
     local record = C.Record(vehicle)
     if record then
@@ -24,7 +28,7 @@ local function carrierMenu(player,vehicle,menu)
         else
             menu:addSlice("Carrier partner is not loaded",getTexture("media/ui/ZoomOut.png"),nil)
         end
-        return true
+        return C.IsBike(vehicle)
     end
     if C.IsCar(vehicle) or C.IsBike(vehicle) then
         local other = C.Near(vehicle)
@@ -32,8 +36,7 @@ local function carrierMenu(player,vehicle,menu)
             local car,bike = vehicle,other
             if C.IsBike(vehicle) then car,bike = other,vehicle end
             menu:addSlice(C.Label(car,"load"),getTexture("media/ui/ZoomIn.png"),load,player,car,bike)
-            -- This exact pair uses the carrier instead of the native tow rope.
-            return true
+            return C.IsBike(vehicle)
         end
     end
     return false

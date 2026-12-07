@@ -1,0 +1,115 @@
+Bell 47G - added 2026-12-03 (dev note, not shipped)
+
+Vehicle: Base.JVPBell47Helicopter ("Bell 47G"). Spawn it from the admin / debug vehicle spawner. Like the EC135 it
+is NOT in any world spawn zone and is not registered with JVPWorldSpawns.lua.
+
+SOURCE
+  MrChow's Farming Simulator 25 mod "Bell Helicopters 47G" (FS25_MrChow_Heli_Bell_47, v1.0.3.44). One build only,
+  the standard one: cargo benches over both skids, no sprayer, skids, coloured (white) body, doors on, clear glass,
+  no tail cover. Converted by ZomboidJVP/tools/bell47kit (README there): the encrypted .i3d.shapes decoded with the
+  key table of the user's own FS25 install, the default configuration applied, materials baked into one atlas,
+  meshes re-framed to the EC135's conventions. Sounds: the mod's own exterior loop / start / stop (mono ogg).
+  Not taken: the sprayer and its FS scripts, floats, winch, rotor wash, the FS flight/firefighting Lua.
+
+HOW IT WORKS - THE EC135'S SYSTEM
+  Every EC135 Lua file was cloned with JVPEC135 -> JVPBell47 (client/shared/server JVPBell47), so it flies, boards,
+  shows its crew through the glass, spins its rotors, lights its search light and keeps its HUD exactly as the
+  EC135 does, and both can be enabled side by side. Also cloned: the shader (JVPBell47_vehicle), the pose animsets,
+  the sandbox option (JVPBell47.EngineAutoOff), translations. jvp_seat_alignment.lua clears the other heli's pose
+  variable in each.
+  Changed for the Bell (everything else is the EC135's, flight feel included):
+    Config.lua      NAME "BELL 47G", EXTENTS 1.65 x 2.25 x 5.0, INERTIA 9.81 / 9.70 / 1.31, BODY_FRONT 2.37,
+                    BODY_REAR 8.20, BODY_SIDE 1.35, TAIL_PIVOT (-0.0234, 0.5801, -2.8759), LIGHT_FORWARD 1.96,
+                    PZ3D_CAMERA_LENGTH 10.57. REST_HEIGHT 0.525 and MASS 1200 unchanged (same rest geometry).
+    Parts.lua       three seats on one bench: boarding order { 0, 2, 1 } from the left, { 0, 1, 2 } from the right.
+    PilotView.lua   POSES { L, R, M }, SHOWN { 0, 1, 2 }.
+    Mechanics.lua   Bell part names, hotspots from tools/bell47kit overlay.exe (own jvpbell47_* schematic).
+    View3D.lua      "Bell 47:" notice text.
+  Vehicle script jvp_bell47_vehicle.txt: 3 seats on the bench (pilot left = FS25's driver side, passenger right,
+  middle = MiddleLeft, boards behind the pilot's door), all drawn from the EC135's shared ground root with the
+  Bell's own clips (L / R / M); eight physics boxes fitted to the mesh; footprint
+  = cabin + engine bay; the EC135's 16 boarding areas moved out to the Bell's footprint edge; storage
+  "Cargo Benches" capacity 350, glove box 8.
+
+ASSETS
+  common/media/models_X/vehicles/JVPBell47_Airframe.x   Body, Body2, Body3 (each < 65535 vertices), Hidden stub
+  common/media/models_X/vehicles/JVPBell47_Rotor.x      Blades + Hub (about the mesh origin's vertical axis),
+                                                        SwashRing (stub), Tail (centred on its hub, spins about x)
+  common/media/textures/Vehicles/JVPBell47_Skin/Mask/Shadow.png (+ the EC135's blank sheets, renamed)
+  42/media/anims_X/Bob/JVPBell47_Pilot{L,R,M}{,Exit}.x    CRLF (LF clips fail to load)
+  42/media/sound/JVPBell47/*.ogg, silence.wav
+  ~153k triangles in all (the FS model's detail); the airframe .x is 21 MB of text.
+
+COLOUR (2026-12-03, second pass, user with an olive drab reference photo): body, tanks, doors, stabilizer, boom
+  and fin are one olive drab, sRGB (96, 94, 64) (both FS paint slots, Bake.cs SLOT); the tank straps, filler
+  handles and other thin white fittings are black (Bake.cs BLACK). Middle seat and storage 350 added in the same pass.
+
+TENERE CARRIER, BENCH GEAR, HANDS ON THE STICK (2026-12-03, third pass, user)
+  - Tenere on the RIGHT cargo bench, the Bell only (not the EC135): shared/JVPBell47Carrier.lua registers it with the
+    pack's bike carrier (like the Discovery / Hunter / Navara: the real bike rides along, full model, its own paint,
+    parts, fuel and luggage). V menu "Load Tenere onto right bench" / "Unload Tenere from right bench"; landed only;
+    unloads 2.9 m out to the right. Bench top x 0.30..0.45, z -0.45..0.435, y 0.034 (bench.exe, top surface only).
+    jvp_bike_carrier.lua gained three opt-in fields (def.grounded / groundedText, def.clearText, def.afterPlace),
+    unused by every other carrier. In flight Presentation.lua lends the bike the airframe's draw level and light
+    square after each placement (V.pinBike), hands it back in V.unpin, and draws it at height when the engine skips
+    it. Known limit: in the air the airframe is depth-pushed toward its crew (PilotView) and the bike is not, so
+    where the two overlap on screen the airframe can draw over the bike.
+  - Bench gear, baked into the skin (tools/bell47kit Gear.cs -> JVPBell47_Gear.x, part JVPBell47_Gear): black
+    hunting rifle case (rear), olive military jerry can on its side lengthwise, military first-aid kit centred at the
+    front (no chainsaw, at the user's request). On the LEFT bench (moved there from the right so it stays in view
+    with the Tenere loaded; the left bench is the right one mirrored, centre x -0.375). Decoration only, always shown.
+  - Pilot (L) and seat-2 passenger (R) clips: both hands on their own cyclic stick (FS25 hand IK targets), 14 deg
+    forward lean from the lower spine with the head kept level (tools/bell47kit HandIK.cs, two-bone IK on the
+    clip's own skeleton). The middle seat keeps the EC135 pose.
+  - Skeleton scale: the clip skeleton is ~0.96 units tall, so at the 1.5 m/unit both clip builders used a PZ
+    character is ~1.45 m. If the crew sit too high or low in game, the bench pelvis height is the number to move.
+
+STATIC TENERE, FLAT FIRST-AID KIT (2026-12-04, fourth pass, user)
+  - "the tenere moves way too much when on the rack and flying - i need it 100% static like on the cessna". The real
+    bike was re-placed on the bench every tick and frame and drifted against the airframe in flight. Now, as on the
+    Cessna: JVPBell47Carrier.lua hidden = true -> jvp_bike_carrier.lua C.HiddenMount -> the bike rides in the
+    invisible Base.JVP_TenereAircraft profile (no model, no tyre raycasts, no collisions), and the Bell draws the
+    Tenere as its own fixed parts: scripts/vehicles/jvp_bell47_bike.txt (template JVPBell47BikeDisplay, parts
+    JVPBell47Bike01..33 = the Tenere's own meshes, shader vehiclewheel, one model per paint p0..p4) shown by
+    client/JVPBell47/BikeDisplay.lua from the pairing record and the bike's skin. So the bike keeps its paint (the
+    Cessna's baked copy cannot). Left out: the Tenere's glass piece (BodyDetail22, a vehicle-only shader).
+    Placement from BaseVehicle.updateTransform (42.21): Bell part = 2.5 x (offset, x negated, + 0.32 x mesh); the
+    Tenere draws body (0,-0.2,0) + 0.8 x mesh and wheels (0,-0.2,0) + 0.8 x wheel offset (suspension at rest). Bike
+    origin on the right bench centre line at y 0.2687 m: tyre bottoms 0.098 / 0.072 m against the bench top 0.085
+    (front 1.3 cm above, rear 1.3 cm into the slats). Preview: tools/bell47kit bikeprev.exe (BikePreview.cs).
+    Presentation.lua's bike lending/extra draw (V.pinBike) is no longer called. A bike already on the bench in a
+    save switches to the hidden profile on load.
+  - First-aid kit lies flat (Gear.cs medkit RotZ 90 onto its broad face, same size), JVPBell47_Gear.x rebaked; the
+    rest of the bake (airframe, rotor, skin, mask, shadow) came out byte-identical.
+
+MULTIPLAYER SMOOTHNESS AND THE VIEWPOINT OVERLAY (2026-12-05, fifth pass, user on a dedicated server)
+  - "not very smooth flying in multiplayer": console.txt showed the speed hold chattering (holding W, measured speed
+    9 -> 25 -> 16 -> 10 m/s inside two seconds, drive force flipping +18600 / -8100 N). Two causes in
+    client/JVPBell47/Physics.lua, both fixed there:
+      * speed was measured from getX/getY. On a server BaseVehicle.checkPhysicsValidWithServer asks for a full
+        vehicle update whenever body and getX/getY differ by 5 cm (once a second, i.e. most seconds in flight), and
+        VehicleFullUpdatePacket.parse -> VehicleManager.clientUpdateVehiclePos resets getX/getY/getZ to the server's
+        round-trip-old position even for the local pilot (only the transform is spared). Position now comes from
+        getWorldPos (jniTransform), which packets never touch for the pilot.
+      * speed over a single frame (2-8 physics steps of 0.01 s) was noisy; now a sliding 0.12 s window.
+    Also: applyImpulseGeneric's unconditional General log line (28,210 lines in one evening) is muted around the
+    three pushes a frame, as in C172Phys.
+  - "in viewpoint in the heli, ill see my iso self floating on my screen, or the iso model of the heli": View3D.tick
+    returned at once in multiplayer, so Project Viewpoint was never detected there and Presentation's fallback 2D
+    draw of the airframe and the seated crew landed on Viewpoint's 3D view. Detection runs on clients now, and
+    Viewpoint being loaded at all (global table or mod id) blocks that draw. PZ3D stays single player only.
+  - The EC135 has the same code (JVPEC135/Physics.lua, View3D.lua) and was NOT changed in this pass.
+
+NOT YET CHECKED IN GAME
+  - the bench Tenere: each of the five paints, on the bench parked and flying, iso and 3D camera; loading/unloading
+    still hands the real bike over with its cargo; a save with the bike loaded
+  - all three crew on the bench in the iso view and in the 3D camera, parked and flying (the pelvis is put 10 cm above
+    the cushion; move Clips.PILOT / PASSENGER y in tools/bell47kit/Clips.cs and re-run clips.exe if they float
+    or sink; the vanillastates y follows it at -0.4422)
+  - Zomboid\Logs\*_DebugLog.txt has no "Failed to load asset" for jvpbell47 clips / meshes
+  - rotor spin centred (blades and the tail disc), glass see-through, the search light under the bubble
+  - the ogg sound levels against the EC135's (volume 0.5 in jvpbell47_sounds.txt)
+  - boarding from both sides past the cargo benches; storage reachable
+  - Tenere: loading / unloading beside the right bench, its height on the bench (JVPBell47Carrier.lua offset y 0.177),
+    the bike lit and drawn while flying, the gear hidden while it rides and back after unloading
+  - hands on the sticks for the pilot and the right-seat passenger

@@ -1,0 +1,39 @@
+TENERE PAINT - FIVE COLOURS ON ONE MOTORCYCLE
+
+Still one Yamaha Tenere in the spawn list. Each bike now carries its own paint:
+
+  0 Tech Titanium   (what every Tenere was; bikes in existing saves keep it)
+  1 Tenere Blue     (the original blue rally livery from before the Tech Titanium repaint)
+  2 Forest Green
+  3 Red
+  4 Dark Grey
+
+A newly created Tenere gets one of the five at random, half a second or so after it appears -
+including one spawned from a cheat or debug menu (those hand the game skin 0, which is why the
+first build only ever produced Tech Titanium). The colour is saved with the bike and survives
+being carried on a rack or under the aircraft.
+
+Repainting: ADMINS ONLY on a server - the entry is only shown to a player whose role has admin
+power, and the server checks the same thing again before it repaints, so nobody else can do it.
+In single player it is always available. The vehicle's radial
+menu has "Tenere paint: <next colour>" and steps through the five; the right-click menu lists
+them all.
+
+How it is built
+  * Colours are skins of the one vehicle (five `skin` blocks in each of JVP_Tenere,
+    JVP_TenereCarrier and JVP_TenereAircraft, same order).
+  * The 35 part models no longer name a texture, so every panel follows the vehicle's skin.
+  * Textures: JVP_Tenere_Blue / _Green / _Red / _Grey. Only the paint texels differ from
+    JVP_Tenere.png - the texels the Tech Titanium repaint changed and nothing has changed since -
+    so later edits (the black front fender) are in every colour. Green and red are the Tech
+    Titanium scheme with only its titanium paint replaced, so they carry its grey and black
+    graphics; dark grey is the blue livery with its blue replaced and keeps the rally graphics.
+    Rebuild them with tools/tenere_paint (kept outside the mod folder).
+  * lua/shared/jvp_bike_paint.lua: the menu, the server command and the model rebuild a repaint needs.
+
+Known limit: the Tenere drawn under the Cessna is part of the aircraft's own model and paint
+atlas, so a carried bike is shown in Tech Titanium whatever its colour. Unloaded, it is its own
+colour again.
+
+NOT RUN in the game. In particular the part models picking up the skin has only been read from
+the game's code, not seen.

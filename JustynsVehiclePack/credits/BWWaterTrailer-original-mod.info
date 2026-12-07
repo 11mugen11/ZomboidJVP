@@ -1,0 +1,10 @@
+name=BW - Military Water Trailer
+id=BWWaterTrailer
+description=A single-axle military drinking water trailer in desert tan, olive drab or woodland camo. Its tank holds 500 litres: fill bottles and buckets at the taps, drink from it, fill it from a sink, rain barrel or well. Tainted water taints the load. Requires BW - Vehicle Library.
+poster=poster.png
+icon=icon.png
+author=BlizzardWolf
+modversion=1.0
+versionMin=42.12
+require=BWVehicleLib
+url=

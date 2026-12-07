@@ -1,8 +1,8 @@
 name=Justyn's Adventure Pack
 id=JustynsVehiclePack
-modversion=1.0.45
+modversion=1.0.56
 versionMin=42.20.4
-require=\damnlib
+require=\damnlib,\Military_Tool_Kit,\BWVehicleLib
 poster=poster.png
 icon=icon.png
-description=Justyn's Adventure Pack: Yamaha Tenere 700 motorcycle, Land Rover Discovery, Nissan Navara D40 tray ute that carries the Tenere, Toyota Land Cruiser 80 Series, '69 Ford Mustang Exposed V6, flyable Cessna 172, and a towable mobile generator trailer that powers the area around it from its own fuel tank. Requires that DAMN Library.
+description=Justyn's Adventure Pack: Yamaha Tenere 700 motorcycle, Land Rover Discovery Camel Trophy, Nissan Navara D40 tray ute that carries the Tenere, black Dash Rancher Overland with a roof rack, an armoured off-road ambulance with a roof rack and bull bar, Toyota Land Cruiser 80 Series, '69 Ford Mustang Exposed V6, blue Land Rover Defender 90 with its apocalypse armour kit on 33 inch tyres, Hunter MRAP with a working M2 roof turret that also carries the Tenere, flyable Cessna 172, and a towable mobile generator trailer that powers the area around it from its own fuel tank, plus military fuel (10000L), water (2000L) and cargo trailers in MRAP sand that hitch to the MRAP. Requires that DAMN Library, Military Tool Kit and BW - Vehicle Library.

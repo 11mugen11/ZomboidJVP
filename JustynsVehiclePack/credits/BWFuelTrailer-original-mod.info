@@ -1,0 +1,10 @@
+name=BW - Military Fuel Trailer
+id=BWFuelTrailer
+description=A single-axle military fuel trailer in desert tan, olive drab or woodland camo. Its tank holds 500 litres: refuel any vehicle parked near it, fill it fast at a fuel station, fill fuel cans from its nozzle. Tool box, spare wheel, military tyres. Requires BW - Vehicle Library.
+poster=poster.png
+icon=icon.png
+author=BlizzardWolf
+modversion=1.0
+versionMin=42.12
+require=BWVehicleLib
+url=

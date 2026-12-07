@@ -1,0 +1,12 @@
+/* Compound bow slung flat on the back while a Brita armor-pack backpack is worn.
+   Same mesh and texture as the archery mod's own back model; only used when that mod is
+   active (see 42/media/lua/shared/JVPBowCarry.lua, which also adds its attachments). */
+module Base
+{
+    model JVPCompoundBowFlat
+    {
+        mesh = WorldItems/FletcherCompound_Back,
+        texture = FletcherCompound,
+        scale = 1.0,
+    }
+}

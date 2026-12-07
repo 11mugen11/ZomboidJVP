@@ -1,0 +1,181 @@
+module Base
+{
+	model JVPDefenderMudflapsFront
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|defender_mudflaps_front,
+		texture = Vehicles/Vehicles_JVPDefender_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+	model JVPDefenderMudflapsRear
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|defender_mudflaps_rear,
+		texture = Vehicles/Vehicles_JVPDefender_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+	template vehicle JVPDEF89Mudflaps110
+	{
+		part DAMNMudflaps
+        {
+        	model JVPDEF89MudflapsFront
+			{
+                file = JVPDefenderMudflapsFront,
+			}
+
+			model JVPDEF89MudflapsRear
+			{
+                file = JVPDefenderMudflapsRear,
+                offset = 0.0000 0.0000 0.0000,
+
+			}
+
+			category = Other,
+			area = TireRearRight,
+			itemType = Base.JVPDefenderMudflaps,
+			mechanicRequireKey = false,
+            durability = 3,
+
+			table install
+			{
+                items
+                {
+                	1
+	            		{
+	                	tags = Wrench,
+	                	count = 1,
+	                	keep = true,
+						equip = primary,
+	            		}
+                	}
+
+                time = 150,
+                skills = Mechanics:1,
+                recipes = Intermediate Mechanics,
+                test = Vehicles.InstallTest.Default,
+                complete = JVPDEF89.InstallComplete.Mudflaps,
+            }
+
+            table uninstall
+            {
+                items
+                {
+                    1
+                    	{
+			  			tags = Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+                    	}
+                	}
+
+				time = 150,
+				skills = Mechanics:1,
+				recipes = Intermediate Mechanics,
+			    test = Vehicles.UninstallTest.Default,
+			    complete = JVPDEF89.UninstallComplete.Mudflaps,
+            }
+
+            lua
+            {
+				create = JVPDEF89.Create.Mudflaps,
+				init = JVPDEF89.Init.Mudflaps,
+			}
+		}
+	}
+
+    template vehicle JVPDEF89Mudflaps90
+	{
+        template! = JVPDEF89Mudflaps110,
+
+		part DAMNMudflaps
+        {
+			model JVPDEF89MudflapsRear
+			{
+                file = JVPDefenderMudflapsRear,
+                offset = 0.0000 0.0000 0.5500,
+            }
+        }
+	}
+
+    template vehicle JVPDEF89Mudflaps130
+	{
+        template! = JVPDEF89Mudflaps110,
+
+		part DAMNMudflaps
+        {
+			model JVPDEF89MudflapsRear
+			{
+                file = JVPDefenderMudflapsRear,
+                offset = 0.0000 0.0000 -0.5000,
+            }
+        }
+	}
+
+    template vehicle JVPDEF89MudflapsTrailer
+	{
+		part DAMNMudflaps
+        {
+			model JVPDEF89MudflapsRear
+			{
+                file = JVPDefenderMudflapsRear,
+                offset = 0.0000 0.0000 -0.5000,
+			}
+
+			category = Other,
+			area = TireRearRight,
+			itemType = Base.JVPDefenderMudflaps,
+			mechanicRequireKey = false,
+            durability = 3,
+
+			table install
+			{
+                items
+                {
+                	1
+	            		{
+	                	tags = Wrench,
+	                	count = 1,
+	                	keep = true,
+						equip = primary,
+	            		}
+                	}
+
+                time = 150,
+                skills = Mechanics:1,
+                recipes = Intermediate Mechanics,
+                test = Vehicles.InstallTest.Default,
+                complete = JVPDEF89.InstallComplete.Mudflaps,
+            }
+
+            table uninstall
+            {
+                items
+                {
+                    1
+                    	{
+			  			tags = Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+                    	}
+                	}
+
+				time = 150,
+				skills = Mechanics:1,
+				recipes = Intermediate Mechanics,
+			    test = Vehicles.UninstallTest.Default,
+			    complete = JVPDEF89.UninstallComplete.Mudflaps,
+            }
+
+            lua
+            {
+				create = JVPDEF89.Create.Mudflaps,
+				init = JVPDEF89.Init.Mudflaps,
+			}
+		}
+	}
+
+}

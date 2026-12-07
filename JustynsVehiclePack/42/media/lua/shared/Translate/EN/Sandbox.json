@@ -1,7 +1,10 @@
 {
+  "Sandbox_JVP": "Justyn's Adventure Pack",
+  "Sandbox_JVP_WorldVehicleSpawns": "Spawn pack vehicles in the world",
+  "Sandbox_JVP_WorldVehicleSpawns_tooltip": "Off (default): none of this pack's vehicles appear on their own in parking lots, traffic jams or vehicle events - only vehicles already in the save and ones added by admins exist. On: they can be found in newly explored areas. Vehicles already in the world are never removed.",
   "Sandbox_JVPBike": "Yamaha Tenere",
   "Sandbox_JVPBike_EnableSpawns": "Spawn Tenere motorcycles",
-  "Sandbox_JVPBike_EnableSpawns_tooltip": "Allow Tenere in suitable vehicle zones in newly explored areas. Existing vehicles are kept. The game vehicle-spawn setting must also be enabled.",
+  "Sandbox_JVPBike_EnableSpawns_tooltip": "Allow Tenere in suitable vehicle zones in newly explored areas. Only applies when \"Spawn pack vehicles in the world\" (Justyn's Adventure Pack page) is on. Existing vehicles are kept. The game vehicle-spawn setting must also be enabled.",
   "Sandbox_JVPBike_SpawnFrequency": "Motorcycle rarity",
   "Sandbox_JVPBike_SpawnFrequency_tooltip": "Relative Tenere selection weight: Rare 0.35x, Normal 1x, Common 3x. These are not fixed percentages; other vehicles and game vehicle settings still apply. Restart the save after changing.",
   "Sandbox_JVPBike_EnablePartLoot": "Spawn Tenere spare parts",
@@ -15,5 +18,11 @@
   "Sandbox_Cessna172_TakeoffSpeed": "Takeoff speed (km/h)",
   "Sandbox_Cessna172_TakeoffSpeed_tooltip": "Ground speed the Cessna needs before it lifts off. Lower takes off sooner and flies slower before it stalls. Default 45.",
   "Sandbox_Cessna172_EngineAutoOff": "Engine off with no pilot (seconds)",
-  "Sandbox_Cessna172_EngineAutoOff_tooltip": "How long the engine keeps running with nobody in the pilot's seat before it switches itself off. 0 switches it off straight away. -1 never switches it off. Default 60."
+  "Sandbox_Cessna172_EngineAutoOff_tooltip": "How long the engine keeps running with nobody in the pilot's seat before it switches itself off. 0 switches it off straight away. -1 never switches it off. Default 60.",
+  "Sandbox_JVPEC135": "EC135 Air Ambulance",
+  "Sandbox_JVPEC135_EngineAutoOff": "Engine off with no pilot (seconds)",
+  "Sandbox_JVPEC135_EngineAutoOff_tooltip": "How long the engine keeps running with nobody in the pilot's seat before it switches itself off. 0 switches it off straight away. -1 never switches it off. Default 60.",
+  "Sandbox_JVPBell47": "Bell 47G",
+  "Sandbox_JVPBell47_EngineAutoOff": "Engine off with no pilot (seconds)",
+  "Sandbox_JVPBell47_EngineAutoOff_tooltip": "How long the engine keeps running with nobody in the pilot's seat before it switches itself off. 0 switches it off straight away. -1 never switches it off. Default 60."
 }

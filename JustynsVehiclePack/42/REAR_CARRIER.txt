@@ -9,7 +9,7 @@ vehicle radial menu (V by default). Choose "Load motorcycle onto rear carrier".
 
 The original motorcycle rides sideways, raised behind the rear bumper, with no
 extra rack model. Its parts, fuel and storage contents stay on the same vehicle.
-Its current weight is added to the Land Rover. Riders cannot enter it while mounted.
+It adds no weight to the carrier (massFactor 0, since 2026-11-25), so the car handles the same loaded. Riders cannot enter it while mounted.
 
 To unload, stop the Land Rover, stand outside near it and choose "Unload motorcycle
 from rear carrier". Leave a clear 3-by-3 area behind the car. The bike is put back

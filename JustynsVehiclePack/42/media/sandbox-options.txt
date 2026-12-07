@@ -1,5 +1,15 @@
 VERSION = 1,
 
+/* Pack-wide (2026-11-26). Off: none of the pack's vehicles spawn in the world on their own; only vehicles
+   already in the save and ones admins / debug spawners add exist. Read by lua/shared/JVPWorldSpawns.lua. */
+option JVP.WorldVehicleSpawns
+{
+    type = boolean,
+    default = false,
+    page = JVP,
+    translation = JVP_WorldVehicleSpawns,
+}
+
 /* JVPBikeMotorcycle */
 option JVPBike.EnableSpawns
 {
@@ -51,4 +61,22 @@ option Cessna172.EngineAutoOff
 {
 	type = integer, default = 60, min = -1, max = 3600,
 	page = Cessna172, translation = Cessna172_EngineAutoOff,
+}
+
+/* JVP EC135 air ambulance (2026-12-03): seconds its engine may run with nobody in the pilot's seat
+   before it is switched off (JVPEC135Parts.shutOffUnattended, shared/JVPEC135/Parts.lua).
+   60 = default, 0 = straight away, -1 = never. The original's spawn options are not copied: the JVP
+   EC135 never spawns in the world (admin / debug spawn only). */
+option JVPEC135.EngineAutoOff
+{
+	type = integer, default = 60, min = -1, max = 3600,
+	page = JVPEC135, translation = JVPEC135_EngineAutoOff,
+}
+
+/* JVP Bell 47G (2026-12-03): the same setting for the Bell 47 (JVPBell47Parts.shutOffUnattended,
+   shared/JVPBell47/Parts.lua - a clone of the EC135's). Admin / debug spawn only, like the EC135. */
+option JVPBell47.EngineAutoOff
+{
+	type = integer, default = 60, min = -1, max = 3600,
+	page = JVPBell47, translation = JVPBell47_EngineAutoOff,
 }

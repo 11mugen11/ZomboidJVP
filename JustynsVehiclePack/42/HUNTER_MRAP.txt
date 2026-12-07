@@ -1,0 +1,192 @@
+Hunter MRAP with M2 roof turret (Base.JVPHunterMRAP)
+
+One vehicle: the Hunter MRAP in NATO sand, with the M2 turret from the Papa_Chad M998 Humvee fitted
+to the roof hatch ring, a fifth seat for the gunner, and the Tenere rear carrier. Requires the
+Military Tool Kit (Workshop 2705406713, mod id Military_Tool_Kit) for turret aiming, firing,
+ammo and the gunner animations; added to require= in both mod.info files (with damnlib).
+The original Hunter and Humvee mods are NOT required: everything else is copied in under JVP names,
+so the pack can be enabled alongside them without clashes.
+
+Files
+  42/media/scripts/vehicles/jvp_hunter_mrap.txt         models + vehicle script
+  42/media/lua/server/Vehicles/JVPHunterTurret.lua       M2 always fitted + 50-round starter belt; armour shown
+  42/media/lua/server/Vehicles/JVPHunter_Armor.lua       armoured doors/bonnet/glass (keeps 20% of each loss)
+  42/media/lua/client/JVPHunter_Windows.lua              cracked-glass display
+  42/media/lua/client/Vehicles/ISUI/JVPHunter_MechanicsOverlay.lua   mechanics window art
+  42/media/lua/shared/JVPHunterSpawnList.lua             rare world spawns
+  42/media/lua/server/Vehicles/JVPHunter_Distro.lua      container loot (ranger table)
+  42/media/lua/shared/JVPHunterCarrier.lua               Tenere carrier registration
+  42/media/ui/vehicles/mechanic overlay/jvphunter_*.png
+  common/media/models_X/vehicles/Vehicles_JVPHunter_{Body,Doors,Windshield,WindshieldCracked1,WindshieldCracked2,Turret}.fbx
+  common/media/models/Vehicles_JVPHunter_Wheel.txt
+  common/media/textures/Vehicles/Vehicles_JVPHunter_{Sand,Lights,Mask,Wheel,Turret}.png
+  Vehicles_JVPHunter_Turret.* = the Humvee's M998_Humvee_Turrent.fbx / M998_Desert.png (turret meshes are
+  UV-mapped into the Humvee paint, so they get their own texture here instead of the Hunter's atlas).
+
+How the turret works (Military Tool Kit rules this vehicle follows)
+  - Only seat index 1 can aim/fire/reload, and only seat 1 can open the gun's ammo container, so the
+    passengers are listed FrontLeft, Gunner, FrontRight, RearLeft, RearRight (seats = 5).
+  - The tool kit finds the gun and turret by part id: Turrent (rotation anims Turrent_002..Turrent_360),
+    Browning_M2, MachinegunAmmoBox, MachinegunAmmo; these come from its templates.
+  - Part item types get the vehicle's mechanicType appended when the script loads (VehicleScript.Loaded),
+    so Base.Browning_M2 on this mechanicType 2 vehicle is the tool kit's item Browning_M22.
+  - A part with parent = Turrent uses the turret part's animation player
+    (BaseVehicle$ModelInfo.getAnimationPlayer), so the gun, belt and both armour pieces turn with it.
+  - The gunner's seat is a normal NormalCarSeat part: BaseVehicle.isSeatInstalled needs a seat item.
+
+Using it
+  Sit in the gunner seat (enter by the rear right door or switch seats). Hold right mouse to aim and
+  turn the turret, left mouse while aiming to fire. Ammo: 12.7x99mm rounds (Base.127x99mm) go in the
+  Browning M2HB container, opened from the gunner seat. Every spawned MRAP has 50 rounds loaded.
+  The Tenere loads from the vehicle radial menu: "Load motorcycle onto rear carrier", like the Camel
+  Discovery; it rides crosswise behind the spare wheel.
+
+Placement (worked out from the meshes, not yet seen in game)
+  Hunter mesh: Blender export, x0.0189, front = raw +Y. Hatch ring centre raw (-0.22, -23.56), ring
+  radius 17.6 / 22.0 raw, roof at raw height 66.71 -> model (0, 1.2608, -0.4453).
+  Turret mesh (metres): turning bone Bone_Base_Turrent at raw (0, -0.2916), ring floor at height 1.125,
+  ring radius ~0.57 m.
+  Part model offsets are in vehicle model units (BaseVehicle.updateTransform multiplies them by the
+  vehicle scale 1.29); part scale 0.7287 = Humvee scale 0.94 / Hunter scale 1.29 keeps the real size,
+  and the 0.536 m turret ring then matches the Hunter's outer hatch ring.
+    turret offset = (0, 1.2608 - 0.7287*1.125 - 0.003, -0.4453 + 0.7287*0.2916) = (0, 0.4380, -0.2328)
+  Gunner inside position (0, 0.519, -0.419): under the turret pivot, root 1.12 m below the turret ring
+  as on the Humvee so the M2 standing poses line up.
+  Carrier: offset (0, 0.60, -3.04) physics metres, yaw 90, drop 4.9 m behind the car origin.
+
+First in-game test (2026-11-25) fixes, not yet re-tested:
+- Turret armour, gun shield and muzzle flash textures were garbled: vehicle shaders read the Hunter's
+  mask at the part's UVs, and those UVs land on the Hunter mask's coloured damage zones (the ring and
+  gun land on empty mask, which is why they looked right). All turret models now use basicEffect
+  (same bone skinning, no mask). The muzzle flash UVs sit in the texture's bottom-right 16x14 px
+  corner, which held a small logo: repainted as a white-yellow-orange flash (rows 0-1 too, for wrap).
+- Tenere moved in: centre 0.27 m behind the spare (z -2.96), so the tank shrouds touch the spare.
+- Trunk 500 (was 220) and new Tool Storage (JVPToolStorage, 100). Both open from the rear (rear door
+  open) or from either side's rear half (JVPHunterCargoLeft/Right areas, that rear door unlocked):
+  Vehicles.ContainerAccess.JVPHunterCargo in JVPHunterStorage.lua. Icon: vanilla tool cabinet.
+- Safe cabin: every passenger area = JVPHunterSealedCabin, which is deliberately not defined.
+  AttackVehicleState.isPassengerExposed (the only path to zombie damage on an occupant) needs the
+  zombie inside the seat's passenger area, and BaseVehicle.isInArea is false for an unknown area,
+  so occupants can never be bitten, whatever state the doors and glass are in. Passenger areas are
+  read nowhere else (Java: only AttackVehicleState; vanilla Lua: two unrelated helpers); entering and
+  exiting use the "position outside" areas, which are unchanged.
+Second in-game test (2026-11-25) fixes, not yet re-tested:
+- Turret drew in the wrong order in the isometric view (fine in the 3D camera): basicEffect pulls
+  every vertex's depth toward the model origin (HighResDepthMultiplier, used for the iso chunk
+  textures). New shader 42/media/shaders/JVP_HunterTurret.* = vehicle_noreflect, byte for byte,
+  except the mask and lights lookups are constants ("no zone"), so real depth, vehicle lighting,
+  and none of the Hunter-mask damage patches.
+- Armour, gun shield and the tan parts of the ring recoloured to the MRAP paint (texture median
+  70,68,60; tools/meshprobe/Recolor.cs masks by the meshes' own UV triangles, gun/ammo/muzzle
+  excluded). The Hunter texture has no alpha, so the game does not paint-tint it: matching the
+  texture colour matches the vehicle.
+- Gunner crouched while aiming: holding right mouse puts the player in the vehicle "aim" anim
+  state, and the tool kit's M2 poses only exist in "idle", so vanilla's seated aim pose played.
+  42/media/AnimSets/player-vehicle/aim/JVP_M2_aim_*.xml: the same 8 M2 poses (same clips and
+  M2_xxxAnim conditions) in the aim state at priority 10 (vanilla aim nodes are 4-5).
+- Tenere upset the suspension: the carrier added the bike's 360 kg to the MRAP's 1350 kg. New
+  registry option massFactor (jvp_bike_carrier.lua, default 1); the MRAP uses 0, so its mass and
+  handling do not change when loaded. The mounted bike has no collision body (1 cm placeholder
+  3 m up), so mass was its only effect.
+
+Third in-game test (2026-11-25) fixes, not yet re-tested:
+- Shield texture still wrong with JVP_HunterTurret, so the real cause was not (only) the mask:
+  Model.DrawVehicle binds Texture0 to the VEHICLE's skin for any "vehicle shader", and
+  Shader.isVehicleShader() is simply "has a TextureRust uniform". So vehicle / vehicle_noreflect /
+  copies of them ignore a part model's own texture = and drew the turret from the Hunter atlas (the
+  shield region is the Hunter's glass). Turret models now use vanilla vehiclewheel: no TextureRust,
+  so the part texture is bound to "Texture"; it skins, has real depth and the same quantised
+  lighting as the body. The JVP_HunterTurret shader was removed.
+- Gunner did not turn with the turret: a seated passenger faces its own direction, which follows
+  the mouse while aiming, and each tool-kit pose also turns the root bone by the turret-to-vehicle
+  angle. JVPHunterGunner.lua (client): for the MRAP gunner while aiming, hold M2_360 and set the
+  character's direction to the turret's world angle (tool kit global turretAngles) every frame.
+- Doors invisible in first person: DrawVehicle culls faces by the model's invertX only, and the door
+  meshes have no inner side. Added parts JVPHunterDoor<Door>Inner (parent = the door, so they share
+  its animation) with the same mesh, invertX FALSE (opposite cull), rotate 180 0 0 and scale -1
+  (= the original's x mirror). Shown only while the door is fitted (JVPHunter_Windows.lua).
+
+Fourth in-game test (2026-11-25) fixes, not yet re-tested (third-test notes above were partly wrong):
+- Turret invisible in iso with vehiclewheel: Model.DrawVehicle only uploads the skinned bone palette
+  (setMatrixPalette) on the vehicle-shader path. Non-vehicle shaders keep whatever palette their
+  program last had: zeros for vehiclewheel (collapsed, invisible), the last character's bones for
+  basicEffect (the floating shield in the first screenshot). Viewpoint's 3D pass looked right.
+  Vehicle shaders, in turn, only get the vehicle's own textures. So: JVP_HunterTurret is again a
+  vehicle_noreflect copy (keeps TextureRust, so it IS a vehicle shader and gets the bones), reading
+  its colour from TextureLights at uv*0.6 + (-0.016563, 0.51). Vehicles_JVPHunter_Lights.png is now
+  2048 px: the original lights map upscaled nearest (every mask-zone texel unchanged, MaskCheck.cs)
+  plus the recoloured turret atlas in a zone-free block (FreeRect.cs, LightsAtlas.cs). The body
+  reads the lights texture only inside mask zones, so it is unaffected. Vehicles_JVPHunter_Turret.png
+  is no longer shipped (source in tools/meshprobe/source).
+- Gunner: IsoPlayer.updateInternal2 fires OnPlayerUpdate, then updateWhileInVehicle copies the
+  facing into the animation player (resetting it to the vehicle forward first only when NOT
+  aiming), then setAngleFromAim. JVPHunterGunner.lua now just sets the facing back to the vehicle
+  forward after the tool kit has read it, so while aiming the body is vehicle-relative like when
+  not aiming and the tool kit's own 45-degree poses show (the third-test version forced M2_360 and
+  pointed the body at the turret; it did not work in game).
+- Doors: the door meshes DO have inner faces (about equal area facing in and out), so culling was
+  not the cause; the inner-copy parts were removed. Viewpoint's near plane is 0.05 and it does not
+  touch vehicle parts. Cause still unknown: needs a first-person screenshot.
+
+Fifth in-game test (2026-11-25): turret now draws in the right place in iso (vehicle-shader path
+works) but shield black / armour blurry tan: the shader remap ignored that the game flips mesh V
+at load (shader t = 1 - FBX v; image row = t * height). Correct lookup: uv * 0.6 + (-0.016563, -0.11)
+(the shield had been sampling the transparent-black bottom edge of the lights map). Also the pasted
+block now extends 2% past the turret rect (clamped) so the muzzle flash, at the block edge, has no
+dark fringe. MaskCheck still: 0 headlight-zone texels changed.
+
+Project Viewpoint findings (2026-11-25, read from Viewpoint.jar):
+- Viewpoint draws vehicles with its OWN shaders (viewpoint/models/VehicleCapture, render/VehiclePass,
+  shaders/lib/vehicle.glsl). For vehicle-shader parts it uses the vehicle skin (VehicleModelInstance.tex)
+  whatever shader the part names; for other parts it uses the part's texture and passes the bone
+  palette itself. So the JVP_HunterTurret lights-texture trick only works in the vanilla renderer:
+  in Viewpoint the turret samples the Hunter skin. The fix that works in both is to move the
+  turret's UVs into a free, mask-empty block of the Hunter SKIN (FBX edit) and use a plain vehicle
+  shader. Not done yet.
+- It frustum-culls every part with a sphere from ModelMesh.minXyz/maxXyz times the part matrix. A
+  skinned mesh keeps raw mesh-local vertices (door meshes: raw units, 53x real size), so the doors'
+  sphere sits ~70 m away and they vanished from inside. Fix: static copies of the closed doors
+  (models JVPHunterDoor*Static, static = TRUE, so baked into model space like the body), shown while
+  the door is fitted and closed for 1 s (JVPHunter_Windows.lua, per tick for nearby Hunters). The
+  skinned turret has the same problem (sphere ~1 cm at the turret offset): it may cull in first person.
+- Glass: Viewpoint treats texels whose MASK colour is a window zone (vanilla zones 7-12) as glass
+  (discarded from the solid pass, drawn translucent). The crack meshes' UV area (7688 texels, used by
+  no other mesh) is now painted (0,128,128) "Window RH" in Vehicles_JVPHunter_Mask.png
+  (tools/meshprobe/MaskPaint.cs; original in tools/meshprobe/source). In vanilla, BaseVehicle.checkDamage
+  skips parts named Window* that have a Default model, so that zone never greys out or shows damage.
+- Tenere carrier: massFactor 0 now on the Discovery and the Navara too (jvp_bike_carrier.lua).
+
+Sixth test (2026-11-25): iso turret right, but in Viewpoint the turret was transparent (vehicle-shader
+parts are drawn from the vehicle skin + mask, and the armour/shield UVs sat on the Hunter mask's window
+zones = Viewpoint glass), and Viewpoint's log put the MRAP's left headlight on the turret (it finds lamps
+from lit texels of the lights texture, which now held the turret). Static door copies did not help.
+Final turret texture approach (works in both renderers, no custom shader):
+- tools/meshprobe/TurretPack.cs moves each used turret mesh piece's UVs (Cube.005 ring, Torreta.007/008/009
+  gun and ammo, Plane.001 muzzle, Cube.053 armour, Cube.054 shield) into free texels of the Hunter skin
+  (free = no Hunter mesh UV there and no mask zone; occupancy built with MaskPaint), each at native
+  resolution (scale 0.5 in the 2048 skin, the ring turned 90 degrees), paints the recoloured turret atlas
+  there, and rewrites the binary FBX with only those UV arrays changed. PackCheck.cs: 0 non-UV
+  differences, 0 used skin texels changed, colours match. Originals in tools/meshprobe/source.
+- Turret models: shader vehicle_noreflect (as on the Humvee). Lights texture restored to the original;
+  JVP_HunterTurret shader deleted.
+- Static door copies removed. The doors are still invisible from inside in Viewpoint's first person:
+  their UVs are on empty mask (not glass), the mesh is a proper two-sided slab, SELF camera-clear only
+  reaches 0.3 m (door inner skin is ~0.38 m from the driver's eye). Cause unknown.
+
+Probe tools used for all of the above: ZomboidJVP\tools\meshprobe (README there).
+
+Values most likely to need tuning after the first in-game test: turret offset y (sits on the roof?),
+gunner position y (head and arms at the gun?), carrier offset y/z (bike clear of the spare wheel,
+not floating).
+
+Multiplayer gunner pose (2026-11-25, not yet tested in MP): other players saw the gunner too low
+(seated pose, sunk in the hatch). The Military Tool Kit chooses the M2 standing pose with LOCAL
+animation variables (M2_xxxAnim, player:setVariable in its OnPlayerUpdate); those are not networked,
+only the turret part animation is (its turret_sync command). Fix: client/JVPHunterGunnerSync.lua
+(gunner's client sends pose + turret angle on change and every 2 s) and
+server/Vehicles/JVPHunterGunnerSyncServer.lua (checks the sender is in MRAP seat 1, relays to all).
+Other clients set the same variables on their copy of the gunner every tick while seated, with the
+pose re-chosen relative to the heading they actually receive for that player (aim direction while
+aiming), since the gunner's own client renders the body vehicle-forward (JVPHunterGunner.lua) but
+the network sends the aim direction. Tool kit globals used: turretAngles, calculateVehicleRotation.
+Tow points "trailer"/"trailerfront" added for the olive military trailers: see MILITARY_TRAILERS.txt.

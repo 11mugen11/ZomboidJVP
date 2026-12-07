@@ -1,3 +1,30 @@
+1.0.50: Dash Rancher Overland (Base.JVPRancher), compound bow carry look, reload crash guard.
+- Black Dash Rancher on the Navara/Camel tyres with a lift and the Navara suspension tuning, a roof rack
+  with its own storage (removable with a wrench; a tarp load shows while it holds anything), a spare
+  wheel on the tailgate, and the Camel's armour (half damage to bonnet, headlights and glass, doubled
+  front/rear end). See 42/RANCHER_OVERLAND.txt.
+- Compound bow carry look (only when the archery mod with the compound bow is active): on the Back slot
+  or "Belt carry (back)" it lies flat on the left side of the back, string down the spine; on "Belt carry (front)" it is slung
+  flat and diagonally across the chest. Adds item-side attachments to that mod's back model at load;
+  every client draws it the same, nothing is synced. Brita armor-pack backpacks are ignored (the bow
+  stays flat on the back, via JVP's copy Base.JVPCompoundBowFlat); with other backpacks the mod's own
+  on-pack model is used unchanged.
+- Reload crash guard: vanilla errors when reloading a loose-round weapon (bolt actions, revolvers,
+  bows) or a shotgun while wearing fast-reload gear (e.g. a rig with magazine pouches) but no ammo
+  strap, leaving the player stuck in a broken reload. JVP computes the reload speed safely in that one
+  case only. See 42/media/lua/shared/JVPReloadGuard.lua. Values and maths: 42/media/lua/shared/JVPBowCarry.lua.
+
+1.0.49: Land Rover Discovery Camel Trophy kit and world-spawn switch.
+- The Camel Trophy is the only Discovery: the plain and bull-bar versions are removed (saves that
+  contain one drop it on load).
+- Camel: Navara 33" tyres with a lift, Navara suspension tuning (less roll and bounce), roof-rack load
+  (rifle cases, shovel, cooler, tool box, rope, tackle box, jerry can), a fishing rod strapped to the rack,
+  four rack spotlights that light with the headlights (longer headlight beams), and half damage to the
+  bonnet, headlights and glass. See 42/ROVER_CAMEL_KIT.txt.
+- No pack vehicle spawns in the world by default. Sandbox page "Justyn's Adventure Pack" > "Spawn pack
+  vehicles in the world" turns world spawns back on. See 42/WORLD_SPAWNS.txt.
+Install on the SERVER AND EVERY CLIENT, then restart.
+
 1.0.44: Cessna 172 RAF Desert paint variant (Base.Cessna172Desert, cheat-spawn menu) and steadier
 plane camera in flight with a 3D camera mod: the seated camera anchor no longer freezes at the
 top level near cruise height, and passengers are anchored to the aircraft too.

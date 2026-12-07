@@ -33,6 +33,7 @@ local function tick()
             end
             -- Native part-model packets can reset client-only visibility.
             setModels(v,ids,true)
+            setModels(v,{"C172Floats"},true)   -- amphibious floats (blue only; no other variant has the part)
             for _,wheel in ipairs({"C172WheelPort","C172WheelStarboard","C172WheelTail"}) do
                 local part=v:getPartById(wheel)
                 if part then part:setModelVisible("rolling",true) end

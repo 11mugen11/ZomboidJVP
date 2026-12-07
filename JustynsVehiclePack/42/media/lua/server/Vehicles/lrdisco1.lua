@@ -1,5 +1,4 @@
 local distributionTable = VehicleDistributions[1]
 
-distributionTable["lrdisco1"] = distributionTable["SUV"]
+-- Loot in the Camel's containers (the plain and bull-bar Discoveries were removed 2026-11-26).
 distributionTable["lrdisco1camel"] = distributionTable["SUV"]
-distributionTable["lrdisco1bbar"] = distributionTable["SUV"]

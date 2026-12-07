@@ -35,7 +35,8 @@ function C.IsPlane(v) return C172Variants.isName(name(v)) end
 -- yaw = bike heading relative to the car's forward axis in degrees, positive
 -- toward +x (90 = crosswise, the Discovery), dropYaw = heading when unloaded,
 -- drop = car-local unload point, part = car part holding the pairing record,
--- load/unload = radial menu labels. Other mods add vehicles with C.RegisterCar.
+-- load/unload = radial menu labels, massFactor = share of the bike's mass added to the
+-- car while carried (default 1, 0 = none). Other mods add vehicles with C.RegisterCar.
 C.Cars = {}
 function C.RegisterCar(script,def)
     def.offset = def.offset or C.Offset
@@ -46,7 +47,9 @@ function C.RegisterCar(script,def)
     C.Cars[script] = def
     return def
 end
-C.RegisterCar(C.CAR,{offset=C.Offset,yaw=90,dropYaw=90,drop={x=0,y=0,z=-4.2},part="TruckBed",
+-- massFactor 0 on every ground carrier: the carried bike adds no mass, so it does not change the
+-- car's suspension or handling (the mounted bike has no collision body of its own).
+C.RegisterCar(C.CAR,{massFactor=0,offset=C.Offset,yaw=90,dropYaw=90,drop={x=0,y=0,z=-4.2},part="TruckBed",
     load="Load motorcycle onto rear carrier",unload="Unload motorcycle from rear carrier"})
 -- Nissan Navara D40 Tray: bike diagonal in the steel tray, front tyre in the front-left
 -- (driver) corner. Tray floor 0.393 m above the car origin, tray inside 1.828 x 1.776 m
@@ -54,11 +57,20 @@ C.RegisterCar(C.CAR,{offset=C.Offset,yaw=90,dropYaw=90,drop={x=0,y=0,z=-4.2},par
 -- its tyres (0.864 m front / 0.852 m rear of the bike origin) clear of both corners and
 -- resting on the floor (origin 0.092 m above the tyre bottoms). Side cases overhang the
 -- right wall/tailgate. Unloads 4.4 m behind the truck, facing the truck's heading.
-C.RegisterCar("Base.JVPNavaraTray",{offset={x=0.025,y=0.485,z=-1.592},yaw=45.83,dropYaw=0,
+C.RegisterCar("Base.JVPNavaraTray",{massFactor=0,offset={x=0.025,y=0.485,z=-1.592},yaw=45.83,dropYaw=0,
     drop={x=0,y=0,z=-4.4},part="TruckBedOpen",
     load="Load motorcycle into tray",unload="Unload motorcycle from tray"})
 function C.CarDef(v) return C.Cars[name(v)] end
 function C.IsCar(v) return C.CarDef(v) ~= nil or C.IsPlane(v) end
+-- The real bike rides in the invisible aircraft profile (Base.JVP_TenereAircraft: no visible model, no
+-- tyre raycasts, no collisions) and the carrier draws the bike itself as fixed parts of its own model, so
+-- the bike cannot move against it: the Cessna, and any ground carrier registered with hidden = true
+-- (the Bell 47, 2026-12-04: the real bike re-placed every frame wobbled on the bench in flight).
+function C.HiddenMount(car)
+    if C.IsPlane(car) then return true end
+    local def = C.CarDef(car)
+    return def ~= nil and def.hidden == true
+end
 local function offset(car) return C.IsPlane(car) and C.AircraftOffset or C.CarDef(car).offset end
 -- Radial menu wording for a carrier ("load" or "unload").
 function C.Label(car,kind)
@@ -128,8 +140,14 @@ local function compatible(car,bike)
     local p=JVPBike.Bikes.profiles[name(bike)]
     if not C.IsPlane(car) then return true end
     if not p or p.normal~="Base.JVP_Tenere" then return false end
-    local _,x,y=point(car,0,0,-5.4)
-    return (bike:getX()-x)^2+(bike:getY()-y)^2<=4
+    -- Where the bike has to stand to be offered: within 2 m of a spot 5.4 m behind the centre, i.e.
+    -- behind the tail. The floatplane stands level with its tail in the air, so a bike can be ridden
+    -- right in under it; its zone reaches from the float sterns to behind the tail.
+    local spot,reach=-5.4,2
+    local float=C172Variants.floats[name(car)]
+    if float and float.loadSpot then spot,reach=float.loadSpot,float.loadReach end
+    local _,x,y=point(car,0,0,spot)
+    return (bike:getX()-x)^2+(bike:getY()-y)^2<=reach*reach
 end
 function C.Near(v)
     C.Scan(true)
@@ -156,7 +174,7 @@ local function aircraftGrounded(car,player)
     local t=car:getWorldTransform(BaseVehicle.allocTransform())
     local height=t:getOrigin():y()-math.floor(player:getZ())*C.HEIGHT_M
     BaseVehicle.releaseTransform(t)
-    return height>=-0.2 and height<=1.9
+    return height>=-0.2 and height<=C172Variants.groundedMax(car)
 end
 function C.CanLoad(player,car,bike)
     if not C.IsCar(car) or not C.IsBike(bike) or not compatible(car,bike) then return false,"Wrong vehicle pair" end
@@ -166,6 +184,9 @@ function C.CanLoad(player,car,bike)
         return false,"Stand near the parked vehicles"
     end
     if not aircraftGrounded(car,player) then return false,"Land the aircraft first" end
+    -- a ground-carrier aircraft (the Bell 47) says itself whether it is landed (def.grounded)
+    local gdef = C.CarDef(car)
+    if gdef and gdef.grounded and not gdef.grounded(car,player) then return false,gdef.groundedText or "Land the aircraft first" end
     if C.Record(car) or C.Record(bike) then return false,"Carrier already in use" end
     if car:getVehicleTowing() or car:getVehicleTowedBy() or bike:getVehicleTowing() or bike:getVehicleTowedBy() then
         return false,"Detach existing tow ropes first"
@@ -287,18 +308,21 @@ function C.Place(car,bike,offset,ground)
         -- The native update can wake parked vehicles or quantise map Z to a
         -- floor. Reassert the carrier's static body and continuous render height.
         bike:setPhysicsActive(false)
-        if C.IsPlane(car) then JVPBike.CarrierPhysics.AircraftContacts(bike,true) end
+        if C.HiddenMount(car) then JVPBike.CarrierPhysics.AircraftContacts(bike,true) end
         bike:setX(x); bike:setY(y); bike:setZ(z)
         bike:setLastX(x); bike:setLastY(y)
         bike:setCurrentSquareFromPosition(x,y,z)
     end
+    -- def.afterPlace (the Bell 47): runs after every follow placement, e.g. to lend the bike the same draw level and
+    -- light square the aircraft is lent while it flies (client/JVPBell47/Presentation.lua)
+    if not ground and def and def.afterPlace then def.afterPlace(car,bike) end
     return {x=x,y=y,z=z,rx=rx,ry=ry,rz=rz}
 end
 function C.UpdatePair(car,bike)
     if car:isRemovedFromWorld() or bike:isRemovedFromWorld() then return end
     local r = C.Record(car)
     if not r then return end
-    JVPBike.CarrierPhysics.Apply(bike,true,C.IsPlane(car))
+    JVPBike.CarrierPhysics.Apply(bike,true,C.HiddenMount(car))
     if C.IsAuthority() then C.RevokeBikeAuthority(bike) end
     C.Place(car,bike,offset(car))
     knownMounts[bike]=r.token
@@ -309,7 +333,10 @@ function C.UpdatePair(car,bike)
             r.bikeMass = bikeMass
             if isServer() then car:transmitPartModData(part(car)) end
         end
-        local mass = r.baseMass+bikeMass
+        -- massFactor (registry, default 1): share of the bike's mass added to the car while it is
+        -- carried. 0 = the car keeps its own mass, so loading the bike does not change its handling.
+        local def = C.CarDef(car)
+        local mass = r.baseMass+bikeMass*((def and def.massFactor) or 1)
         if math.abs(car:getInitialMass()-mass)>0.1 then
             car:setInitialMass(mass); car:updateTotalMass()
         end
@@ -331,13 +358,13 @@ function C.Load(player,car,bike)
     local mounted=JVPBike.Bikes.IsMounted(name(bike))
     -- A rejected preparation must not strand an unpaired collision-free bike.
     local prepared,err=pcall(function()
-        JVPBike.CarrierPhysics.Apply(bike,true,C.IsPlane(car))
+        JVPBike.CarrierPhysics.Apply(bike,true,C.HiddenMount(car))
         C.RevokeBikeAuthority(bike)
         C.Place(car,bike,offset(car))
     end)
     if not prepared then
         pcall(function()
-            JVPBike.CarrierPhysics.Apply(bike,mounted,mounted and C.IsPlane(car))
+            JVPBike.CarrierPhysics.Apply(bike,mounted,mounted and C.HiddenMount(car))
             bike:setWorldTransform(original)
             bike:setX(x); bike:setY(y); bike:setZ(z)
             bike:setLastX(x); bike:setLastY(y)
@@ -364,15 +391,28 @@ function C.Unload(player,car,bike)
         or math.abs(player:getZ()-car:getZ())>0.8 then return false,"Stand near the car" end
     if math.abs(car:getCurrentSpeedKmHour())>0.5 then return false,"Park the car first" end
     if not aircraftGrounded(car,player) then return false,"Land the aircraft first" end
+    local gdef = C.CarDef(car)
+    if gdef and gdef.grounded and not gdef.grounded(car,player) then return false,gdef.groundedText or "Land the aircraft first" end
+    -- A hitched trailer sits right where the bike is dropped (the MRAP tows from behind the
+    -- carrier): unhitch it first. Loading already refuses while the car tows anything.
+    if car:getVehicleTowing() or car:getVehicleTowedBy() then return false,"Detach the trailer first" end
     local drop = C.IsPlane(car) and {x=0,y=0,z=-5.4} or C.CarDef(car).drop
     local _,x,y = point(car,drop.x,drop.y,drop.z)
     local floor = math.floor(car:getZ())
     local cell = getCell()
+    -- Vehicles are not square contents, so isFree below cannot see a parked trailer: ask each
+    -- square within 2 tiles of the drop point which vehicle covers it. (getCell():getVehicles() is
+    -- a Java Set in 42, with no get(i).)
+    for dx=-2,2 do for dy=-2,2 do
+        local sq = cell:getGridSquare(math.floor(x)+dx,math.floor(y)+dy,floor)
+        local v = sq and sq:getVehicleContainer()
+        if v and v ~= car and v ~= bike then return false,"Move the trailer clear of the rear first" end
+    end end
     -- Leave room for the crosswise motorcycle, not just its centre point.
     for dx=-1,1 do for dy=-1,1 do
         local sq = cell:getGridSquare(math.floor(x)+dx,math.floor(y)+dy,floor)
         if not sq or not sq:TreatAsSolidFloor() or not sq:isFree(false) then
-            return false,"Leave a clear 3-by-3 area behind the car"
+            return false,(not C.IsPlane(car) and C.CarDef(car).clearText) or "Leave a clear 3-by-3 area behind the car"
         end
     end end
     if not unoccupied(bike) then return false,"Dismount the motorcycle first" end

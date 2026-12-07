@@ -1,0 +1,77 @@
+CESSNA 172 FLOATPLANE (BLUE) - AMPHIBIOUS FLOATS
+
+Base.Cessna172Blue is now an amphibious floatplane, "Cessna 172 Floatplane (Blue)", N320XA.
+The red, green, yellow and RAF desert aircraft are unchanged bush taildraggers.
+
+MODEL
+  * The bush main gear legs, the boarding step on the left leg, the tailwheel leg and all three
+    bush wheels are gone from the blue aircraft only (its own copies of detail meshes 1 and 4).
+  * Twin floats (C172Floats): stepped V-bottom hulls, N-struts and firewall braces to the
+    fuselage, two spreader bars, deck walkways, mooring cleats, retracted water rudders, rubber
+    bow bumpers, and the registration N320XA in the blue cheat line on the outside of each float.
+  * Amphibious gear: a castering wheel under each bow and a dual main pair under each float just
+    aft of the step. They are separate rolling assemblies and turn with ground speed.
+  * The under-belly motorcycle carrier still fits: struts and spreader bars are placed clear of it.
+  * Float livery lives in the previously unused lower-right block of the blue paint atlas.
+    Nothing else in that texture changed.
+
+ON LAND
+  Level four-point stance on the float wheels (no tail-down attitude). Bow wheels steer, taxi,
+  takeoff and landing are flown exactly as before. It stands about 0.5 m taller than a bush
+  aircraft (1.0.46: struts shortened 20%, forward brace moved down to the lower cowl).
+
+ON WATER
+  Land:      fly a normal landing over open water. The floats are set down on the surface and the
+             aircraft runs off its speed in a few lengths.
+  Taxi:      W power, S slow down (hold S when stopped to back up slowly), A / D water rudders.
+  Take off:  hold W. At takeoff speed it comes off the step and climbs away; the normal flight
+             controls take over once it is clear of the water.
+  Anchor:    stopped with no power it anchors itself (this is the aircraft's parking brake, so it
+             stays put with nobody aboard and after a reload). W with the engine running weighs it.
+  Shore:     water and the ground beside it are one surface to it. Drive, back up or let a landing
+             run carry it across the edge either way at any speed: it rides up onto its wheels
+             over ground and settles onto its floats over water. Only trees, walls and solid
+             objects standing at the edge stop it.
+  Getting out is only sensible beside ground or a dock - there is no swimming.
+
+HOW IT WORKS
+  The game gives every open-water tile a solid collision block for vehicles, which is why cars
+  stop dead at a river. A simulated body can therefore never sit on a lake. While the floatplane
+  is on, entering or leaving water it is held static and moved by client/Cessna172/
+  C172Floatplane.lua through the same engine calls the parking brake uses; on land and in the air
+  it is an ordinary Cessna. Geometry shared with Lua is in C172Variants.floats.
+  Tuning (speeds, drag, turn rates, heights) is the F.T table at the top of C172Floatplane.lua.
+
+CAMERA (3D camera mods, e.g. third person)
+  * While a 3D camera mod draws, every Cessna cruises at 73.5 m instead of 86 m. The game has only
+    32 height levels (75.9 m) for the seated player the camera stands on; above that the view
+    used to drift up to 11.6 m off the aircraft. Below the ceiling the camera anchor now moves
+    exactly with the airframe at every height. Without a camera mod the cruise is 86 m as before.
+    One number: C172Altitude.CAMERA_CRUISE_H.
+  * The floatplane keeps the same camera anchor while it is carried onto, across and off the
+    water, and its occupants are moved with it each frame, so the view does not step or trail.
+
+CHECKED
+  All changed Lua compiles with the game's own compiler; the vehicle script is balanced and every
+  model and mesh it names exists; the mesh writer reproduces the pack's exporter format; software
+  renders of the exported meshes with the repainted atlas from six directions.
+
+MULTIPLAYER
+  * The client flying the aircraft moves it on the water; the game's own vehicle sync carries its
+    position to the server and the other players, as it does in flight.
+  * That client also tells the server, twice a second, whether the aircraft is under way or lying
+    still (the existing flight update). The server needs it: it owns the parking brake / anchor,
+    and must not set it on an aircraft that is being moved.
+  * Nobody can get out while it is under way on the water. An aircraft left moving with no pilot
+    would have no anchor, and the server would start simulating it inside the water's collision
+    blocks. Stopped, it anchors (the pilot's client asks; if the pilot is already out, the client
+    sends "floatAnchor" and server/Cessna172/C172FloatServer.lua sets it).
+  * The bike carrier's float changes (load zone, height limit) are in shared code, so the server
+    judges a load the same way the client offers it.
+
+NOT RUN
+  The game itself. Water handling, shore run-up / launch, the lift-off hand-over and the wheel
+  stance have not been flown, and multiplayer is untested (the driving client moves the aircraft;
+  the anchor is set by the server). Try it on a disposable save first.
+
+Rebuilding the meshes / texture: tools/floatplane (kept outside the mod folder).

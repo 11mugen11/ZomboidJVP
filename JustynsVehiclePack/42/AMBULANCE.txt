@@ -1,0 +1,69 @@
+JVP Ambulance (Base.JVPAmbulance), 2026-12-05 - not yet tested in game
+
+User: "duplicate the ambulance from the base game, add the offroad tires from the other JVP vehicles, add the roof
+rack from Ki5 (like the rancher) and add a bull bar to the front, make the ambulance extra resistance to crashes and
+to hitting zombies, also give it 300 capacity in the trunk."
+
+A copy of the vanilla ambulance (Base.VanAmbulance): vanilla body mesh, livery, light bar + siren, seats, areas,
+collision (VanCollision), loot table, sounds, zombie driver type. Spawn it from the admin / debug vehicle spawner;
+it turns up in the vanilla ambulance zone only with the sandbox option JVP.WorldVehicleSpawns on (weight 10 against
+the vanilla ambulance's 100).
+
+Files
+  42/media/scripts/vehicles/jvp_ambulance_vehicle.txt   vehicle, part models, roof-rack item
+  42/media/lua/shared/JVPAmbulance.lua                  roof-rack container test, rack/tarp/bull-bar visibility,
+                                                        trunk 300 (clone of JVPRancher.lua)
+  42/media/lua/shared/JVPAmbulanceSpawnList.lua         world spawns (only with JVP.WorldVehicleSpawns on)
+  42/media/lua/server/Vehicles/JVPAmbulance_Distro.lua  loot = vanilla VanAmbulance
+  42/media/lua/server/Vehicles/JVPRoverArmour.lua       armour (per-vehicle profile, see below)
+  42/media/lua/client/JVPAmbulanceClient.lua            mechanics overlay + seat chooser = vanilla ambulance's
+  common/media/models_X/vehicles/Vehicles_JVPAmbulance_{WheelLeft,WheelRight,RoofRack,RoofTarp,BullBar}.x
+  common/media/textures/Vehicles/Vehicles_JVPAmbulance_{Shell,Mask}.png
+  Built by ZomboidJVP/tools/ambkit (README there). The body mesh is the game's own Vehicles_VanAmbulance.fbx.
+
+1. Skin
+   Vehicles_JVPAmbulance_Shell.png = vanilla vehicle_vanambulanceshell.png (24-bit: never paint-tinted) upscaled
+   4x (512 -> 2048, nearest) plus 10 colour cells for the parts. Mask = vanilla mask upscaled the same way with the
+   cells white (no zone). Lights, rust, blood and damage textures are vanilla. No cell lies under a lit texel of
+   the vanilla lights map (ambkit checks it).
+
+2. Tyres, lift, suspension (the Rancher Overland's recipe)
+   - Navara Pro Comp tyre meshes, scale 0.452 -> radius 0.192 model units (stock 0.158 x 1.214).
+   - Physics radius 0.15 -> 0.192, width 0.2 -> 0.24.
+   - Suspension: rollInfluence 0.6 -> 0.3 (tall box + loaded rack), stiffness 40 -> 100, compression 3.83 -> 5.0,
+     damping 2.88 -> 6.0.
+   - Mounts y -0.4176 -> -0.4306: down by the tyre growth (0.034), up by the smaller spring sag (g / 4k: 0.0625 m at
+     40, 0.025 m at 100 = 0.0206 model units at scale 1.82). Ride height follows mount y almost 1:1.
+   - offRoadEfficiency 1.5 (the Camel's / Rancher's).
+
+3. Roof rack with separate storage (part JVPAmbulanceRoofRack, item Base.JVPAmbulanceRoofRack)
+   The Rancher Overland's KI5-M998-style basket rack, stretched over the patient box roof: x +-0.27,
+   z -0.945 .. 0.115 (about 1.0 x 1.9 m), frame 0.035 and top rail 0.109 above the roof (y 0.876), 14 floor slats,
+   four L brackets per side on the flat roof (x +-0.285, roof y 0.863). Container 100, its own loot entry, reached
+   standing beside or behind the van (area Roofrack), never from a seat, only while fitted. Wrench + Mechanics 2
+   to remove/fit (must be empty). Tarp-covered load with three straps shows while it holds anything.
+   Part models use offset 0 -0.3516 0 (the body model offset, which the engine also applies to part models).
+
+4. Bull bar (part JVPAmbulanceBullBar, decoration, always shown)
+   Tubular, black: centre hoop over the grille (uprights at x +-0.15 from y -0.035 to 0.325) with two cross and two
+   upright grille bars, square headlight wings (straight out at y 0.262 to x +-0.415, one tight corner, straight
+   down to the bumper corners; hoop and wing corner radius 0.014 / 0.012, made square at the user's request), a lower wing rail, a
+   bash bar, flat steel brackets into the bumper and a skid plate. Plane z 1.205 (bumper face 1.173); nearest tube
+   vertex 0.034 in front of the body. It sticks ~0.06 model units (~10 cm) past the script extents.
+
+5. Armour ("extra resistance to crashes and to hitting zombies")
+   - JVPRoverArmour.lua got per-vehicle profiles. The ambulance keeps a QUARTER of every condition loss (the
+     Camel / Rancher keep half) on EngineDoor, Engine, both headlights, Windshield, WindshieldRear, both front
+     windows, DoorFrontLeft/Right, DoorRear and all four tyres. Zombie hits (BaseVehicle.damageFromHitChr ->
+     addDamageFrontHitAChr, 42.21) damage the bonnet, engine, windshield and front tyres; crashes add the rest.
+     Limit as before: a single hit that takes glass straight to 0 still breaks it.
+   - frontEndHealth / rearEndHealth 150 -> 450, playerDamageProtection 1.3 -> 2.0.
+   - mass 816 -> 1000 (bar, rack, plating; a heavier van also loses less speed per zombie), engineForce
+     4900 -> 6000 keeps the vanilla acceleration, brakingForce 80 -> 95.
+
+6. Trunk 300 (vanilla 130): part TruckBed capacity 300, conditionAffectsCapacity false, and
+   JVPAmbulance.Init.TruckBed sets the trunk item's MaxCapacity on spawn and every load.
+
+Not done / to check in game: ride height and tyre clearance at full lock; the rack's brackets on the roof;
+rack loot from both sides and the back; the bull bar against the bumper in iso and Project Viewpoint; armour
+refunds in multiplayer (the poll runs on the server); siren and light bar.

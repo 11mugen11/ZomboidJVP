@@ -897,7 +897,11 @@ local function updatePhysDt()
     local d = nil
     pcall(function() d = getGameTime():getPhysicsSecondsSinceLastUpdate() end)
     if type(d) == "number" and d == d and d > 0 then
-        physDt = math.max(1 / 250, math.min(1 / 15, d))
+        -- 1/12, not 1/15: the engine steps the physics for up to 5/60 s in one frame (FPSTracking
+        -- caps GameTime.fpsMultiplier at 5), and the lift is sized from this number. Capped at 1/15
+        -- every frame longer than 67 ms - the hitches while a town streams in under the aircraft -
+        -- was held up for less time than gravity pulled on it, and the airframe dipped each time.
+        physDt = math.max(1 / 250, math.min(1 / 12, d))
     end
 end
 local function updateTickDelta()
@@ -905,7 +909,7 @@ local function updateTickDelta()
     local t = nowSec()
     if lastTickAt then
         local d = t - lastTickAt
-        if d > 0 then tickDt = math.max(1 / 240, math.min(1 / 15, d)) end
+        if d > 0 then tickDt = math.max(1 / 240, math.min(1 / 12, d)) end
     end
     lastTickAt = t
 end
@@ -1545,7 +1549,10 @@ local function enterAirMode(vehicle, st, speed, cfg)
         local bh = javaBodyHeight(vehicle)
         local surf = st.groundSurfaceH or 0
         local raw = (type(bh) == "number" and bh == bh) and (bh - surf) or nil
-        st.gearDatum = math.max(TUNE.GEAR_DATUM_MIN, math.min(TUNE.GEAR_DATUM_MAX, raw or 1.05))
+        -- the amphibious floatplane stands taller on its floats than the bush gear's 1.55 m limit
+        local float = C172Variants.floatSpec(vehicle)
+        st.gearDatum = math.max(TUNE.GEAR_DATUM_MIN,
+            math.min(float and float.gearDatumMax or TUNE.GEAR_DATUM_MAX, raw or 1.05))
         st.flightBaseH = type(bh) == "number" and math.max(0, bh - st.gearDatum) or surf
         st.flightTargetH = bh or (surf + st.gearDatum)
         log(("gear datum %.2f m (measured %s)"):format(st.gearDatum,
@@ -2014,7 +2021,7 @@ local function applyFlightForces(vehicle, st, dt)
     local pitchAim = st.pitch or 0
     if st.mode == "LANDING" and (st.altitude or 0) < .35 then
         local blend = math.max(0, math.min(1, 1 - (st.altitude or 0) / .35))
-        pitchAim = pitchAim + (math.rad(C172Phys.PARK_PITCH_DEG) - pitchAim) * blend
+        pitchAim = pitchAim + (math.rad(C172Phys.parkPitchDeg(vehicle)) - pitchAim) * blend
     end
     local okA = tcall(C172Phys, "holdAttitude", vehicle, st.heading, pitchAim, st.bank or 0,
                       st.yawRateCmd or 0, 1.0, physDt, mass)
@@ -2301,6 +2308,22 @@ local function updateFlight(vehicle, st, cfg, dt)
 end
 
 -- =================================================================== main tick
+-- What C172Floatplane needs from this file (a table field, not another top-level local).
+C172Flight._floatEnv = {
+    TUNE = TUNE, keyDown = keyDown, A_KEY = A_KEY, D_KEY = D_KEY, S_KEY = S_KEY,
+    enterAirMode = enterAirMode, enterGroundMode = enterGroundMode, takeoffKmh = takeoffKmh,
+    nowSec = nowSec, log = log,
+    -- MULTIPLAYER: the flight update the server and the other players go by, sent (throttled) with
+    -- the mode the floatplane code names - "AIR" while it is under way on the water (the server
+    -- then leaves the parking brake alone), "GROUND" once it lies still.
+    publish = function(vehicle, st, mode)
+        local keep = st.mode
+        st.mode = mode
+        publishFlightState(vehicle, st)
+        st.mode = keep
+    end,
+}
+
 local function onTick()
     updateTickDelta()
     local dt = tickDt
@@ -2483,6 +2506,15 @@ local function onTick()
     -- does not match the sound".
     updateEngineAudio(vehicle, st, cfg, thrustHeld, descendHeld, dt)
     updatePropeller(vehicle, st, engineOn, dt)
+
+    -- AMPHIBIOUS FLOATPLANE (blue). On water it is carried by its floats, not by the wheels or the
+    -- lift: C172Floatplane takes the aircraft for the last metres of an approach over water, while it
+    -- is afloat, up a shore or down into the water, and for the lift-off run. true = it moved the
+    -- aircraft this tick, so neither the flight nor the ground path below may.
+    if C172Floatplane and C172Floatplane.tick(vehicle, st, cfg, dt, C172Flight._floatEnv,
+                                              thrustHeld, engineOn) then
+        return
+    end
 
     -- EXACTLY ONE of these two branches runs per tick, never both.
     if st.isAirborne then

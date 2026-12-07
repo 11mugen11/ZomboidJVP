@@ -1,0 +1,101 @@
+Olive drab military trailers (added 2026-11-25, not yet tested in game)
+
+Base.JVPFuelTrailerOD   fuel, 10000 L (part JVPFuelTrailerTank, gasoline)
+Base.JVPWaterTrailerOD  water, 2000 L (part JVPWaterTrailerTank)
+Base.JVPCargoTrailerOD  cargo bed 850 (TrailerTrunk) with roll-up tarp (part JVPCargoTrailerTarp)
+
+Source: BlizzardWolf's BW - Military Fuel Trailer (Workshop 3842791320), BW - Military Water Trailer
+(3842792994), BW - Military Cargo Trailer (3842791746), olive drab paint only. Meshes, olive skins,
+masks and lights copied under JVP names; scripts and the cargo tarp Lua copied and renamed (JVP*),
+so the pack runs alongside the originals. Those three mods are NOT required.
+Required: BW - Vehicle Library (Workshop 3841542765, mod id BWVehicleLib), now in require= of both
+mod.info files. It provides VehicleLib.registerFuelCarrier / registerWaterCarrier (refuel / fill /
+drink menus, tank gauge, progressive transfers), registerPartAnimation (tarp and tailgate models),
+Vehicles.Create.VL_FuelLoad / VL_WaterLoad (random starting load) and the VL_Tyre_Military_Olive
+tyre templates.
+
+Files
+  42/media/scripts/vehicles/jvp_military_trailers.txt            models + the three vehicles
+  42/media/lua/shared/JVPMilitaryTrailers.lua                    carrier registration, tarp state
+  42/media/lua/shared/JVPMilitaryTrailerSpawn.lua                farm/junkyard/ranger/trailerpark spawns
+  42/media/lua/shared/TimedActions/JVPISCargoTarpAction.lua      roll tarp up/down (networked)
+  42/media/lua/server/Vehicles/JVPCargoTrailerAccess.lua         cargo bed access rule
+  42/media/lua/client/JVPCargoTrailer/JVPCargoTrailerClient.lua  tarp menu + tarp/tailgate models
+  42/media/lua/client/JVPMilitaryTrailerMass.lua                 mass pin
+  common/media/models_X/vehicles/Vehicles_JVP{Fuel,Water,Cargo}Trailer_*.fbx
+  common/media/textures/Vehicles/Vehicles_JVP{Fuel,Water,Cargo}Trailer_{Olive,Mask,Lights}.png
+  credits/BW*Trailer-original-mod.info
+
+Weight does not affect the tow vehicle
+  Engine (42.21, read from projectzomboid.jar): the only way a towed trailer acts on the tow vehicle
+  is its physics mass through the hitch constraint. BaseVehicle.update sends getFudgedMass() to the
+  physics every frame; for script names containing "Trailer" that is getMass() =
+  script mass + item-container weights + part item weights (updateTotalMass). Fuel/water are part
+  amounts (never counted), cargo items are. CarController only boosts engine force for burnt tows.
+  So the script mass is 150 (originals 300 / 250) and JVPMilitaryTrailerMass.lua sets every loaded
+  JVP trailer back to 150 each tick on clients (where physics runs): 10000 L of fuel or a full bed
+  tow exactly like an empty trailer.
+
+Fuel transfer speed: ticksPerLitre 2 (library default 10), so refuelling a car is quick and a full
+10000 L fill at a station pump is ~20000 ticks; it can be stopped at any time and keeps what moved.
+
+Hitching to the Hunter MRAP
+  The MRAP had no tow points (Nyx's mesh only had "attachment1"). Added "trailer" (rear) and
+  "trailerfront" in jvp_hunter_mrap.txt. Vanilla's tow menu pairs a car's rear "trailer" with a
+  trailer's "trailer" (drawbar eye). See the comment there for the numbers: rear point 2.80 m behind
+  the car origin, 0.18 m behind the old bumper point, so with the Tenere on the rear carrier the
+  trailer's drawbar runs under the bike and its tank/bed starts behind it (the mounted bike has no
+  collision body, so they never push each other).
+  Trailer fronts measured from the meshes (tools/meshprobe fbx verts): above 1.0 m from the ground
+  the fuel tank starts 0.77 m behind the drawbar eye, the water tank 0.50 m (a 1.02 m high box; the
+  tank itself 0.75 m), the cargo bed/tarp 0.66 m.
+  Tenere carrier (jvp_bike_carrier.lua / jvp_bike_carrier_menu.lua):
+   - loading already refused while the car tows anything ("Detach existing tow ropes first");
+   - unloading now also refuses while a trailer is hitched, and when any other vehicle is within
+     2 tiles of the drop point ("Move the trailer clear of the rear first"): vehicles are not square
+     contents, so the 3x3 isFree check never saw them;
+   - the V menu no longer hides the native tow options for a CAR that has the carrier (only for the
+     bike), so a trailer can be hitched/unhitched with the Tenere loaded.
+
+Values most likely to need tuning in game: MRAP "trailer" offset y (trailer level?) and z (trailer
+clear of the carried bike, not too far back); trailer mass 150 if it bounces.
+
+First in-game test (2026-11-25) fixes, not yet re-tested:
+- Endless error counter + Tenere would not unload: both new loops used getCell():getVehicles():get(i);
+  in 42 that is a Java Set with no get(i) ("Object tried to call nil"). The mass pin now pins only
+  the trailer each local driver is towing (car:getVehicleTowing()), and the unload check asks the
+  squares round the drop point for their vehicle (square:getVehicleContainer()).
+- "Can't find a way to the trailer": vanilla walkToTrailer stands the player at a body-box corner
+  (extents/2 + 0.35 m out) and needs a clear PolygonalMap2 line from there to the hitch; the MRAP's
+  hitch is only ~6 cm past its 5.3 m body box, so the backed-up trailer blocked both sides.
+  client/JVPMilitaryTrailerHitch.lua: for the MRAP and these trailers, if both sides fail that
+  test, walk to the same corner spots anyway and attach/detach from there.
+  (Vanilla's own fail callback ISVehicleMenu.onTrailerPathFail does not exist; the utils one does.)
+- Nose sank into the ground when unhitched: nothing collided at the mesh's front stand foot
+  (raw x +-10, y 55.5..62.5, z -33.7 = ground), so the nose-heavy trailer tipped onto its drawbar.
+  Added a physics sphere there (bottom 1 cm script above the ground line). MRAP hitch raised 4 cm
+  real (y -0.110) so the foot clears the road (~5 cm) while towing.
+
+Second in-game test (2026-11-25): attaches now, but "too heavy": MRAP rear and trailer suspension
+squat, slow to pull. Engine facts checked: towed "Trailer" vehicles get brakingForce 0
+(CarController.updateTrailer), tank fuel/water never adds mass (no part item), and the hitch is a
+6-DOF constraint (pitch +-45, yaw +-90, roll +-3 deg; BaseVehicle.addPointConstraint), not a ball.
+Changes, not yet re-tested: mass 100 (pin too), centre of mass z -0.25 (0.09 m ahead of the axle
+instead of 0.27 m: little hitch load), suspension stiffness 90 / compression 6.83 / damping 5.49
+(about half the sag). JVPMilitaryTrailerMass.lua now prints one "[JVPMilitaryTrailers] towing ..."
+line every 5 s while towing (masses before/after the pin, heights, speed, tyre psi, suspension
+condition) so the next test gives real numbers from console.txt.
+
+Third in-game test (2026-11-25): towing now fine (log: trailer pinned at 100 kg, MRAP 1743 kg incl.
+contents). Changes, not yet re-tested:
+- Detached trailers crept forward: CarController.park() brakes an unoccupied vehicle with
+  BaseVehicle.getBrakingForce(), which updatePartStats rebuilds from brake PART items only (script
+  brakingForce is unused); trailers have no brake parts, so 0. JVPMilitaryTrailerMass.lua now sets
+  setBrakingForce(60) on every loaded JVP trailer each tick (cell vehicle Set walked with
+  iterator()). Towing unaffected: updateTrailer sends braking 0 for a towed "Trailer" itself.
+- Cargo bed showed 100: the installed vanilla TrailerTrunk1 item has MaxCapacity 100 and caps the
+  part. Capacity now 500 (user's request) via JVPMilitaryTrailers.CargoBedCreate/CargoBedInit
+  (item:setMaxCapacity + part:setContainerCapacity, also on load), like the Camel Discovery trunk.
+- Repainted to the MRAP's sand: see the script header (PaintSwap.cs, target RGB 88,85,77 = MRAP
+  flat door-panel paint). Rims: own model JVP_Wheel_Military_Sand (library mesh VL_Tyre_Military +
+  Vehicles_JVPTrailer_WheelSand.png). Vehicle ids keep the "OD" suffix so spawned trailers survive.

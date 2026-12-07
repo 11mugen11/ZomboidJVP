@@ -62,6 +62,8 @@ local function restoreParts(bike,saved)
     -- Native B42 VehicleEngine.setFeatures stores floor(input * 0.37037036).
     -- getEngineLoudness is that stored output, so undo the scaling first.
     bike:setEngineFeature(saved.quality,math.ceil(saved.loudness/0.37037035822868347),saved.power)
+    -- the paint (jvp_bike_paint.lua): the carried states list the same skins in the same order
+    if saved.skin and saved.skin>=0 and saved.skin<bike:getSkinCount() then bike:setSkinIndex(saved.skin); bike:updateSkin() end
 end
 local function initParts(bike,saved)
     for _,state in ipairs(saved.parts) do
@@ -98,9 +100,9 @@ function P.Apply(bike,mounted,aircraft,forceRebuild)
     -- Dedicated servers have no local Bullet vehicle body to rebuild. Keep
     -- the authoritative script/serialized identity consistent without calling
     -- the client physics reload path on a server thread.
-    if isServer() then bike:setScript(target); if aircraft or wasAircraft then P.AircraftContacts(bike,mounted and aircraft==true) end
+    if isServer() then local skin=bike:getSkinIndex(); bike:setScript(target); if skin>=0 and skin<bike:getSkinCount() then bike:setSkinIndex(skin) end; if aircraft or wasAircraft then P.AircraftContacts(bike,mounted and aircraft==true) end
         applied[bike]=target; return end
-    local saved={parts={},mechanicalID=bike:getMechanicalID(),mass=bike:getInitialMass(),quality=bike:getEngineQuality(),
+    local saved={parts={},skin=bike:getSkinIndex(),mechanicalID=bike:getMechanicalID(),mass=bike:getInitialMass(),quality=bike:getEngineQuality(),
         loudness=bike:getEngineLoudness(),power=bike:getEnginePower()}
     local changes,parents={},{}
     for i=0,bike:getPartCount()-1 do

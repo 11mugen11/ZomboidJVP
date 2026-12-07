@@ -1,0 +1,71 @@
+module Base
+{
+	model JVPDefenderGuards
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|wolf_guards,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+
+	template vehicle JVPDEF89Guards
+	{
+		part JVPDEF89Guards
+        {
+        	model JVPDEF89Guards
+			{
+                file = JVPDefenderGuards,
+			}
+
+			category = Other,
+			area = TireFrontRight,
+			itemType = Base.JVPDefenderWolfGuards,
+			mechanicRequireKey = false,
+             durability = 5,
+
+			table install
+			{
+                items
+                {
+                	1
+	            		{
+	                	tags = Wrench,
+	                	count = 1,
+	                	keep = true,
+						equip = primary,
+	            		}
+                	}
+
+                time = 150,
+                skills = Mechanics:1,
+                recipes = Intermediate Mechanics,
+                test = Vehicles.InstallTest.Default,
+                complete = Vehicles.InstallComplete.Default,
+            }
+
+            table uninstall
+            {
+                items
+                {
+                    1
+                    	{
+			  			tags = Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+                    	}
+                	}
+
+				time = 150,
+				skills = Mechanics:1,
+				recipes = Intermediate Mechanics,
+			    test = Vehicles.UninstallTest.Default,
+			    complete = Vehicles.UninstallComplete.Default,
+            }
+
+            lua
+            {
+				create = Vehicles.Create.Default,
+			}
+		}
+	}
+}

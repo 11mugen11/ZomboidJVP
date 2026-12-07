@@ -1,4 +1,5 @@
 require "VehicleZoneDefinition"
+require "JVPWorldSpawns"
 
 -- Add this vehicle to existing suitable pools; never create parking zones or
 -- change vanilla zone-wide spawnRate/quality settings. Values are weights.
@@ -14,7 +15,9 @@ local multipliers = {0.35, 1.0, 3.0}
 function S.apply()
     if type(VehicleZoneDistribution) ~= "table" then return 0 end
     local options = SandboxVars and SandboxVars.JVPBike or {}
-    local enabled = options.EnableSpawns ~= false
+    -- 2026-11-26: only when the pack-wide JVP.WorldVehicleSpawns is on (off by default, JVPWorldSpawns.lua);
+    -- this file's own switch and rarity then fine-tune the Tenere.
+    local enabled = JVPWorldSpawns.enabled() and options.EnableSpawns ~= false
     local multiplier = multipliers[tonumber(options.SpawnFrequency)] or 1.0
     local count = 0
     for zone, weight in pairs(S.weights) do
@@ -38,7 +41,7 @@ if not S.registered then
         local count = S.apply()
         local options = SandboxVars and SandboxVars.JVPBike or {}
         print("[JVP] spawn pools=" .. tostring(count)
-            .. " enabled=" .. tostring(options.EnableSpawns ~= false)
+            .. " enabled=" .. tostring(JVPWorldSpawns.enabled() and options.EnableSpawns ~= false)
             .. " frequency=" .. tostring(options.SpawnFrequency or 2))
     end)
 end

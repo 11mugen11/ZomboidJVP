@@ -1,43 +1,67 @@
 module Base
 {
+    /* Camel Discovery interior (2026-12-06): the KI5 Defender's dash, steering wheel, centre console and seats,
+       resized into the Discovery, plus a Defender 90-style load floor in the cargo bay. Built by
+       tools/discokit (discokit.exe build), see 42/ROVER_CAMEL_KIT.txt. All of these .x meshes are written in
+       the Discovery's model frame, so scale 1.0 and offset 0 0 0 (like JVPRover_RoofLoad).
+
+       The cabin shell is the old pickup-derived one with its own dash cut out (door cards and
+       firewall kept; 2026-12-07 rework: slimmer rear bench, dash clear of the windscreen, closed cargo floor; second 2026-12-07
+       round: the upper side walls and pillars replaced by a liner made from the body's own panels, so the inside
+       matches the outside, see ROVER_CAMEL_KIT.txt 5). JVP_LRDefDash also carries the cowl wall under the
+       windscreen and the Defender suspension arms + axles under the car (third 2026-12-07 round: front seats
+       moved back and the steering wheel moved to the driver's hands, both placed around the driver point as on
+       the Defender 90; axles run to the hub discs, round diffs, arms reach the body underside). Like every vehicle-shader part it samples the
+       Camel skin, whatever texture it names. The Defender pieces use the Defender interior texture through
+       the DAMN library's damn_wheel_shader (a non-vehicle shader: it samples the model's own texture), the
+       same way the Defender 90 draws them. */
     model JVP_LRInteriorCabin
     {
-        mesh = vehicles/JVP_LRInteriorCabin,
+        mesh = vehicles/JVP_LRInteriorCabinDef|JVP_LRInteriorCabinDef,
         texture = Vehicles/vehicle_pickuptruck,
         shader = vehicle_noreflect,
         invertX = FALSE,
-        scale = 0.0001,
+        scale = 1.0,
+    }
+    model JVP_LRDefDash
+    {
+        mesh = vehicles/JVP_LRDefDash|JVP_LRDefDash,
+        texture = Vehicles/Vehicles_JVPDefender_Interior,
+        shader = damn_wheel_shader,
+        invertX = FALSE,
+        scale = 1.0,
     }
     model JVP_LRSeatFrontLeft
     {
-        mesh = vehicles/JVP_LRSeatFrontLeft,
-        texture = Vehicles/vehicle_pickuptruck,
-        shader = vehicle_noreflect,
+        mesh = vehicles/JVP_LRDefSeatFrontLeft|JVP_LRDefSeatFrontLeft,
+        texture = Vehicles/Vehicles_JVPDefender_Interior,
+        shader = damn_wheel_shader,
         invertX = FALSE,
-        scale = 0.0001,
+        scale = 1.0,
     }
     model JVP_LRSeatFrontRight
     {
-        mesh = vehicles/JVP_LRSeatFrontRight,
-        texture = Vehicles/vehicle_pickuptruck,
-        shader = vehicle_noreflect,
+        mesh = vehicles/JVP_LRDefSeatFrontRight|JVP_LRDefSeatFrontRight,
+        texture = Vehicles/Vehicles_JVPDefender_Interior,
+        shader = damn_wheel_shader,
         invertX = FALSE,
-        scale = 0.0001,
+        scale = 1.0,
     }
     model JVP_LRSeatRearLeft
     {
-        mesh = vehicles/JVP_LRSeatRearLeft,
-        texture = Vehicles/vehicle_pickuptruck,
-        shader = vehicle_noreflect,
+        mesh = vehicles/JVP_LRDefSeatRearLeft|JVP_LRDefSeatRearLeft,
+        texture = Vehicles/Vehicles_JVPDefender_Interior,
+        shader = damn_wheel_shader,
         invertX = FALSE,
-        scale = 0.0001,
+        scale = 1.0,
     }
     model JVP_LRSeatRearRight
     {
-        mesh = vehicles/JVP_LRSeatRearRight,
-        texture = Vehicles/vehicle_pickuptruck,
-        shader = vehicle_noreflect,
+        mesh = vehicles/JVP_LRDefSeatRearRight|JVP_LRDefSeatRearRight,
+        texture = Vehicles/Vehicles_JVPDefender_Interior,
+        shader = damn_wheel_shader,
         invertX = FALSE,
-        scale = 0.0001,
+        scale = 1.0,
     }
+
 }

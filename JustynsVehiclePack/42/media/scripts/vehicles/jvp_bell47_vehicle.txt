@@ -1,0 +1,877 @@
+/*
+    JVP Bell 47G  (Base.JVPBell47Helicopter)   - added to JVP 2026-12-03
+
+    The Bell 47G from MrChow's Farming Simulator 25 mod "Bell Helicopters 47G" (credited in CREDITS.txt), in
+    its standard build: the slatted cargo benches over both skids, no crop sprayer, skids (not floats),
+    coloured body (white), doors on, clear glass, no tail cover. Its model, textures and sounds were converted
+    by tools/bell47kit (outside the mod): the FS25 shapes file decrypted with the key table of the user's own
+    FS25 install, the default configuration applied, the meshes re-framed to the EC135's conventions, the
+    materials baked into one atlas. Notes: 42/BELL47.txt.
+
+    It flies on a clone of JVP's EC135 system (lua client/shared/server JVPBell47 = JVPEC135 renamed), so it
+    works and is used exactly like the EC135: same keys, HUD, searchlight, rotor spin, crew seen through the
+    glass, entry areas, sandbox option, admin / debug spawn only. Only the airframe numbers are its own.
+
+    Read jvp_ec135_vehicle.txt for WHY each block is the way it is (no car, the stub wheel, the shared
+    cockpit draw root, the boarding areas, the search light); this file gives only the Bell's numbers.
+
+    UNITS AND SIDES (as the EC135): every length is in MODEL units, the vehicle scale 2.5 multiplies them on
+    load; part model offsets stay in model units. +x is the aircraft's LEFT here; the .x meshes are the other
+    way round (mesh +x = the aircraft's right), so points measured on the mesh come in with x negated. The
+    mesh origin is on the main rotor axis, 0.525 m above the skid bottoms (y = -0.21) - the EC135's rest
+    geometry exactly, so its rest height, wheel and centre of mass carry over unchanged.
+*/
+module Base
+{
+	/* The EC135's shader, copied as JVPBell47_vehicle: alpha-128 skin texels (the bubble, the door windows and
+	   the lamp lenses) draw as see-through glass, and every model of the aircraft can be moved in depth to
+	   agree with the crew drawn in it (client/JVPBell47/PilotView.lua). The airframe is three meshes (each
+	   under the 65535-vertex limit) on one part. */
+	model JVPBell47_Hidden
+	{
+		mesh = vehicles/JVPBell47_Airframe|JVPBell47_Hidden,
+		shader = JVPBell47_vehicle,
+		invertX = false,
+		scale = 1.0,
+	}
+	model JVPBell47_Body
+	{
+		mesh = vehicles/JVPBell47_Airframe|JVPBell47_Body,
+		shader = JVPBell47_vehicle,
+		invertX = false,
+		scale = 1.0,
+	}
+	model JVPBell47_Body2
+	{
+		mesh = vehicles/JVPBell47_Airframe|JVPBell47_Body2,
+		shader = JVPBell47_vehicle,
+		invertX = false,
+		scale = 1.0,
+	}
+	model JVPBell47_Body3
+	{
+		mesh = vehicles/JVPBell47_Airframe|JVPBell47_Body3,
+		shader = JVPBell47_vehicle,
+		invertX = false,
+		scale = 1.0,
+	}
+	/* The survival gear on the LEFT cargo bench (2026-12-03): a black hunting rifle case, an olive military jerry can
+	   on its side and a military first-aid kit - base-game models baked into the Bell's skin (tools/bell47kit
+	   Gear.cs). Decoration only, not lootable; always shown (the Tenere rides on the right bench). */
+	model JVPBell47_Gear
+	{
+		mesh = vehicles/JVPBell47_Gear|JVPBell47_Gear,
+		shader = JVPBell47_vehicle,
+		invertX = false,
+		scale = 1.0,
+	}
+	model JVPBell47_Blades
+	{
+		mesh = vehicles/JVPBell47_Rotor|JVPBell47_Blades,
+		shader = JVPBell47_vehicle,
+		invertX = false,
+		scale = 1.0,
+	}
+	model JVPBell47_Hub
+	{
+		mesh = vehicles/JVPBell47_Rotor|JVPBell47_Hub,
+		shader = JVPBell47_vehicle,
+		invertX = false,
+		scale = 1.0,
+	}
+	model JVPBell47_SwashRing
+	{
+		mesh = vehicles/JVPBell47_Rotor|JVPBell47_SwashRing,
+		shader = JVPBell47_vehicle,
+		invertX = false,
+		scale = 1.0,
+	}
+	model JVPBell47_Tail
+	{
+		mesh = vehicles/JVPBell47_Rotor|JVPBell47_Tail,
+		shader = JVPBell47_vehicle,
+		invertX = false,
+		scale = 1.0,
+	}
+
+	vehicle JVPBell47Helicopter
+	{
+		mechanicType = 1,
+		engineRepairLevel = 5,
+		playerDamageProtection = 1.0,
+		model
+		{
+			file = JVPBell47_Hidden,
+			scale = 2.5000,
+			offset = 0.0000 0.0000 0.0000,
+		}
+		/* 2048 x 2048 atlas (tools/bell47kit Bake.cs): 512 px tiles for the seats, interior, dash, gauges and
+		   pipes, flat cells for every other FS material in its FS25 default colour (white cabin and tanks, dark
+		   green lattice boom and fin); alpha 128 on the glass cell, 255 elsewhere, so paint never tints it.
+		   The mask is transparent apart from a window zone under the glass (the EC135's scheme); the other
+		   sheets are the EC135's blank ones. The shadow is projected from the mesh (Bake.cs). */
+		skin
+		{
+			texture = Vehicles/JVPBell47_Skin,
+		}
+		sound
+		{
+			engine = JVPBell47_EngineSlot,
+			engineStart = JVPBell47_Silent,
+			engineTurnOff = JVPBell47_Silent,
+			ignitionFail = JVPBell47_Shutdown,
+			handBrake = JVPBell47_Silent,
+		}
+		textureMask = Vehicles/JVPBell47_Mask,
+		textureLights = Vehicles/JVPBell47_Lights,
+		textureDamage1Overlay = Vehicles/JVPBell47_Overlay1,
+		textureDamage2Overlay = Vehicles/JVPBell47_Overlay2,
+		textureDamage1Shell = Vehicles/JVPBell47_Damage1,
+		textureDamage2Shell = Vehicles/JVPBell47_Damage2,
+		textureRust = Vehicles/JVPBell47_Rust,
+		textureShadow = Vehicles/JVPBell47_Shadow,
+		shadowExtents = 5.0003 5.9776,
+		shadowOffset = 0.0000 -0.4610,
+
+		/* ============ BODY ============
+		   The footprint is the cabin and the engine bay (the bubble's width, nose to the root of the boom),
+		   centred on the body origin like the EC135's; the boom and tail stick out past it, as the EC135's
+		   tail does. Keep JVPBell47.CFG.EXTENTS equal to it x 2.5 (client/JVPBell47/Collision.lua turns it
+		   inside out in flight). centerOfMassOffset and the wheel are the EC135's: the same rest geometry. */
+		extents = 0.6600 0.9000 2.0000,
+		physicsChassisShape = 0.6600 0.9000 2.0000,
+		useChassisPhysicsCollision = false,
+		centerOfMassOffset = 0.0000 0.2320 0.0000,
+		extentsOffset = 0.5 0.5,
+		mass = 1200,
+		/* Fitted to the Bell's mesh (tools/bell47kit measure.exe cross-sections). Their bounding box, 2.68 x
+		   2.91 x 10.45 m, gives JVPBell47.CFG.INERTIA; how far they reach is CFG.BODY_FRONT / REAR / SIDE. */
+		/* cabin: the bubble and the bench seat. */
+		physics box
+		{
+			extents = 0.6200 0.7700 0.8000,
+			offset = 0.0000 0.3050 0.5000,
+			rotate = 0 0 0,
+		}
+		/* engine: the engine bay with the two saddle tanks above it, up to the transmission. */
+		physics box
+		{
+			extents = 0.6000 0.8800 0.7200,
+			offset = 0.0000 0.3800 -0.2600,
+			rotate = 0 0 0,
+		}
+		/* tail_boom: the open lattice boom. */
+		physics box
+		{
+			extents = 0.2400 0.3300 1.7800,
+			offset = 0.0000 0.3150 -1.5100,
+			rotate = 0 0 0,
+		}
+		/* stabilizer: the small horizontal stabilizer with its end plates. */
+		physics box
+		{
+			extents = 0.5500 0.2200 0.2000,
+			offset = 0.0000 0.3600 -2.1000,
+			rotate = 0 0 0,
+		}
+		/* tail: the tail rotor gearbox, drive and guard loop. */
+		physics box
+		{
+			extents = 0.2400 0.5400 0.8800,
+			offset = 0.0000 0.3400 -2.8400,
+			rotate = 0 0 0,
+		}
+		/* tail_rotor: the tail rotor disc, on the RIGHT of the tail (x negative). */
+		physics box
+		{
+			extents = 0.1700 0.7500 0.3300,
+			offset = -0.1050 0.5800 -2.8760,
+			rotate = 0 0 0,
+		}
+		/* rail_left: the LEFT skid tube, toe to heel. */
+		physics box
+		{
+			extents = 0.0600 0.0800 1.2200,
+			offset = 0.5060 -0.1700 0.2420,
+			rotate = 0 0 0,
+		}
+		/* rail_right: the RIGHT skid tube. */
+		physics box
+		{
+			extents = 0.0600 0.0800 1.2200,
+			offset = -0.5060 -0.1700 0.2420,
+			rotate = 0 0 0,
+		}
+		/* ============ NO CAR ============ (the EC135's: Lua flies it) */
+		engineForce = 0,
+		engineQuality = 90,
+		engineLoudness = 140,
+		maxSpeed = 90f,
+		brakingForce = 0,
+		stoppingMovementForce = 0.0f,
+		steeringClamp = 0.0,
+		steeringIncrement = 0.0,
+		rollInfluence = 0.0f,
+		suspensionStiffness = 0,
+		suspensionCompression = 0,
+		suspensionDamping = 0,
+		suspensionRestLength = 0.0f,
+		maxSuspensionTravelCm = 0,
+		wheelFriction = 0.0f,
+		gearRatioCount = 1,
+		gearRatioR = 1.0,
+		gearRatio1 = 1.0,
+		frontEndHealth = 150,
+		rearEndHealth = 150,
+		seats = 3,
+		isSmallVehicle = false,
+		wheel FrontLeft
+		{
+			front = true,
+			offset = 0.0000 -0.2100 0.0000,
+			radius = 0.008f,
+			width = 0.008f,
+		}
+
+		/* SEATS. The Bell 47's three-place bench seat in the bubble: seat 0 (FrontLeft) is the pilot on the LEFT,
+		   seat 1 (FrontRight) the passenger on the right - where FS25's two character nodes sit - and seat 2
+		   (MiddleLeft, vanilla's id for a third seat; 2026-12-03, user) the middle cushion between them. All three
+		   are drawn, as the EC135's cockpit pair: one shared draw root on the centre line under the body origin at
+		   ground level, y = -(0.5250 - 0.0848) / 2.5 = -0.1761 (the EC135's, same rest height), and each seat's
+		   own clip (JVPBell47_PilotL / _PilotR / _PilotM, tools/bell47kit Clips.cs) carries the body from there
+		   onto the bench: pelvis at (-0.144, 0.2446, 0.3132) left, (+0.1436, 0.2446, 0.2879) right and
+		   (0, 0.2446, 0.3005) middle in the mesh frame - x and z from FS25's character nodes, y = the cushion
+		   top (0.2046) + 0.10 m. The middle seat has no door: it boards and leaves on the pilot's side, just
+		   behind the pilot's door.
+		   "vanillastates" (vanilla's standing clips: aim, eat, read...) puts the root 1.106 m (0.4422) under
+		   that pelvis, so the pelvis is again on the bench.
+		   Outside = on the ground beside that seat's door, clear of the skid and its cargo bench (1.75 m out);
+		   the area of the same name is drawn over the same spot. E itself works from the boarding areas below
+		   (the EC135's pattern, moved out past the Bell's wider footprint). "seatui" / "seatuiexit" are only
+		   where vanilla's seat window draws each seat and its exit (client/JVPBell47/SeatChart.lua). */
+		template = PassengerSeat2,
+		passenger FrontLeft
+		{
+			showPassenger = true,
+			hasRoof = true,
+			position inside
+			{
+				offset = 0.0000 -0.1761 0.0000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position vanillastates
+			{
+				offset = 0.1440 -0.1976 0.3132,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position outside
+			{
+				offset = 0.7000 -0.2100 0.4000,
+				rotate = 0.0000 0.0000 0.0000,
+				area = SeatFrontLeft,
+			}
+			position seatui
+			{
+				offset = 0.1440 0.1958 0.3100,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position seatuiexit
+			{
+				offset = 0.6200 -0.2100 0.3100,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			switchSeat MiddleLeft
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+		}
+		passenger FrontRight
+		{
+			showPassenger = true,
+			hasRoof = true,
+			position inside
+			{
+				offset = 0.0000 -0.1761 0.0000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position vanillastates
+			{
+				offset = -0.1436 -0.1976 0.2879,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position outside
+			{
+				offset = -0.7000 -0.2100 0.4000,
+				rotate = 0.0000 0.0000 0.0000,
+				area = SeatFrontRight,
+			}
+			position seatui
+			{
+				offset = -0.1440 0.1958 0.3100,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position seatuiexit
+			{
+				offset = -0.6200 -0.2100 0.3100,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			switchSeat MiddleLeft
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+		}
+		/* the middle of the bench. Its seat-window icon sits a row behind the outer two so all three can be clicked. */
+		passenger MiddleLeft
+		{
+			showPassenger = true,
+			hasRoof = true,
+			area = SeatMiddleLeft,
+			position inside
+			{
+				offset = 0.0000 -0.1761 0.0000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position vanillastates
+			{
+				offset = 0.0000 -0.1976 0.3005,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position outside
+			{
+				offset = 0.7000 -0.2100 0.0800,
+				rotate = 0.0000 0.0000 0.0000,
+				area = SeatMiddleLeft,
+			}
+			position seatui
+			{
+				offset = 0.0000 0.1958 -0.0500,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			position seatuiexit
+			{
+				offset = 0.6200 -0.2100 -0.0500,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			switchSeat FrontLeft
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+			switchSeat FrontRight
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+			anim enter
+			{
+				anim = Climb_WindowA,
+				rate = 0.33,
+			}
+			anim idle
+			{
+				anim = Idle,
+				rate = 1.0,
+			}
+			anim exit
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+			}
+			anim openDoor
+			{
+				anim = WindowOpenSuccess,
+				rate = 0.3,
+			}
+			anim closeDoor
+			{
+				anim = Attack_Shove,
+				rate = 0.3,
+			}
+		}
+		/* Where the mechanic reaches the engine: the engine bay behind the bubble - inside the footprint. */
+		area Engine
+		{
+			xywh = 0.0000 -0.4000 0.3000 0.3000,
+		}
+		/* The cargo benches' storage is reachable from anywhere close around the aircraft. */
+		area TruckBed
+		{
+			xywh = 0.0000 0.0000 2.6000 3.4000,
+		}
+		area SeatFrontLeft
+		{
+			xywh = 0.7000 0.4000 0.3000 0.3000,
+		}
+		area SeatFrontRight
+		{
+			xywh = -0.7000 0.4000 0.3000 0.3000,
+		}
+		area SeatMiddleLeft
+		{
+			xywh = 0.7000 0.0800 0.3000 0.3000,
+		}
+		/* The boarding areas: the EC135's layout (an inner row of 5 a side, an outer row of 3; touching, never
+		   overlapping) moved out to the Bell's footprint edge (0.33): inner 0.33 to 0.75, outer to 1.10. Every
+		   corner is within 4.24 m of the centre (the farthest, 1.10 x 1.112, is 3.91 m). */
+		area JVPBell47BoardFrontLeft
+		{
+			xywh = 0.5400 0.9295 0.4200 0.4650,
+		}
+		area JVPBell47BoardFrontRight
+		{
+			xywh = -0.5400 0.9295 0.4200 0.4650,
+		}
+		area JVPBell47BoardIn2Left
+		{
+			xywh = 0.5400 0.4645 0.4200 0.4650,
+		}
+		area JVPBell47BoardIn2Right
+		{
+			xywh = -0.5400 0.4645 0.4200 0.4650,
+		}
+		area JVPBell47BoardIn3Left
+		{
+			xywh = 0.5400 0.0000 0.4200 0.4640,
+		}
+		area JVPBell47BoardIn3Right
+		{
+			xywh = -0.5400 0.0000 0.4200 0.4640,
+		}
+		area JVPBell47BoardIn4Left
+		{
+			xywh = 0.5400 -0.4645 0.4200 0.4650,
+		}
+		area JVPBell47BoardIn4Right
+		{
+			xywh = -0.5400 -0.4645 0.4200 0.4650,
+		}
+		area JVPBell47BoardIn5Left
+		{
+			xywh = 0.5400 -0.9295 0.4200 0.4650,
+		}
+		area JVPBell47BoardIn5Right
+		{
+			xywh = -0.5400 -0.9295 0.4200 0.4650,
+		}
+		area JVPBell47BoardOut1Left
+		{
+			xywh = 0.9250 0.7415 0.3500 0.7410,
+		}
+		area JVPBell47BoardOut1Right
+		{
+			xywh = -0.9250 0.7415 0.3500 0.7410,
+		}
+		area JVPBell47BoardOut2Left
+		{
+			xywh = 0.9250 0.0000 0.3500 0.7420,
+		}
+		area JVPBell47BoardOut2Right
+		{
+			xywh = -0.9250 0.0000 0.3500 0.7420,
+		}
+		area JVPBell47BoardOut3Left
+		{
+			xywh = 0.9250 -0.7415 0.3500 0.7410,
+		}
+		area JVPBell47BoardOut3Right
+		{
+			xywh = -0.9250 -0.7415 0.3500 0.7410,
+		}
+		/* the fuel fillers: the saddle tanks either side of the mast; the left one is used */
+		area GasTank
+		{
+			xywh = 0.5400 -0.1000 0.3000 0.2500,
+		}
+
+		template = Seat/part/SeatFrontLeft,
+		template = Seat/part/SeatFrontRight,
+		template = Seat/part/SeatMiddleLeft,
+		template = GloveBox,
+		template = GasTank,
+		template = Battery,
+		template = Engine,
+		template = Muffler,
+		template = EngineDoor,
+		part EngineDoor
+		{
+			anim Open
+			{
+				sound = LockerMetalOpen,
+			}
+			anim Close
+			{
+				sound = LockerMetalClose,
+			}
+		}
+		template = Windshield/part/Windshield,
+		template = Window/part/WindowFrontLeft,
+		template = Window/part/WindowFrontRight,
+		template = Door/part/DoorFrontLeft,
+		template = Door/part/DoorFrontRight,
+		template = Radio,
+		template = Headlight,
+
+		part GasTank
+		{
+			lua
+			{
+				create = JVPBell47Parts.Create.GasTank,
+				update = JVPBell47Parts.Update.GasTank,
+				checkEngine = Vehicles.CheckEngine.GasTank,
+			}
+		}
+		part Engine
+		{
+			lua
+			{
+				create = JVPBell47Parts.Create.Engine,
+				update = Vehicles.Update.Engine,
+				checkEngine = Vehicles.CheckEngine.Engine,
+			}
+		}
+		part DoorFrontLeft
+		{
+			area = JVPBell47BoardFrontLeft,
+			anim Open
+			{
+				sound = LockerMetalOpen,
+			}
+			anim Close
+			{
+				sound = LockerMetalClose,
+			}
+			lua
+			{
+				create = Vehicles.Create.Door,
+				init = Vehicles.Init.Door,
+				use = JVPBell47Parts.Use.Board,
+			}
+			anim Lock
+			{
+				sound = MetalDoorLock,
+			}
+			anim Unlock
+			{
+				sound = MetalDoorLock,
+			}
+			anim IsLocked
+			{
+				sound = MetalDoorLocked,
+			}
+		}
+		part DoorFrontRight
+		{
+			area = JVPBell47BoardFrontRight,
+			anim Open
+			{
+				sound = LockerMetalOpen,
+			}
+			anim Close
+			{
+				sound = LockerMetalClose,
+			}
+			lua
+			{
+				create = Vehicles.Create.Door,
+				init = Vehicles.Init.Door,
+				use = JVPBell47Parts.Use.Board,
+			}
+			anim Lock
+			{
+				sound = MetalDoorLock,
+			}
+			anim Unlock
+			{
+				sound = MetalDoorLock,
+			}
+			anim IsLocked
+			{
+				sound = MetalDoorLocked,
+			}
+		}
+		part JVPBell47BoardIn2Left
+		{
+			area = JVPBell47BoardIn2Left,
+			category = nodisplay,
+			lua
+			{
+				use = JVPBell47Parts.Use.Board,
+			}
+		}
+		part JVPBell47BoardIn2Right
+		{
+			area = JVPBell47BoardIn2Right,
+			category = nodisplay,
+			lua
+			{
+				use = JVPBell47Parts.Use.Board,
+			}
+		}
+		part JVPBell47BoardIn3Left
+		{
+			area = JVPBell47BoardIn3Left,
+			category = nodisplay,
+			lua
+			{
+				use = JVPBell47Parts.Use.Board,
+			}
+		}
+		part JVPBell47BoardIn3Right
+		{
+			area = JVPBell47BoardIn3Right,
+			category = nodisplay,
+			lua
+			{
+				use = JVPBell47Parts.Use.Board,
+			}
+		}
+		part JVPBell47BoardIn4Left
+		{
+			area = JVPBell47BoardIn4Left,
+			category = nodisplay,
+			lua
+			{
+				use = JVPBell47Parts.Use.Board,
+			}
+		}
+		part JVPBell47BoardIn4Right
+		{
+			area = JVPBell47BoardIn4Right,
+			category = nodisplay,
+			lua
+			{
+				use = JVPBell47Parts.Use.Board,
+			}
+		}
+		part JVPBell47BoardIn5Left
+		{
+			area = JVPBell47BoardIn5Left,
+			category = nodisplay,
+			lua
+			{
+				use = JVPBell47Parts.Use.Board,
+			}
+		}
+		part JVPBell47BoardIn5Right
+		{
+			area = JVPBell47BoardIn5Right,
+			category = nodisplay,
+			lua
+			{
+				use = JVPBell47Parts.Use.Board,
+			}
+		}
+		part JVPBell47BoardOut1Left
+		{
+			area = JVPBell47BoardOut1Left,
+			category = nodisplay,
+			lua
+			{
+				use = JVPBell47Parts.Use.Board,
+			}
+		}
+		part JVPBell47BoardOut1Right
+		{
+			area = JVPBell47BoardOut1Right,
+			category = nodisplay,
+			lua
+			{
+				use = JVPBell47Parts.Use.Board,
+			}
+		}
+		part JVPBell47BoardOut2Left
+		{
+			area = JVPBell47BoardOut2Left,
+			category = nodisplay,
+			lua
+			{
+				use = JVPBell47Parts.Use.Board,
+			}
+		}
+		part JVPBell47BoardOut2Right
+		{
+			area = JVPBell47BoardOut2Right,
+			category = nodisplay,
+			lua
+			{
+				use = JVPBell47Parts.Use.Board,
+			}
+		}
+		part JVPBell47BoardOut3Left
+		{
+			area = JVPBell47BoardOut3Left,
+			category = nodisplay,
+			lua
+			{
+				use = JVPBell47Parts.Use.Board,
+			}
+		}
+		part JVPBell47BoardOut3Right
+		{
+			area = JVPBell47BoardOut3Right,
+			category = nodisplay,
+			lua
+			{
+				use = JVPBell47Parts.Use.Board,
+			}
+		}
+		/* Search light: vanilla headlights moved to the centreline at the Bell's landing light under the
+		   bubble (1.96 m ahead of the body origin) and widened into one pool, as the EC135's. yOffset is a
+		   fraction of HALF the footprint length: JVPBell47.CFG.LIGHT_FORWARD / (CFG.EXTENTS[3] / 2) = 1.96 / 2.5.
+		   Lua (client/JVPBell47/Lights.lua) reshapes the beam for height in game. */
+		part HeadlightLeft
+		{
+			table headlight
+			{
+				xOffset = 0.0,
+				yOffset = 0.7840,
+				distance = 45,
+				intensity = 1.0,
+				dot = 0.35,
+			}
+		}
+		part HeadlightRight
+		{
+			table headlight
+			{
+				xOffset = 0.0,
+				yOffset = 0.7840,
+				distance = 45,
+				intensity = 1.0,
+				dot = 0.35,
+			}
+		}
+
+		/* ============ VISUALS ============
+		   Part models are hidden until something shows them; JVPBell47Parts.Init.Show does it each time the
+		   vehicle loads. The airframe is three meshes, all drawn by the one part. */
+		part JVPBell47_Airframe
+		{
+			category = nodisplay,
+			model body
+			{
+				file = JVPBell47_Body,
+				offset = 0.0000 0.0000 0.0000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			model body2
+			{
+				file = JVPBell47_Body2,
+				offset = 0.0000 0.0000 0.0000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			model body3
+			{
+				file = JVPBell47_Body3,
+				offset = 0.0000 0.0000 0.0000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			lua
+			{
+				init = JVPBell47Parts.Init.Show,
+			}
+		}
+		/* The left-bench gear (model JVPBell47_Gear above), shown on load like the airframe. */
+		part JVPBell47_Gear
+		{
+			category = nodisplay,
+			model gear
+			{
+				file = JVPBell47_Gear,
+				offset = 0.0000 0.0000 0.0000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			lua
+			{
+				init = JVPBell47Parts.Init.Show,
+			}
+		}
+		/* The spinning meshes are centred on their own axis and `offset` puts that axis back on the airframe:
+		   the main rotor's mast is the mesh origin, the tail rotor's hub sits on the RIGHT of the tail (script x
+		   negative). Lua turns them on a private copy of this part (client/JVPBell47/Rotor.lua). Keep the
+		   offsets equal to JVPBell47.CFG.MAIN_PIVOT and TAIL_PIVOT. */
+		part JVPBell47_Rotor
+		{
+			category = nodisplay,
+			model blades
+			{
+				file = JVPBell47_Blades,
+				offset = 0.0000 0.0000 0.0000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			model hub
+			{
+				file = JVPBell47_Hub,
+				offset = 0.0000 0.0000 0.0000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			model swashring
+			{
+				file = JVPBell47_SwashRing,
+				offset = 0.0000 0.0000 0.0000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			model tail
+			{
+				file = JVPBell47_Tail,
+				offset = -0.0234 0.5801 -2.8759,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+			lua
+			{
+				init = JVPBell47Parts.Init.Show,
+			}
+		}
+		/* The carried Tenere, drawn as fixed parts of the Bell on the right bench (2026-12-04): jvp_bell47_bike.txt,
+		   shown by client/JVPBell47/BikeDisplay.lua. */
+		template = JVPBell47BikeDisplay,
+		/* The cargo benches over the skids: 350 (2026-12-03, user; first build had the EC135's 500). */
+		part JVPBell47Storage
+		{
+			area = TruckBed,
+			category = bodywork,
+			container
+			{
+				capacity = 350,
+				test = Vehicles.ContainerAccess.TruckBed,
+			}
+			table install
+			{
+				time = 10,
+			}
+			table uninstall
+			{
+				time = 10,
+			}
+		}
+		part GloveBox
+		{
+			container
+			{
+				capacity = 8,
+			}
+		}
+		part Heater
+		{
+			category = engine,
+			lua
+			{
+				update = Vehicles.Update.Heater,
+			}
+		}
+		part PassengerCompartment
+		{
+			category = nodisplay,
+			lua
+			{
+				update = Vehicles.Update.PassengerCompartment,
+			}
+		}
+	}
+}

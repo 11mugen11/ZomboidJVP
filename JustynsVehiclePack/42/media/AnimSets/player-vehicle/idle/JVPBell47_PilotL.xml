@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+    <m_Name>JVPBell47_PilotL</m_Name>
+    <m_AnimName>JVPBell47_PilotL</m_AnimName>
+    <m_BlendTime>0.01</m_BlendTime>
+    <m_SpeedScale>1.0</m_SpeedScale>
+    <m_Looped>true</m_Looped>
+    <m_maxTorsoTwist>0.0</m_maxTorsoTwist>
+    <m_Conditions x_name="c8d7f3c0-37ee-45bc-93b3-5533e3f6bb6d">
+        <m_Name>JVPBell47Pose</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_Value>L</m_Value>
+    </m_Conditions>
+</animNode>

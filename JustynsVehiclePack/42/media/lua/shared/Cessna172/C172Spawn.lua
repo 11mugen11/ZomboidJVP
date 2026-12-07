@@ -57,59 +57,23 @@
     NO DEBUG SPAWN KEY, deliberately - the MiG's was removed at Jay's explicit request and the
     same reasoning applies. The debug vehicle spawner already exists for testing.
 ]]
-local C172_ID = "Base.Cessna172"
+
+-- 2026-11-26: world spawns are OFF unless the sandbox option JVP.WorldVehicleSpawns is ticked, and the
+-- zone table is now written only by JVPWorldSpawns.lua. This file just registers the aircraft's zones.
+-- The old pruning pass is covered there too: with the option on, Base.Cessna172 is cleared from every
+-- zone before these weights are written; with it off, it is cleared from every zone.
+require "JVPWorldSpawns"
 
 -- Zones this aircraft belongs in, and its weight against that zone's own vehicles.
-local ZONES = {
+JVPWorldSpawns.register("Base.Cessna172", {
     -- Aviation. The map defines these around the airfield, and they are where the aircraft
     -- is genuinely meant to be found.
-    { zone = "airportservice",  chance = 3 },
+    airportservice = 3,
     -- Heavy and industrial. A works aircraft, or one that was being moved or stored.
-    { zone = "mccoy",           chance = 2 },   -- logging company yard
-    { zone = "massgenfac",      chance = 2 },   -- factory
-    { zone = "knoxdisti",       chance = 2 },   -- industrial plant
-    { zone = "ranger",          chance = 2 },   -- park service - a spotter aircraft
+    mccoy          = 2,   -- logging company yard
+    massgenfac     = 2,   -- factory
+    knoxdisti      = 2,   -- industrial plant
+    ranger         = 2,   -- park service - a spotter aircraft
     -- Derelict. The wreck you were not expecting.
-    { zone = "junkyard",        chance = 2 },
-}
-
--- Zones an earlier version of this mod wrote into, which it should never have. Removing our
--- own key is safe; nothing else in these tables is read or touched.
-local PRUNE = { "parkingstall", "good", "professional", "airportshuttle" }
-
-local function addAircraftSpawns()
-    if not VehicleZoneDistribution then return end
-
-    local pruned = 0
-    for _, name in ipairs(PRUNE) do
-        local zone = VehicleZoneDistribution[name]
-        if zone and zone.vehicles and zone.vehicles[C172_ID] then
-            zone.vehicles[C172_ID] = nil
-            pruned = pruned + 1
-        end
-    end
-
-    local added, missing = 0, 0
-    for _, entry in ipairs(ZONES) do
-        local zone = VehicleZoneDistribution[entry.zone]
-        if zone and zone.vehicles then
-            if not zone.vehicles[C172_ID] then
-                zone.vehicles[C172_ID] = { index = -1, spawnChance = entry.chance }
-                added = added + 1
-            end
-        else
-            missing = missing + 1
-        end
-    end
-
-    if added > 0 or pruned > 0 then
-        print(("[Cessna172][SPAWN] registered in %d aviation/industrial zones%s%s")
-            :format(added,
-                    pruned > 0 and (", removed %d stale car-park entries"):format(pruned) or "",
-                    missing > 0 and (", %d zones absent in this install"):format(missing) or ""))
-    end
-end
-
-Events.OnGameBoot.Add(addAircraftSpawns)
-Events.OnGameStart.Add(addAircraftSpawns)
-if Events.OnServerStarted then Events.OnServerStarted.Add(addAircraftSpawns) end
+    junkyard       = 2,
+})

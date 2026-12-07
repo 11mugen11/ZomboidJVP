@@ -1,0 +1,528 @@
+/*
+    JVP Bell 47G - the Tenere drawn on the RIGHT cargo bench (2026-12-04)
+
+    User: "the tenere moves way too much when on the rack and flying - i need the tenere to be 100% static like it is
+    when mounted on the cessna". So, as on the Cessna, the bike you see while it rides is part of the aircraft's own
+    model and cannot move against it: the real bike is carried in the invisible aircraft profile
+    (Base.JVP_TenereAircraft; shared/JVPBell47Carrier.lua hidden = true) and these parts draw the Tenere's own meshes
+    on the bench. Unlike the Cessna's baked copy, the bike keeps its paint: every part has one model per paint
+    (p0..p4, the order of the Tenere's skins: 0 Tech Titanium, 1 Tenere Blue, 2 Forest Green, 3 Red, 4 Dark Grey) and
+    client/JVPBell47/BikeDisplay.lua shows the set matching the carried bike's skin, none while the bench is empty.
+
+    Shader vehiclewheel: a vehicle shader would sample the BELL's skin, so a plain textured one is used (static
+    meshes, so the missing bone palette does not matter; the lit-only-by-scene look of the Bell's wheels). The
+    Tenere's glass piece (JVP_TenereBodyDetail22, its own vehicle-only glass shader) is left out - it is see-through.
+
+    Placement, from the engine's part transform (BaseVehicle.updateTransform, 42.21): a Bell part model is drawn at
+    2.5 x (offset with x negated + scale x mesh); the Tenere draws its body at (0, -0.2, 0) + 0.8 x mesh (model scale
+    0.8, body offset -0.25 x 0.8) and its wheels at (0, -0.2, 0) + 0.8 x wheel offset (suspension at rest), all
+    relative to its origin. Its origin goes on the right bench centre line (script x -0.94 m, z -0.02 m) at y 0.2687 m:
+    the bench top is 0.085 m, the front tyre bottom is 0.171 m and the rear 0.196 m under the origin, so both tyres
+    sit within 1.3 cm of the slats. Hence scale 0.32 (= 0.8 / 2.5) and offsets / 2.5. Generated (keep the numbers in
+    step): body frame -0.376 0.027479 -0.008, front wheel -0.376 0.139234 0.237381, rear wheel -0.376 0.129086
+    -0.248682. Move a whole bike: change all three by the same amount (model units = m / 2.5).
+*/
+module Base
+{
+	model JVPBell47Bike_JVP_TenereBody_0 { mesh = vehicles/tenere/JVP_TenereBody, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail01_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail01, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail02_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail02, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail03_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail03, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail04_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail04, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail05_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail05, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail06_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail06, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail07_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail07, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail08_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail08, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail09_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail09, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail10_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail10, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail11_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail11, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail12_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail12, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail13_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail13, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail14_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail14, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail15_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail15, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail16_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail16, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail17_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail17, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail18_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail18, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail19_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail19, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail20_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail20, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail21_0 { mesh = vehicles/tenere/JVP_TenereBodyDetail21, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereSeat_0 { mesh = vehicles/tenere/JVP_TenereSeat, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenerePassengerSeat_0 { mesh = vehicles/tenere/JVP_TenerePassengerSeat, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereCargoDuffel_0 { mesh = vehicles/tenere/JVP_TenereCargoDuffel, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereSideCases_0 { mesh = vehicles/tenere/JVP_TenereSideCases, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereFrontSuspension_0 { mesh = vehicles/tenere/JVP_TenereFrontSuspension, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereFrontSuspensionDetail01_0 { mesh = vehicles/tenere/JVP_TenereFrontSuspensionDetail01, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearSuspension_0 { mesh = vehicles/tenere/JVP_TenereRearSuspension, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearSuspensionDetail01_0 { mesh = vehicles/tenere/JVP_TenereRearSuspensionDetail01, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearSuspensionDetail02_0 { mesh = vehicles/tenere/JVP_TenereRearSuspensionDetail02, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereFrontWheel_0 { mesh = vehicles/tenere/JVP_TenereFrontWheel|JVP_TenereFrontWheel, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearWheel_0 { mesh = vehicles/tenere/JVP_TenereRearWheel|JVP_TenereRearWheel, texture = Vehicles/JVP_Tenere, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBody_1 { mesh = vehicles/tenere/JVP_TenereBody, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail01_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail01, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail02_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail02, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail03_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail03, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail04_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail04, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail05_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail05, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail06_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail06, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail07_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail07, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail08_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail08, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail09_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail09, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail10_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail10, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail11_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail11, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail12_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail12, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail13_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail13, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail14_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail14, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail15_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail15, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail16_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail16, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail17_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail17, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail18_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail18, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail19_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail19, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail20_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail20, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail21_1 { mesh = vehicles/tenere/JVP_TenereBodyDetail21, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereSeat_1 { mesh = vehicles/tenere/JVP_TenereSeat, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenerePassengerSeat_1 { mesh = vehicles/tenere/JVP_TenerePassengerSeat, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereCargoDuffel_1 { mesh = vehicles/tenere/JVP_TenereCargoDuffel, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereSideCases_1 { mesh = vehicles/tenere/JVP_TenereSideCases, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereFrontSuspension_1 { mesh = vehicles/tenere/JVP_TenereFrontSuspension, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereFrontSuspensionDetail01_1 { mesh = vehicles/tenere/JVP_TenereFrontSuspensionDetail01, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearSuspension_1 { mesh = vehicles/tenere/JVP_TenereRearSuspension, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearSuspensionDetail01_1 { mesh = vehicles/tenere/JVP_TenereRearSuspensionDetail01, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearSuspensionDetail02_1 { mesh = vehicles/tenere/JVP_TenereRearSuspensionDetail02, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereFrontWheel_1 { mesh = vehicles/tenere/JVP_TenereFrontWheel|JVP_TenereFrontWheel, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearWheel_1 { mesh = vehicles/tenere/JVP_TenereRearWheel|JVP_TenereRearWheel, texture = Vehicles/JVP_Tenere_Blue, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBody_2 { mesh = vehicles/tenere/JVP_TenereBody, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail01_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail01, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail02_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail02, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail03_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail03, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail04_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail04, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail05_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail05, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail06_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail06, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail07_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail07, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail08_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail08, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail09_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail09, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail10_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail10, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail11_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail11, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail12_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail12, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail13_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail13, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail14_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail14, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail15_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail15, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail16_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail16, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail17_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail17, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail18_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail18, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail19_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail19, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail20_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail20, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail21_2 { mesh = vehicles/tenere/JVP_TenereBodyDetail21, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereSeat_2 { mesh = vehicles/tenere/JVP_TenereSeat, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenerePassengerSeat_2 { mesh = vehicles/tenere/JVP_TenerePassengerSeat, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereCargoDuffel_2 { mesh = vehicles/tenere/JVP_TenereCargoDuffel, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereSideCases_2 { mesh = vehicles/tenere/JVP_TenereSideCases, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereFrontSuspension_2 { mesh = vehicles/tenere/JVP_TenereFrontSuspension, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereFrontSuspensionDetail01_2 { mesh = vehicles/tenere/JVP_TenereFrontSuspensionDetail01, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearSuspension_2 { mesh = vehicles/tenere/JVP_TenereRearSuspension, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearSuspensionDetail01_2 { mesh = vehicles/tenere/JVP_TenereRearSuspensionDetail01, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearSuspensionDetail02_2 { mesh = vehicles/tenere/JVP_TenereRearSuspensionDetail02, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereFrontWheel_2 { mesh = vehicles/tenere/JVP_TenereFrontWheel|JVP_TenereFrontWheel, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearWheel_2 { mesh = vehicles/tenere/JVP_TenereRearWheel|JVP_TenereRearWheel, texture = Vehicles/JVP_Tenere_Green, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBody_3 { mesh = vehicles/tenere/JVP_TenereBody, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail01_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail01, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail02_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail02, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail03_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail03, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail04_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail04, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail05_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail05, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail06_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail06, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail07_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail07, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail08_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail08, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail09_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail09, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail10_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail10, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail11_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail11, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail12_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail12, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail13_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail13, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail14_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail14, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail15_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail15, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail16_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail16, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail17_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail17, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail18_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail18, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail19_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail19, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail20_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail20, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail21_3 { mesh = vehicles/tenere/JVP_TenereBodyDetail21, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereSeat_3 { mesh = vehicles/tenere/JVP_TenereSeat, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenerePassengerSeat_3 { mesh = vehicles/tenere/JVP_TenerePassengerSeat, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereCargoDuffel_3 { mesh = vehicles/tenere/JVP_TenereCargoDuffel, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereSideCases_3 { mesh = vehicles/tenere/JVP_TenereSideCases, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereFrontSuspension_3 { mesh = vehicles/tenere/JVP_TenereFrontSuspension, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereFrontSuspensionDetail01_3 { mesh = vehicles/tenere/JVP_TenereFrontSuspensionDetail01, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearSuspension_3 { mesh = vehicles/tenere/JVP_TenereRearSuspension, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearSuspensionDetail01_3 { mesh = vehicles/tenere/JVP_TenereRearSuspensionDetail01, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearSuspensionDetail02_3 { mesh = vehicles/tenere/JVP_TenereRearSuspensionDetail02, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereFrontWheel_3 { mesh = vehicles/tenere/JVP_TenereFrontWheel|JVP_TenereFrontWheel, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearWheel_3 { mesh = vehicles/tenere/JVP_TenereRearWheel|JVP_TenereRearWheel, texture = Vehicles/JVP_Tenere_Red, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBody_4 { mesh = vehicles/tenere/JVP_TenereBody, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail01_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail01, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail02_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail02, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail03_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail03, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail04_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail04, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail05_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail05, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail06_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail06, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail07_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail07, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail08_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail08, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail09_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail09, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail10_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail10, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail11_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail11, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail12_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail12, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail13_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail13, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail14_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail14, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail15_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail15, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail16_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail16, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail17_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail17, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail18_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail18, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail19_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail19, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail20_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail20, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereBodyDetail21_4 { mesh = vehicles/tenere/JVP_TenereBodyDetail21, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereSeat_4 { mesh = vehicles/tenere/JVP_TenereSeat, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenerePassengerSeat_4 { mesh = vehicles/tenere/JVP_TenerePassengerSeat, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereCargoDuffel_4 { mesh = vehicles/tenere/JVP_TenereCargoDuffel, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereSideCases_4 { mesh = vehicles/tenere/JVP_TenereSideCases, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereFrontSuspension_4 { mesh = vehicles/tenere/JVP_TenereFrontSuspension, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereFrontSuspensionDetail01_4 { mesh = vehicles/tenere/JVP_TenereFrontSuspensionDetail01, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearSuspension_4 { mesh = vehicles/tenere/JVP_TenereRearSuspension, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearSuspensionDetail01_4 { mesh = vehicles/tenere/JVP_TenereRearSuspensionDetail01, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearSuspensionDetail02_4 { mesh = vehicles/tenere/JVP_TenereRearSuspensionDetail02, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereFrontWheel_4 { mesh = vehicles/tenere/JVP_TenereFrontWheel|JVP_TenereFrontWheel, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+	model JVPBell47Bike_JVP_TenereRearWheel_4 { mesh = vehicles/tenere/JVP_TenereRearWheel|JVP_TenereRearWheel, texture = Vehicles/JVP_Tenere_Grey, shader = vehiclewheel, invertX = FALSE, scale = 1.0, }
+
+	/* The parts, pulled into the Bell by `template = JVPBell47BikeDisplay` (jvp_bell47_vehicle.txt). All models start
+	   hidden; BikeDisplay.lua shows one paint set while a Tenere is carried. */
+	template vehicle JVPBell47BikeDisplay
+	{
+		part JVPBell47Bike01
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBody_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBody_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBody_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBody_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBody_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike02
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail01_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail01_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail01_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail01_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail01_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike03
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail02_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail02_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail02_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail02_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail02_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike04
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail03_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail03_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail03_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail03_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail03_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike05
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail04_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail04_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail04_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail04_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail04_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike06
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail05_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail05_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail05_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail05_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail05_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike07
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail06_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail06_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail06_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail06_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail06_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike08
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail07_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail07_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail07_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail07_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail07_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike09
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail08_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail08_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail08_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail08_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail08_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike10
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail09_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail09_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail09_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail09_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail09_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike11
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail10_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail10_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail10_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail10_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail10_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike12
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail11_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail11_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail11_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail11_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail11_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike13
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail12_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail12_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail12_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail12_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail12_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike14
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail13_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail13_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail13_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail13_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail13_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike15
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail14_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail14_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail14_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail14_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail14_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike16
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail15_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail15_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail15_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail15_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail15_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike17
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail16_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail16_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail16_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail16_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail16_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike18
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail17_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail17_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail17_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail17_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail17_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike19
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail18_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail18_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail18_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail18_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail18_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike20
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail19_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail19_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail19_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail19_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail19_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike21
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail20_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail20_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail20_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail20_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail20_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike22
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereBodyDetail21_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereBodyDetail21_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereBodyDetail21_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereBodyDetail21_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereBodyDetail21_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike23
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereSeat_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereSeat_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereSeat_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereSeat_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereSeat_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike24
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenerePassengerSeat_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenerePassengerSeat_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenerePassengerSeat_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenerePassengerSeat_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenerePassengerSeat_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike25
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereCargoDuffel_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereCargoDuffel_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereCargoDuffel_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereCargoDuffel_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereCargoDuffel_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike26
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereSideCases_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereSideCases_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereSideCases_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereSideCases_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereSideCases_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike27
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereFrontSuspension_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereFrontSuspension_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereFrontSuspension_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereFrontSuspension_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereFrontSuspension_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike28
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereFrontSuspensionDetail01_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereFrontSuspensionDetail01_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereFrontSuspensionDetail01_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereFrontSuspensionDetail01_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereFrontSuspensionDetail01_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike29
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereRearSuspension_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereRearSuspension_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereRearSuspension_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereRearSuspension_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereRearSuspension_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike30
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereRearSuspensionDetail01_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereRearSuspensionDetail01_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereRearSuspensionDetail01_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereRearSuspensionDetail01_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereRearSuspensionDetail01_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike31
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereRearSuspensionDetail02_0, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereRearSuspensionDetail02_1, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereRearSuspensionDetail02_2, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereRearSuspensionDetail02_3, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereRearSuspensionDetail02_4, offset = -0.376000 0.027479 -0.008000, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike32
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereFrontWheel_0, offset = -0.376000 0.139234 0.237381, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereFrontWheel_1, offset = -0.376000 0.139234 0.237381, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereFrontWheel_2, offset = -0.376000 0.139234 0.237381, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereFrontWheel_3, offset = -0.376000 0.139234 0.237381, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereFrontWheel_4, offset = -0.376000 0.139234 0.237381, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+		part JVPBell47Bike33
+		{
+			category = nodisplay,
+			setAllModelsVisible = false,
+			model p0 { file = JVPBell47Bike_JVP_TenereRearWheel_0, offset = -0.376000 0.129086 -0.248682, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p1 { file = JVPBell47Bike_JVP_TenereRearWheel_1, offset = -0.376000 0.129086 -0.248682, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p2 { file = JVPBell47Bike_JVP_TenereRearWheel_2, offset = -0.376000 0.129086 -0.248682, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p3 { file = JVPBell47Bike_JVP_TenereRearWheel_3, offset = -0.376000 0.129086 -0.248682, rotate = 0.0 0.0 0.0, scale = 0.32, }
+			model p4 { file = JVPBell47Bike_JVP_TenereRearWheel_4, offset = -0.376000 0.129086 -0.248682, rotate = 0.0 0.0 0.0, scale = 0.32, }
+		}
+	}
+}

@@ -1,0 +1,63 @@
+EC135 air ambulance - added 2026-12-03 (dev note, not shipped)
+
+Vehicle: Base.JVPEC135Helicopter ("EC135 Air Ambulance"). Spawn it from the admin / debug vehicle
+spawner. It is NOT in any world spawn zone and is not registered with JVPWorldSpawns.lua.
+
+SOURCE
+  The EC135 of the Heli Pack (Workshop 3822141121, mod id UH60BlackHawk, v0.5.2). Every file the
+  EC135 needs was copied with "EC135" -> "JVPEC135" (and "ec135" -> "jvpec135") in names and text,
+  so the original mod is not required and both can be enabled together without clashing:
+    common/media/models_X/vehicles/JVPEC135_Airframe.x, JVPEC135_Rotor.x
+    common/media/textures/Vehicles/JVPEC135_*.png
+    42/media/scripts/vehicles/jvp_ec135_vehicle.txt, scripts/sounds/jvpec135_sounds.txt
+    42/media/shaders/JVPEC135_vehicle.*, sound/JVPEC135/*.wav, ui/vehicles/mechanic overlay/jvpec135_*.png
+    42/media/AnimSets/player-vehicle/{idle,exit}/JVPEC135_Pilot*.xml, anims_X/Bob/JVPEC135_Pilot*.x
+    42/media/lua/{client,server,shared}/JVPEC135/*.lua
+    sandbox option JVPEC135.EngineAutoOff, IG_UI / Sandbox translations
+  Left out: the other four helicopters, WorldSpawns.lua / SpawnRules*.lua and their sandbox
+  options (no natural spawns), the debug menu / debug server files, the police and original
+  ambulance skins, and the shared right-click menu helper.
+  Config.lua: MOD_ID = "JustynsVehiclePack" (the runtime logs the folder it loaded from), HUD
+  title "EC135 AIR AMBULANCE".
+
+SEATING FIX (players clipping into the floor)
+  The two cockpit seats share one "inside" root at ground level under the body origin; each
+  seat's pose clip (JVPEC135_PilotL / _PilotR, chosen by the character variable JVPEC135Pose)
+  carries the body from there up onto its cushion. In the original mod those clips never load:
+  Zomboid\Logs\*_DebugLog.txt shows "AnimationAssetManager.loadCallback > Failed to load asset:
+  bob/ec135_pilotl" (and every other heli clip). With no clip the game plays its own seated pose
+  at the ground root, i.e. in the floor.
+  Cause: the clips are text .x files with LF line endings. Every LF text .x clip in the installed
+  Workshop mods fails the same way (all 20 Heli Pack clips, all 96 of another bow mod), every CRLF
+  or binary one loads - and JVP's own Cessna clips were converted LF -> CRLF in v1.0.24. The JVP
+  copies are byte-identical to the originals apart from the rename and CRLF line endings.
+  Also: PilotView.lua re-applies JVPEC135Pose when it has been cleared (the Cessna's v1.0.37
+  fix), and jvp_seat_alignment.lua clears leftover motorbike / Cessna pose variables in the EC135.
+  Not yet checked in game: confirm the DebugLog has no "Failed to load asset ... jvpec135" line and
+  that both pilots sit on their seats in the iso view and in the 3D camera, parked and in flight.
+
+LIVERY
+  One skin: JVPEC135_Skin.png, yellow with a broad blue sweep rising aft across the cabin and a blue
+  Fenestron / fin with yellow stripes (yellow cap). Painted by tools/ec135livery/Livery.cs from the
+  original air ambulance skin: it rasterises the body mesh in UV space so every texel knows its 3D
+  spot, recolours only yellow paint texels by position (shading kept), and clears the old
+  "AIR AMBULANCE" lettering and heartbeat line. Glass alpha (128) is untouched (the shader's glass).
+  Previews: tools/ec135livery/preview_side.png, preview_iso.png.
+  v2 (same day, after the first in-game look - "window edges too pixelated, want a clean black
+  consistent outline"): window frames are now drawn from the geometry - every paint texel within
+  0.022 units (~5 cm) of a glass triangle is black, the source's smeared frame texels within 0.065
+  are repainted (except the dark radome ahead of z 1.05), and band / stripe / frame edges are
+  anti-aliased (coverage of each texel's own footprint). The old "135" on the fin cap is cleared too.
+  TEXTURE SIZE: the game shrinks every vehicle skin to Options > Display > vehicle texture size
+  (options.ini maxVehicleTextureSize; Core.getMaxTextureSizeFromOption 1 = 256, 2 = 512,
+  3 = 1024, 4 = 2048 px). This skin is 4096 x 2048; at 512 (the user's setting on 2026-12-03)
+  every drawn texel is 8 x 8 of the file, which is what made the first version look stair-stepped.
+  preview_side_at_512.png / preview_side_at_2048.png show both.
+  v3 (same day, "the interior seems like it got messed up"): v2's frame clean-up had turned the
+  black dash behind the windscreen yellow and the band ran through the cabin. Only OUTSIDE triangles
+  are painted now: the airframe + glass are voxelised (0.02) and a triangle counts as outside when
+  rays from just off one of its faces reach open space; groove / seam strips that can't be tested
+  follow their neighbours. The interior keeps the original texels (preview_cockpit.png).
+
+STORAGE
+  EC135Storage capacity 100 -> 500 (the glove box stays 8).

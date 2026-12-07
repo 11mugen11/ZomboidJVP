@@ -1,0 +1,333 @@
+module Base
+{
+	model JVPDefenderFrontBumper0
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|defender_bumper_front0,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+
+	model JVPDefenderFrontBullbarA
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|defender_bullbar_frontA,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+
+	model JVPDefenderRearBumper110
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|defender_110_bumper_rear0,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+
+    model JVPDefenderRearBumper130
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|defender_130_bumperettes,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+
+    model JVPDefenderRearBumperWolf
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|wolf_bumperettes,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+
+	template vehicle JVPDEF89BumpersFront
+		{
+		part DAMNBumperFront
+        	{
+
+			model FrontBumper0
+				{
+                		file = JVPDefenderFrontBumper0,
+				}
+
+			model FrontBullbarA
+				{
+                		file = JVPDefenderFrontBullbarA,
+				}
+
+				area = Engine,
+				category = bodywork,
+				specificItem = false,
+				itemType = Base.JVPDefenderBumperFront0;Base.JVPDefenderBullbarFrontA,
+				mechanicRequireKey = false,
+                durability = 5,
+
+				table install
+				{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Wrench,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 450,
+                	skills = Mechanics:3,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = JVPDEF89.InstallComplete.BumperFront,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Wrench,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 500,
+					skills = Mechanics:3,
+					recipes = Intermediate Mechanics,
+                	test = Vehicles.UninstallTest.Default,
+					complete = JVPDEF89.UninstallComplete.BumperFront,
+            		}
+
+            		lua
+            		{
+					create = JVPDEF89.Create.BumperFront,
+					init = JVPDEF89.Init.BumperFront,
+					}
+		}
+	}
+
+	template vehicle JVPDEF89BumpersRear110
+	{
+		part DAMNBumperRear
+        	{
+
+			model RearBumper110
+				{
+                		file = JVPDefenderRearBumper110,
+				}
+
+                model RearBumperWolf
+				{
+                		file = JVPDefenderRearBumperWolf,
+				}
+
+				area = TruckBed,
+				category = bodywork,
+				specificItem = false,
+				itemType = Base.JVPDefenderBumperRear0;Base.JVPDefenderWolfBumperettes0,
+				mechanicRequireKey = false,
+                durability = 5,
+
+				table install
+				{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Wrench,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 450,
+                	skills = Mechanics:3,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = JVPDEF89.InstallComplete.BumperRear110,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Wrench,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 500,
+					skills = Mechanics:3,
+					recipes = Intermediate Mechanics,
+                	test = Vehicles.UninstallTest.Default,
+					complete = JVPDEF89.UninstallComplete.BumperRear110,
+            		}
+
+            		lua
+            		{
+					create = JVPDEF89.Create.BumperRear110,
+					init = JVPDEF89.Init.BumperRear110,
+					}
+		}
+	}
+
+    template vehicle JVPDEF89BumpersRear130
+	{
+		part DAMNBumperRear
+        	{
+
+			model RearBumper130
+				{
+                		file = JVPDefenderRearBumper130,
+				}
+
+				area = TruckBed,
+				category = bodywork,
+				specificItem = false,
+				itemType = Base.JVPDefender130Bumperettes0,
+				mechanicRequireKey = false,
+                durability = 5,
+
+				table install
+				{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Wrench,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 450,
+                	skills = Mechanics:3,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = JVPDEF89.InstallComplete.BumperRear130,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Wrench,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 500,
+					skills = Mechanics:3,
+					recipes = Intermediate Mechanics,
+                	test = Vehicles.UninstallTest.Default,
+					complete = JVPDEF89.UninstallComplete.BumperRear130,
+            		}
+
+            		lua
+            		{
+					create = JVPDEF89.Create.BumperRear130,
+					init = JVPDEF89.Init.BumperRear130,
+					}
+		}
+	}
+
+    template vehicle JVPDEF89BumpersRear90
+		{
+            template! = JVPDEF89BumpersRear110,
+
+		part DAMNBumperRear
+        	{
+
+			model RearBumper110
+				{
+                		file = JVPDefenderRearBumper110,
+                        offset = 0 0 0.7021,
+				}
+
+            model RearBumperWolf
+				{
+                		file = JVPDefenderRearBumperWolf,
+                        offset = 0 0 0.7021,
+				}
+		}
+    }
+
+    template vehicle JVPDEF89BumpersRearW
+	{
+		part DAMNBumperRear
+        	{
+
+			model RearBumper110
+				{
+                		file = JVPDefenderRearBumper110,
+				}
+
+            model RearBumperWolf
+				{
+                		file = JVPDefenderRearBumperWolf,
+				}
+
+				area = TruckBed,
+				category = bodywork,
+				specificItem = false,
+				itemType = Base.JVPDefenderBumperRear0;Base.JVPDefenderWolfBumperettes0,
+				mechanicRequireKey = false,
+                durability = 5,
+
+				table install
+				{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Wrench,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 450,
+                	skills = Mechanics:3,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = JVPDEF89.InstallComplete.BumperRearW,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Wrench,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 500,
+					skills = Mechanics:3,
+					recipes = Intermediate Mechanics,
+                	test = Vehicles.UninstallTest.Default,
+					complete = JVPDEF89.UninstallComplete.BumperRearWW,
+            		}
+
+            		lua
+            		{
+					create = JVPDEF89.Create.BumperRearW,
+					init = JVPDEF89.Init.BumperRearW,
+					}
+		}
+	}
+}

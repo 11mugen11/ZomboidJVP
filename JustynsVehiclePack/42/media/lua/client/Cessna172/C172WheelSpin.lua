@@ -9,6 +9,12 @@ local parts = {
     { id = "C172WheelStarboard", cy = -1.35 * D, cz = .12 * D, radius = .58 * D },
     { id = "C172WheelTail", cy = -.55 * D, cz = -5.05 * D, radius = .20 * D },
 }
+-- The amphibious floatplane rolls its own three assemblies: the dual main pair under each float and
+-- the two bow wheels (same part ids, C172Variants.floats).
+local function specsFor(v)
+    local float = C172Variants.floatSpec(v)
+    return float and float.wheels or parts
+end
 local records, lastMs = {}, nil
 W.records = records
 local function install(v)
@@ -18,14 +24,15 @@ local function install(v)
     local owned = VehicleScript.new()
     owned:setModule(v:getScript():getModule())
     owned:InitLoadPP("C172WheelRender")
+    local specs = specsFor(v)
     local definition = "vehicle C172WheelRender {"
-    for _,spec in ipairs(parts) do
+    for _,spec in ipairs(specs) do
         definition = definition .. " part " .. spec.id .. " { category = nodisplay, model rolling { file = "
             .. C172Variants.model(v,spec.id) .. ", offset = 0 0 0, rotate = 0 0 0, } }"
     end
     owned:Load("C172WheelRender", definition .. " }")
     local r = { vehicle = v, script = owned, wheels = {} }
-    for _,spec in ipairs(parts) do
+    for _,spec in ipairs(specs) do
         local part = v:getPartById(spec.id)
         local mine = owned:getPartById(spec.id)
         if part and mine then

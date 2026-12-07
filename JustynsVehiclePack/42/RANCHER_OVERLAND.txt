@@ -1,0 +1,74 @@
+Dash Rancher Overland (Base.JVPRancher), 2026-11-29 - not yet tested in game
+
+A modified vanilla Dash Rancher (Base.OffRoad) in fixed black. Vanilla body mesh, seats, areas, collision
+boxes, glove box and loot table (the vanilla Rancher's); trunk 400 (vanilla 40, set on the trunk item too
+by JVPRancher.Init.TruckBed, condition does not shrink it). New parts are generated meshes drawn
+with the Rancher's own skin.
+
+Files
+  42/media/scripts/vehicles/jvp_rancher_vehicle.txt   vehicle, part models, roof-rack item
+  42/media/lua/shared/JVPRancher.lua                  roof-rack container test, rack/tarp/spare visibility
+  42/media/lua/shared/JVPRancherSpawnList.lua         world spawns (only with JVP.WorldVehicleSpawns on)
+  42/media/lua/server/Vehicles/JVPRancher_Distro.lua  loot = vanilla OffRoad
+  42/media/lua/server/Vehicles/JVPRoverArmour.lua     armour (shared with the Camel Discovery)
+  42/media/lua/client/JVPRancherClient.lua            mechanics overlay = vanilla Rancher's
+  common/media/models_X/vehicles/Vehicles_JVPRancher_{WheelLeft,WheelRight,Spare,RoofRack,RoofTarp}.x
+  common/media/textures/Vehicles/Vehicles_JVPRancher_{Shell,Mask}.png
+  Built by ZomboidJVP/tools/ranchkit (README there). The body mesh is the game's own Vehicles_OffRoad.fbx.
+
+1. Black paint
+   Vehicles_JVPRancher_Shell.png = vanilla vehicle_offroadshell.png upscaled 4x (512 -> 2048, nearest, so
+   every body UV samples the same colour) with the vanilla "Black" paint preset (ISVehicleColor: saturation
+   0-10, value 10-25) computed the way vehicle_multiuv tints, then made opaque. Shader
+   vehicle_norandom_multiuv, so the random paint colour never applies and damage shows black too.
+   Mask: the vanilla Rancher mask has no "no zone" colour (unused texels are transparent black = rgb 0 =
+   the Roof zone), so the pack ships Vehicles_JVPRancher_Mask.png (vanilla upscaled the same way) with the
+   part colour cells set to white (no zone). Lights, rust, blood and damage textures are vanilla.
+
+2. Tyres, lift, suspension (same recipe as the Camel Discovery)
+   - Navara Pro Comp tyre meshes, UVs moved onto colour cells in the Rancher skin. Model scale 0.452 ->
+     radius 0.192 model units (0.35 m): the vanilla 0.158 tyre x 1.214, the Camel's step up (0.262 -> 0.318).
+   - Physics radius 0.15 -> 0.192 (matches the mesh), width 0.2 -> 0.24.
+   - Suspension: the Navara fix - rollInfluence 1.0 -> 0.2, stiffness 30 -> 100, compression 2.83 -> 5.0,
+     damping 2.88 -> 6.0 (bouncy and rolled hard in fast turns; worse with a lift and a roof load).
+   - Mounts y -0.3516 -> -0.3539: down by the tyre growth (0.034) so the tyre tops keep the vanilla gap to
+     the arches (arch tops ~0.22, vanilla tyre centre ~0.04), up by the smaller spring sag (g / 4k: 0.082 m
+     at 30, 0.025 m at 100 = 0.031 model units at scale 1.82). Body rides ~0.076 model units (~0.14 m)
+     higher (0.034 mounts + 0.042 physics radius); the Camel's lift is ~0.17 m.
+   - Tuning: ride height follows mount y almost 1:1. Body too high -> y less negative; tyres in the
+     arches -> y more negative. Tyre size = scale in both wheel models AND radius (= 0.4239 x scale);
+     also Build.WheelScale in ranchkit for the spare.
+   - offRoadEfficiency 1.3 -> 1.5 (the Camel's).
+
+3. Spare wheel (decoration, nodisplay part JVPRancherSpare)
+   Part models (spare, rack, tarp) use offset 0 -0.3352 0: BaseVehicle.updateTransform draws part models
+   under the vehicle transform, which already includes the body model offset, and the meshes are built
+   in the body frame (offset included). Without it they floated 0.3352 model units (0.61 m) too high.
+   Same tyre, rim facing back, no cover/logo, centred on the tailgate between the tail lights (centre
+   y 0.312, 0.030 off the tailgate at z -0.834), above the rear bumper. Carrier: two black uprights bolted
+   to the tailgate, a cross arm and a hub post. Not a usable tyre.
+
+4. Roof rack with separate storage (part JVPRancherRoofRack, item Base.JVPRancherRoofRack)
+   Layout and behaviour follow the KI5 M998 Humvee's rack; the mesh is new (no Humvee files used):
+   rounded tube top rail and frame, dark side panels, floor rails and slats, three L brackets per side on
+   the roof edge (x +-0.32), footprint x +-0.305, z -0.685 .. -0.005, top rail 0.11 above the roof.
+   - Container capacity 100 (item MaxCapacity 100, re-applied on load), its own loot window entry
+     "Roof Rack". Reachable standing beside either side or behind the car (area Roofrack), never from a
+     seat, only while the rack is fitted. Starts empty.
+   - Mechanics screen (bodywork): remove / fit with a wrench, Mechanics 2; must be empty to remove.
+     Removing hides the rack.
+   - The tarp-covered load (tarp + two tie-down straps, buckles on the passenger side) shows while the rack
+     container holds anything. JVPRancher.lua polls nearby Ranchers twice a second on clients and in single
+     player, because part lua init does not run for later container changes.
+
+5. Armour (like the Camel Discovery)
+   - JVPRoverArmour.lua: gives back half of every condition loss on the bonnet, both headlights, both
+     windshields and the four windows (crash, zombie or weapon). Script durability is only read for
+     weapon hits, so it has to be done in Lua. Limit: one hit that takes a window straight to 0 still
+     breaks it.
+   - frontEndHealth / rearEndHealth 150 -> 300, playerDamageProtection 0.8 -> 1.3.
+   - mass 900 -> 960 for rack, spare and armour; engineForce 4400 -> 4700 keeps the vanilla acceleration.
+
+Not done / to check in game: ride height and tyre clearance at full steering lock, the rack's height on
+the roof (brackets should sit on the roof edge), the spare clearing a hitched trailer's drawbar, rack loot
+from both sides and the back.

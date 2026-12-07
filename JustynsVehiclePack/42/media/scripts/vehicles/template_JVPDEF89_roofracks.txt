@@ -1,0 +1,140 @@
+module Base
+{
+
+	model JVPDefenderRoofrackM
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|defender_roofrackM,
+		texture = Vehicles/Vehicles_JVPDefender_extra,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+	model JVPDefenderRoofrackMx
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|defender_roofrackMextra,
+		texture = Vehicles/Vehicles_JVPDefender_extra,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+	template vehicle JVPDEF89RoofrackM90
+	{
+		part JVPDEF89Roofrack
+		{
+
+			model JVPDEF89RoofrackM
+				{
+                		file = JVPDefenderRoofrackM,
+				}
+			model JVPDEF89RoofrackMx
+				{
+                		file = JVPDefenderRoofrackMx,
+				}
+
+			category = Other,
+			area = Roofrack,
+			itemType = Base.JVPDefenderRoofrackM,
+			mechanicRequireKey = false,
+            durability = 5,
+			repairMechanic = true,
+			container
+			{
+				conditionAffectsCapacity = false,
+				test = DAMN.ContainerAccess.Roofrack,
+			}
+
+			table install
+			{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Wrench,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 1500,
+                	skills = Mechanics:1,
+                	recipes = Intermediate Mechanics,
+                	complete = JVPDEF89.InstallComplete.RoofrackM,
+                	test = Vehicles.InstallTest.Default,
+            		}
+
+            table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Wrench,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 1500,
+					skills = Mechanics:1,
+					recipes = Intermediate Mechanics,
+            		test = Vehicles.UninstallTest.Default,
+					complete = JVPDEF89.UninstallComplete.RoofrackM,
+					requireEmpty = true,
+
+            		}
+
+            lua
+            	{
+					create = JVPDEF89.Create.RoofrackM,
+					init = JVPDEF89.Init.RoofrackM,
+				}
+		}
+	}
+
+	template vehicle JVPDEF89RoofrackM110
+	{
+			template! = JVPDEF89RoofrackM90,
+
+			part JVPDEF89Roofrack
+	        {
+
+				model JVPDEF89RoofrackM
+				{
+                	file = JVPDefenderRoofrackM,
+	                offset = 0.0000 0.0000 -0.3317,
+				}
+
+				model JVPDEF89RoofrackMx
+				{
+                	file = JVPDefenderRoofrackMx,
+                	offset = 0.0000 0.0000 -0.3317,
+				}
+			}
+
+	}
+
+	template vehicle JVPDEF89RoofrackM130
+	{
+			template! = JVPDEF89RoofrackM90,
+
+			part JVPDEF89Roofrack
+	        {
+
+				model JVPDEF89RoofrackM
+				{
+                	file = JVPDefenderRoofrackM,
+	                offset = 0.0000 0.0000 0.1568,
+				}
+
+				model JVPDEF89RoofrackMx
+				{
+                	file = ,
+				}
+
+			}
+
+	}
+}
+

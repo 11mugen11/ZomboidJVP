@@ -1,0 +1,97 @@
+module Base
+{
+    /*
+        JVPEC135 audio - the MH-92 Nightfang's three rotor sounds under this mod's own
+        names, so the two mods never share a sound or a file.
+
+        The vehicle script points engine / engineStart / engineTurnOff at these, which is what
+        keeps the car engine audio off a helicopter: the slots are filled, not muted.
+
+        Mono on purpose: is3D sounds are placed in the world and a stereo file is not.
+        distanceMin is set on purpose too - it defaults to 10, which holds the loop at 17 percent
+        volume out to any distance.
+    */
+
+    sound JVPEC135_RotorLoop
+    {
+        category = Vehicle,
+        master = VehicleEngine,
+        loop = true,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/JVPEC135/rotor_loop.wav,
+            distanceMin = 4,
+            distanceMax = 150,
+            volume = 0.5,
+        }
+    }
+
+    sound JVPEC135_Startup
+    {
+        category = Vehicle,
+        loop = false,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/JVPEC135/startup.wav,
+            distanceMin = 4,
+            distanceMax = 150,
+            volume = 0.5,
+        }
+    }
+
+    sound JVPEC135_Shutdown
+    {
+        category = Vehicle,
+        loop = false,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/JVPEC135/shutdown.wav,
+            distanceMin = 4,
+            distanceMax = 150,
+            volume = 0.5,
+        }
+    }
+
+    /* The vehicle's ENGINE slot (0.21.1): silent. The game plays a vehicle's engine loop on an emitter
+       of its own, out to 200 tiles, at a volume it resets every frame - it could not be faded. Audio.lua
+       plays JVPEC135_RotorLoop itself and fades it with the distance. The slot has to hold a real looping
+       sound: an empty one falls back to a car engine. */
+    sound JVPEC135_EngineSlot
+    {
+        category = Vehicle,
+        loop = true,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/JVPEC135/silence.wav,
+            distanceMin = 1,
+            distanceMax = 2,
+            volume = 0.0,
+        }
+    }
+
+    /* A real, silent clip for vehicle sound slots that must say nothing (handBrake). */
+    sound JVPEC135_Silent
+    {
+        category = Vehicle,
+        loop = false,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/JVPEC135/silence.wav,
+            distanceMin = 1,
+            distanceMax = 2,
+            volume = 0.0,
+        }
+    }
+
+
+}

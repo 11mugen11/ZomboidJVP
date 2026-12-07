@@ -1,13 +1,18 @@
-/* Paint-only variants. Generated from the current Cessna172 native definition. */
+/* Paint variants. Generated from the current Cessna172 native definition.
+   EXCEPT Cessna172Blue, which is hand-edited into the AMPHIBIOUS FLOATPLANE: its own detail meshes
+   (bush gear legs removed), float / float-wheel models, wheel offsets and the C172Floats part.
+   Regenerating this file must carry those edits over - see 42/CESSNA_FLOATPLANE.txt. */
 module Base {
-model C172BushDetail1Blue { mesh = vehicles/cessna_bush/C172BushDetail1|C172BushDetail1, texture = Vehicles/Vehicles_Cessna172_ShellBlue, shader = Cessna172_vehicle, invertX = false, scale = 1.0, }
+model C172BushDetail1Blue { mesh = vehicles/cessna_bush/C172FloatDetail1|C172FloatDetail1, texture = Vehicles/Vehicles_Cessna172_ShellBlue, shader = Cessna172_vehicle, invertX = false, scale = 1.0, }
 model C172BushDetail2Blue { mesh = vehicles/cessna_bush/C172BushDetail2|C172BushDetail2, texture = Vehicles/Vehicles_Cessna172_ShellBlue, shader = Cessna172_vehicle, invertX = false, scale = 1.0, }
 model C172BushDetail3Blue { mesh = vehicles/cessna_bush/C172BushDetail3|C172BushDetail3, texture = Vehicles/Vehicles_Cessna172_ShellBlue, shader = Cessna172_vehicle, invertX = false, scale = 1.0, }
-model C172BushDetail4Blue { mesh = vehicles/cessna_bush/C172BushDetail4|C172BushDetail4, texture = Vehicles/Vehicles_Cessna172_ShellBlue, shader = Cessna172_vehicle, invertX = false, scale = 1.0, }
+model C172BushDetail4Blue { mesh = vehicles/cessna_bush/C172FloatDetail4|C172FloatDetail4, texture = Vehicles/Vehicles_Cessna172_ShellBlue, shader = Cessna172_vehicle, invertX = false, scale = 1.0, }
 model C172BushDetail5Blue { mesh = vehicles/cessna_bush/C172BushDetail5|C172BushDetail5, texture = Vehicles/Vehicles_Cessna172_ShellBlue, shader = Cessna172_vehicle, invertX = false, scale = 1.0, }
-model C172WheelPortBlue { mesh = vehicles/cessna_bush/C172WheelPort|C172WheelPort, texture = Vehicles/Vehicles_Cessna172_ShellBlue, shader = Cessna172_vehicle, invertX = false, scale = 1.0, }
-model C172WheelStarboardBlue { mesh = vehicles/cessna_bush/C172WheelStarboard|C172WheelStarboard, texture = Vehicles/Vehicles_Cessna172_ShellBlue, shader = Cessna172_vehicle, invertX = false, scale = 1.0, }
-model C172WheelTailBlue { mesh = vehicles/cessna_bush/C172WheelTail|C172WheelTail, texture = Vehicles/Vehicles_Cessna172_ShellBlue, shader = Cessna172_vehicle, invertX = false, scale = 1.0, }
+model C172WheelPortBlue { mesh = vehicles/cessna_bush/C172FloatWheelPort|C172FloatWheelPort, texture = Vehicles/Vehicles_Cessna172_ShellBlue, shader = Cessna172_vehicle, invertX = false, scale = 1.0, }
+model C172WheelStarboardBlue { mesh = vehicles/cessna_bush/C172FloatWheelStarboard|C172FloatWheelStarboard, texture = Vehicles/Vehicles_Cessna172_ShellBlue, shader = Cessna172_vehicle, invertX = false, scale = 1.0, }
+model C172WheelTailBlue { mesh = vehicles/cessna_bush/C172FloatWheelNose|C172FloatWheelNose, texture = Vehicles/Vehicles_Cessna172_ShellBlue, shader = Cessna172_vehicle, invertX = false, scale = 1.0, }
+/* AMPHIBIOUS FLOATS (blue variant only): hulls, struts, spreader bars, gear legs, water rudders. */
+model C172FloatsBlue { mesh = vehicles/cessna_bush/C172Floats|C172Floats, texture = Vehicles/Vehicles_Cessna172_ShellBlue, shader = Cessna172_vehicle, invertX = false, scale = 1.0, }
 model C172NavPortBlue { mesh = vehicles/cessna_bush/C172NavPort|C172NavPort, texture = Vehicles/Vehicles_Cessna172_ShellBlue, shader = Cessna172_nav, invertX = false, scale = 1.0, }
 model C172NavStarboardBlue { mesh = vehicles/cessna_bush/C172NavStarboard|C172NavStarboard, texture = Vehicles/Vehicles_Cessna172_ShellBlue, shader = Cessna172_nav, invertX = false, scale = 1.0, }
 model Vehicles_Cessna172Blue {
@@ -117,15 +122,21 @@ vehicle Cessna172Blue {
 		seats = 2,
 
 
-        wheel RearLeft { front = true, offset = 0.3511420 -0.5154286 0.3428571, radius = 0.1683160f, width = 0.1276880f, }
-        wheel RearRight { front = true, offset = -0.3511420 -0.5154286 0.3428571, radius = 0.1683160f, width = 0.1276880f, }
-        wheel FrontLeft { front = false, offset = 0.2000000 -0.1651429 -1.4655100, radius = 0.0580400f, width = 0.0232160f, }
-        wheel FrontRight { front = false, offset = -0.2000000 -0.1651429 -1.4655100, radius = 0.0580400f, width = 0.0232160f, }
+        /* AMPHIBIOUS FLOAT GEAR. Level four-point stance on the float wheels (see 42/CESSNA_FLOATPLANE.txt).
+           Wheel index roles are the same as the bush aircraft: 0/1 (RearLeft/RearRight, steering) are the
+           FORWARD pair - here the two bow wheels - and 2/3 (FrontLeft/FrontRight) the pair behind the centre
+           of mass - here the dual main wheels under each float step. Offsets are the visible hubs lowered by
+           the static spring sag (bow 0.020, main 0.030) so the tyres sit on the ground, not in it. */
+        wheel RearLeft { front = true, offset = 0.3700000 -0.7600000 0.6600000, radius = 0.0500000f, width = 0.0300000f, }
+        wheel RearRight { front = true, offset = -0.3700000 -0.7600000 0.6600000, radius = 0.0500000f, width = 0.0300000f, }
+        wheel FrontLeft { front = false, offset = 0.3700000 -0.7500000 -0.4500000, radius = 0.0700000f, width = 0.0700000f, }
+        wheel FrontRight { front = false, offset = -0.3700000 -0.7500000 -0.4500000, radius = 0.0700000f, width = 0.0700000f, }
         part C172BushDetail1 { category = nodisplay, model fixed { file = C172BushDetail1Blue, offset = 0 0 0, rotate = 0 0 0, } }
         part C172BushDetail2 { category = nodisplay, model fixed { file = C172BushDetail2Blue, offset = 0 0 0, rotate = 0 0 0, } }
         part C172BushDetail3 { category = nodisplay, model fixed { file = C172BushDetail3Blue, offset = 0 0 0, rotate = 0 0 0, } }
         part C172BushDetail4 { category = nodisplay, model fixed { file = C172BushDetail4Blue, offset = 0 0 0, rotate = 0 0 0, } }
         part C172BushDetail5 { category = nodisplay, model fixed { file = C172BushDetail5Blue, offset = 0 0 0, rotate = 0 0 0, } }
+        part C172Floats { category = nodisplay, model fixed { file = C172FloatsBlue, offset = 0 0 0, rotate = 0 0 0, } }
         part C172WheelPort { category = nodisplay, model rolling { file = C172WheelPortBlue, offset = 0 0 0, rotate = 0 0 0, } }
         part C172WheelStarboard { category = nodisplay, model rolling { file = C172WheelStarboardBlue, offset = 0 0 0, rotate = 0 0 0, } }
         part C172WheelTail { category = nodisplay, model rolling { file = C172WheelTailBlue, offset = 0 0 0, rotate = 0 0 0, } }

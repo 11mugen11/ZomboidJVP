@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+    <m_Name>JVPBell47_PilotRExit</m_Name>
+    <m_AnimName>JVPBell47_PilotRExit</m_AnimName>
+    <m_Looped>false</m_Looped>
+    <m_BlendTime>0.01</m_BlendTime>
+    <m_SpeedScale>1.0</m_SpeedScale>
+    <m_Conditions x_name="8f38a35f-f43c-472c-b0d7-e369f1652022">
+        <m_Name>JVPBell47Pose</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_Value>R</m_Value>
+    </m_Conditions>
+    <m_Events x_name="0f01c030-2b50-4936-ab73-088e14dba224">
+        <m_EventName>SetVariable</m_EventName>
+        <m_Time>End</m_Time>
+        <m_ParameterValue>ExitAnimationFinished=true</m_ParameterValue>
+    </m_Events>
+</animNode>

@@ -1,0 +1,711 @@
+module Base
+{
+	/* Military trailers in Hunter MRAP sand: fuel (10000 L), water (2000 L) and cargo with tarp (500).
+	   Meshes, textures and part layout copied from BlizzardWolf's military fuel, water and cargo
+	   trailers (olive drab paint only) under JVP names, so they coexist with the originals. The
+	   fuel/water carrier menus, tank gauge, part animations and military tyres come from the
+	   BW Vehicle Library (mod id BWVehicleLib), which this pack requires.
+
+	   Script numbers are mesh raw units * 0.01; VehicleScript.Loaded multiplies extents, wheels,
+	   areas, physics shapes and attachments by the model scale 1.82. Ground is at y -0.337.
+
+	   Mass: the script mass is 100 and JVPMilitaryTrailerMass.lua pins a towed trailer to it each
+	   tick, so neither the trailer nor its load (fuel and water are part amounts; cargo items would
+	   otherwise be added by BaseVehicle.updateTotalMass) changes how the towing vehicle drives.
+	   Tuning after the first tow test ("too heavy", MRAP rear and trailer squatting, slow):
+	   - centerOfMassOffset z -0.25 (was -0.15): 0.09 m ahead of the axle (z -0.3022) instead of
+	     0.27 m, so very little weight hangs on the hitch, yet unhitched it still settles nose-down
+	     onto its stand;
+	   - suspensionStiffness 90 (was 45), compression/damping x1.41: Bullet scales spring force by
+	     mass, so sag is mass-independent; at 45 a two-wheel trailer settled ~9 of its 14 cm of
+	     travel (looked slammed), at 90 about half that.
+	   Hitched trailers ("Trailer" in the script name) are joined by BaseVehicle.addPointConstraint
+	   with a 6-DOF constraint: pitch +-45, yaw +-90, roll +-3 degrees relative to the tow vehicle. */
+	/*
+
+	   Tow point: attachment "trailer" (the drawbar eye), paired by the vanilla tow menu with a
+	   car's rear "trailer" point (the Hunter MRAP has one placed behind the carried Tenere).
+
+	   Paint: repainted from the olive drab skins to the Hunter MRAP's sand (flat panel paint
+	   RGB 88,85,77): Vehicles_JVP*Trailer_Sand.png, made with tools/meshprobe/PaintSwap.cs
+	   (hue 55-95, saturation >= 0.15, each pixel keeps its brightness relative to the olive
+	   96,106,70; markings, lamps, tyres and the wooden bed are untouched). The olive originals are in
+	   tools/meshprobe/source/trailers (not shipped). Rims: the library's olive tyre texture repainted the same way
+	   (Vehicles_JVPTrailer_WheelSand.png, olive reference 92,100,62) on the library's tyre mesh. */
+
+	model JVP_Wheel_Military_Sand
+	{
+		mesh = VL_Tyre_Military,
+		texture = Vehicles/Vehicles_JVPTrailer_WheelSand,
+		shader = vehiclewheel,
+	}
+
+	model Vehicles_JVPFuelTrailer_Body
+	{
+		mesh = vehicles/Vehicles_JVPFuelTrailer_Body,
+		shader = vehicle_norandom_multiuv,
+		invertX = false,
+		scale = 0.01,
+	}
+
+	model Vehicles_JVPWaterTrailer_Body
+	{
+		mesh = vehicles/Vehicles_JVPWaterTrailer_Body,
+		shader = vehicle_norandom_multiuv,
+		invertX = false,
+		scale = 0.01,
+	}
+
+	model Vehicles_JVPCargoTrailer_Body
+	{
+		mesh = vehicles/Vehicles_JVPCargoTrailer_Body,
+		shader = vehicle_norandom_multiuv,
+		invertX = false,
+		scale = 0.01,
+	}
+
+	model Vehicles_JVPCargoTrailer_TarpCovered
+	{
+		mesh = vehicles/Vehicles_JVPCargoTrailer_TarpCovered,
+		shader = vehicle_norandom_multiuv,
+		invertX = false,
+		scale = 0.01,
+	}
+
+	model Vehicles_JVPCargoTrailer_TarpRolled
+	{
+		mesh = vehicles/Vehicles_JVPCargoTrailer_TarpRolled,
+		shader = vehicle_norandom_multiuv,
+		invertX = false,
+		scale = 0.01,
+	}
+
+	model Vehicles_JVPCargoTrailer_DoorT_Open
+	{
+		mesh = vehicles/Vehicles_JVPCargoTrailer_DoorT_Open,
+		shader = vehicle_norandom_multiuv,
+		invertX = false,
+		scale = 0.01,
+	}
+
+	model Vehicles_JVPCargoTrailer_WayT
+	{
+		mesh = vehicles/Vehicles_JVPCargoTrailer_WayT,
+		shader = vehicle_norandom_multiuv,
+		invertX = false,
+		scale = 0.01,
+	}
+
+	/* ---------------------------------------------------------------- fuel trailer, 10000 L */
+	/* The load is the JVPFuelTrailerTank part (gasoline). Registered as a fuel carrier in
+	   JVPMilitaryTrailers.lua: Refuel From Fuel Trailer on any vehicle within 10 tiles, Fill
+	   Fuel Load From Pump at a powered fuel station, Fill Fuel Can From Fuel Trailer. */
+	vehicle JVPFuelTrailerOD
+	{
+		neverSpawnKey = true,
+		mechanicType = 1,
+		offRoadEfficiency = 0.9,
+		engineRepairLevel = 4,
+		playerDamageProtection = 0.8,
+
+		model
+		{
+			file = Vehicles_JVPFuelTrailer_Body,
+			scale = 1.82,
+			offset = 0.0 0.0 0.0,
+		}
+
+		skin
+		{
+			texture = Vehicles/Vehicles_JVPFuelTrailer_Sand,
+		}
+
+		textureMask = Vehicles/Vehicles_JVPFuelTrailer_Mask,
+		textureLights = Vehicles/Vehicles_JVPFuelTrailer_Lights,
+		textureDamage1Overlay = Vehicles/Veh_Blood_Mask,
+		textureDamage2Overlay = Vehicles/Veh_Blood_Hvy,
+		textureDamage1Shell = Vehicles/Veh_Damage1,
+		textureDamage2Shell = Vehicles/Veh_Damage2,
+		textureRust = Vehicles/Veh_Rust,
+
+		/* frame x +-0.47 (mudguards), y -0.10..0.50 (tank top), z -0.84..0.84 (bumper to lunette eye) */
+		extents = 0.94 0.60 1.68,
+		mass = 100,
+		physicsChassisShape = 0.94 0.38 1.68,
+		centerOfMassOffset = 0 0.07 -0.25,
+		shadowExtents = 0.94 1.68,
+		shadowOffset = 0.0 -0.05,
+		engineForce = 3600,
+		engineQuality = 60,
+		engineLoudness = 55,
+		maxSpeed = 70.0,
+		brakingForce = 1,
+		stoppingMovementForce = 2.0,
+		rollInfluence = 0.4,
+		steeringIncrement = 0.03,
+		steeringClamp = 0.3,
+		suspensionStiffness = 90.0,
+		suspensionCompression = 6.83,
+		suspensionDamping = 5.49,
+		maxSuspensionTravelCm = 14.0,
+		suspensionRestLength = 0.2,
+		wheelFriction = 4.0,
+		frontEndHealth = 220,
+		rearEndHealth = 220,
+		seats = 2,
+
+		/* drawbar */
+		physics box
+		{
+			offset = 0.1099 0.0989 0.5385,
+			extents = 0.0549 0.0549 0.5385,
+			rotate = 0.0 -20.0 0.0,
+		}
+		physics box
+		{
+			offset = -0.1099 0.0989 0.5385,
+			extents = 0.0549 0.0549 0.5385,
+			rotate = 0.0 20.0 0.0,
+		}
+		physics sphere
+		{
+			offset = 0.0 0.0989 0.7582,
+			radius = 0.0549,
+		}
+		/* front stand foot (mesh raw x -0.10*100, y 55.5..62.5, down to ground y -0.337): the trailer
+		   rests level on it when unhitched instead of tipping onto its drawbar. Its bottom is 1 cm
+		   (x 1.82) above the ground line so it clears the road when hitched. */
+		physics sphere
+		{
+			offset = -0.10 -0.287 0.59,
+			radius = 0.04,
+		}
+		/* frame and mudguards */
+		physics box
+		{
+			offset = 0.0 -0.05 -0.20,
+			extents = 0.94 0.12 1.24,
+			rotate = 0.0 0.0 0.0,
+		}
+		/* tank and the boxes on the drawbar */
+		physics box
+		{
+			offset = 0.0 0.23 -0.16,
+			extents = 0.48 0.50 1.22,
+			rotate = 0.0 0.0 0.0,
+		}
+		useChassisPhysicsCollision = false,
+
+		/* military tyres, radius 0.17 (tyre model scale 17/15) */
+		wheel FrontLeft
+		{
+			front = true,
+			offset = 0.37 -0.1668 -0.3022,
+			radius = 0.17,
+			width = 0.227,
+		}
+		wheel FrontRight
+		{
+			front = true,
+			offset = -0.37 -0.1668 -0.3022,
+			radius = 0.17,
+			width = 0.227,
+		}
+
+		area TruckBed
+		{
+			xywh = 0.0 -0.98 0.9 0.4396,
+		}
+		area TireFrontLeft
+		{
+			xywh = 0.64 -0.30 0.4396 0.55,
+		}
+		area TireFrontRight
+		{
+			xywh = -0.64 -0.30 0.4396 0.55,
+		}
+		/* the hose and nozzle on the pump cabinet, right side at the front of the tank */
+		area JVPFuelTrailer
+		{
+			xywh = -0.52 0.48 0.4396 0.4396,
+		}
+
+		template = Trunk/part/TrailerTrunk,
+		template = Tire/part/TireFrontLeft,
+		template = Tire/part/TireFrontRight,
+		template = Suspension/part/SuspensionFrontLeft,
+		template = Suspension/part/SuspensionFrontRight,
+		template = VL_Tyre_Military_Olive/part/TireFrontLeft,
+		template = VL_Tyre_Military_Olive/part/TireFrontRight,
+
+		/* the tool box on the drawbar */
+		part TrailerTrunk
+		{
+			container
+			{
+				capacity = 25,
+			}
+		}
+		part Tire*
+		{
+			model InflatedTirePlusWheel
+			{
+				file = JVP_Wheel_Military_Sand,
+				scale = 1.1333,
+			}
+		}
+		part TireFrontLeft
+		{
+			table install
+			{
+				requireInstalled = SuspensionFrontLeft,
+			}
+		}
+		part TireFrontRight
+		{
+			table install
+			{
+				requireInstalled = SuspensionFrontRight,
+			}
+		}
+		part JVPFuelTrailerTank
+		{
+			mechanicArea = Back,
+			area = JVPFuelTrailer,
+			category = gastank,
+			mechanicRequireKey = false,
+			durability = 5,
+			container
+			{
+				capacity = 10000,
+				contentType = Gasoline,
+				conditionAffectsCapacity = false,
+				test = Vehicles.ContainerAccess.GasTank,
+			}
+			lua
+			{
+				create = Vehicles.Create.VL_FuelLoad,
+			}
+		}
+
+		attachment trailer
+		{
+			offset = 0.0 -0.0879 0.8137,
+			rotate = 0.0 0.0 0.0,
+			zoffset = 1.0,
+		}
+	}
+
+	/* --------------------------------------------------------------- water trailer, 2000 L */
+	/* The load is the JVPWaterTrailerTank part (contentType Water). Registered as a water carrier
+	   in JVPMilitaryTrailers.lua: fill containers, drink, pour in, fill from a sink / rain barrel /
+	   well, drain, all at the rear taps. Tainted water taints the whole load. */
+	vehicle JVPWaterTrailerOD
+	{
+		neverSpawnKey = true,
+		mechanicType = 1,
+		offRoadEfficiency = 0.9,
+		engineRepairLevel = 4,
+		playerDamageProtection = 0.8,
+
+		model
+		{
+			file = Vehicles_JVPWaterTrailer_Body,
+			scale = 1.82,
+			offset = 0.0 0.0 0.0,
+		}
+
+		skin
+		{
+			texture = Vehicles/Vehicles_JVPWaterTrailer_Sand,
+		}
+
+		textureMask = Vehicles/Vehicles_JVPWaterTrailer_Mask,
+		textureLights = Vehicles/Vehicles_JVPWaterTrailer_Lights,
+		textureDamage1Overlay = Vehicles/Veh_Blood_Mask,
+		textureDamage2Overlay = Vehicles/Veh_Blood_Hvy,
+		textureDamage1Shell = Vehicles/Veh_Damage1,
+		textureDamage2Shell = Vehicles/Veh_Damage2,
+		textureRust = Vehicles/Veh_Rust,
+
+		extents = 0.94 0.60 1.68,
+		mass = 100,
+		physicsChassisShape = 0.94 0.38 1.68,
+		centerOfMassOffset = 0 0.07 -0.25,
+		shadowExtents = 0.94 1.68,
+		shadowOffset = 0.0 -0.05,
+		engineForce = 3600,
+		engineQuality = 60,
+		engineLoudness = 55,
+		maxSpeed = 70.0,
+		brakingForce = 1,
+		stoppingMovementForce = 2.0,
+		rollInfluence = 0.4,
+		steeringIncrement = 0.03,
+		steeringClamp = 0.3,
+		suspensionStiffness = 90.0,
+		suspensionCompression = 6.83,
+		suspensionDamping = 5.49,
+		maxSuspensionTravelCm = 14.0,
+		suspensionRestLength = 0.2,
+		wheelFriction = 4.0,
+		frontEndHealth = 220,
+		rearEndHealth = 220,
+		seats = 2,
+
+		physics box
+		{
+			offset = 0.1099 0.0989 0.5385,
+			extents = 0.0549 0.0549 0.5385,
+			rotate = 0.0 -20.0 0.0,
+		}
+		physics box
+		{
+			offset = -0.1099 0.0989 0.5385,
+			extents = 0.0549 0.0549 0.5385,
+			rotate = 0.0 20.0 0.0,
+		}
+		physics sphere
+		{
+			offset = 0.0 0.0989 0.7582,
+			radius = 0.0549,
+		}
+		/* front stand foot (mesh raw x 0.10*100, y 55.5..62.5, down to ground y -0.337): the trailer
+		   rests level on it when unhitched instead of tipping onto its drawbar. Its bottom is 1 cm
+		   (x 1.82) above the ground line so it clears the road when hitched. */
+		physics sphere
+		{
+			offset = 0.10 -0.287 0.59,
+			radius = 0.04,
+		}
+		physics box
+		{
+			offset = 0.0 -0.05 -0.20,
+			extents = 0.94 0.12 1.24,
+			rotate = 0.0 0.0 0.0,
+		}
+		physics box
+		{
+			offset = 0.0 0.23 -0.16,
+			extents = 0.48 0.50 1.22,
+			rotate = 0.0 0.0 0.0,
+		}
+		useChassisPhysicsCollision = false,
+
+		wheel FrontLeft
+		{
+			front = true,
+			offset = 0.37 -0.1668 -0.3022,
+			radius = 0.17,
+			width = 0.227,
+		}
+		wheel FrontRight
+		{
+			front = true,
+			offset = -0.37 -0.1668 -0.3022,
+			radius = 0.17,
+			width = 0.227,
+		}
+
+		/* the tool box on the drawbar, reached from the left */
+		area TruckBed
+		{
+			xywh = 0.48 0.50 0.4396 0.4396,
+		}
+		area TireFrontLeft
+		{
+			xywh = 0.64 -0.30 0.4396 0.55,
+		}
+		area TireFrontRight
+		{
+			xywh = -0.64 -0.30 0.4396 0.55,
+		}
+		/* the taps at the rear of the tank */
+		area JVPWaterTrailer
+		{
+			xywh = 0.0 -1.04 0.7 0.4396,
+		}
+
+		template = Trunk/part/TrailerTrunk,
+		template = Tire/part/TireFrontLeft,
+		template = Tire/part/TireFrontRight,
+		template = Suspension/part/SuspensionFrontLeft,
+		template = Suspension/part/SuspensionFrontRight,
+		template = VL_Tyre_Military_Olive/part/TireFrontLeft,
+		template = VL_Tyre_Military_Olive/part/TireFrontRight,
+
+		part TrailerTrunk
+		{
+			container
+			{
+				capacity = 25,
+			}
+		}
+		part Tire*
+		{
+			model InflatedTirePlusWheel
+			{
+				file = JVP_Wheel_Military_Sand,
+				scale = 1.1333,
+			}
+		}
+		part TireFrontLeft
+		{
+			table install
+			{
+				requireInstalled = SuspensionFrontLeft,
+			}
+		}
+		part TireFrontRight
+		{
+			table install
+			{
+				requireInstalled = SuspensionFrontRight,
+			}
+		}
+		part JVPWaterTrailerTank
+		{
+			mechanicArea = Back,
+			area = JVPWaterTrailer,
+			category = watertank,
+			mechanicRequireKey = false,
+			durability = 5,
+			container
+			{
+				capacity = 2000,
+				contentType = Water,
+				conditionAffectsCapacity = false,
+				test = Vehicles.ContainerAccess.GasTank,
+			}
+			lua
+			{
+				create = Vehicles.Create.VL_WaterLoad,
+			}
+		}
+
+		attachment trailer
+		{
+			offset = 0.0 -0.0879 0.8137,
+			rotate = 0.0 0.0 0.0,
+			zoffset = 1.0,
+		}
+	}
+
+	/* ------------------------------------------------------ cargo trailer with tarp, 500 */
+	/* The tarp is the JVPCargoTrailerTarp part's models (Covered / Rolled), switched by its
+	   modData.rolled (JVPISCargoTarpAction, client/JVPCargoTrailer). The cargo bed (TrailerTrunk,
+	   500) is reached from anywhere round the trailer with the tarp rolled up, otherwise with the
+	   tailgate (TrunkDoor) down: Vehicles.ContainerAccess.JVPCargoTrailer. */
+	vehicle JVPCargoTrailerOD
+	{
+		neverSpawnKey = true,
+		mechanicType = 1,
+		offRoadEfficiency = 0.9,
+		engineRepairLevel = 4,
+		playerDamageProtection = 0.8,
+		specialLootChance = 100,
+
+		model
+		{
+			file = Vehicles_JVPCargoTrailer_Body,
+			scale = 1.82,
+			offset = 0.0 0.0 0.0,
+		}
+
+		skin
+		{
+			texture = Vehicles/Vehicles_JVPCargoTrailer_Sand,
+		}
+
+		textureMask = Vehicles/Vehicles_JVPCargoTrailer_Mask,
+		textureLights = Vehicles/Vehicles_JVPCargoTrailer_Lights,
+		textureDamage1Overlay = Vehicles/Veh_Blood_Mask,
+		textureDamage2Overlay = Vehicles/Veh_Blood_Hvy,
+		textureDamage1Shell = Vehicles/Veh_Damage1,
+		textureDamage2Shell = Vehicles/Veh_Damage2,
+		textureRust = Vehicles/Veh_Rust,
+
+		/* bed x +-0.46 (rub rails), y -0.10..0.53 (tarp top), z -0.88..0.84 (bumper to lunette eye) */
+		extents = 0.94 0.63 1.72,
+		mass = 100,
+		physicsChassisShape = 0.94 0.38 1.72,
+		centerOfMassOffset = 0 0.07 -0.25,
+		shadowExtents = 0.94 1.72,
+		shadowOffset = 0.0 -0.05,
+		engineForce = 3600,
+		engineQuality = 60,
+		engineLoudness = 55,
+		maxSpeed = 70.0,
+		brakingForce = 1,
+		stoppingMovementForce = 2.0,
+		rollInfluence = 0.4,
+		steeringIncrement = 0.03,
+		steeringClamp = 0.3,
+		suspensionStiffness = 90.0,
+		suspensionCompression = 6.83,
+		suspensionDamping = 5.49,
+		maxSuspensionTravelCm = 14.0,
+		suspensionRestLength = 0.2,
+		wheelFriction = 4.0,
+		frontEndHealth = 220,
+		rearEndHealth = 220,
+		seats = 2,
+
+		physics box
+		{
+			offset = 0.1099 0.0989 0.5385,
+			extents = 0.0549 0.0549 0.5385,
+			rotate = 0.0 -20.0 0.0,
+		}
+		physics box
+		{
+			offset = -0.1099 0.0989 0.5385,
+			extents = 0.0549 0.0549 0.5385,
+			rotate = 0.0 20.0 0.0,
+		}
+		physics sphere
+		{
+			offset = 0.0 0.0989 0.7582,
+			radius = 0.0549,
+		}
+		/* front stand foot (mesh raw x -0.10*100, y 55.5..62.5, down to ground y -0.337): the trailer
+		   rests level on it when unhitched instead of tipping onto its drawbar. Its bottom is 1 cm
+		   (x 1.82) above the ground line so it clears the road when hitched. */
+		physics sphere
+		{
+			offset = -0.10 -0.287 0.59,
+			radius = 0.04,
+		}
+		/* frame and bed */
+		physics box
+		{
+			offset = 0.0 0.06 -0.20,
+			extents = 0.90 0.34 1.18,
+			rotate = 0.0 0.0 0.0,
+		}
+		/* tarp over the bows (rolled up or down, the space stays the same) */
+		physics box
+		{
+			offset = 0.0 0.38 -0.20,
+			extents = 0.86 0.30 1.16,
+			rotate = 0.0 0.0 0.0,
+		}
+		useChassisPhysicsCollision = false,
+
+		wheel FrontLeft
+		{
+			front = true,
+			offset = 0.37 -0.1668 -0.3022,
+			radius = 0.17,
+			width = 0.227,
+		}
+		wheel FrontRight
+		{
+			front = true,
+			offset = -0.37 -0.1668 -0.3022,
+			radius = 0.17,
+			width = 0.227,
+		}
+
+		/* round the whole trailer: the tailgate, the bed and the tarp */
+		area TruckBed
+		{
+			xywh = 0.0 -0.3132 1.5055 1.7143,
+		}
+		area TireFrontLeft
+		{
+			xywh = 0.64 -0.30 0.4396 0.55,
+		}
+		area TireFrontRight
+		{
+			xywh = -0.64 -0.30 0.4396 0.55,
+		}
+
+		template = Trunk/part/TrailerTrunk,
+		template = TrunkDoor,
+		template = Tire/part/TireFrontLeft,
+		template = Tire/part/TireFrontRight,
+		template = Suspension/part/SuspensionFrontLeft,
+		template = Suspension/part/SuspensionFrontRight,
+		template = VL_Tyre_Military_Olive/part/TireFrontLeft,
+		template = VL_Tyre_Military_Olive/part/TireFrontRight,
+
+		part TrailerTrunk
+		{
+			container
+			{
+				capacity = 500,
+				test = Vehicles.ContainerAccess.JVPCargoTrailer,
+			}
+			/* the installed vanilla TrailerTrunk1 item has MaxCapacity 100, which caps the bed:
+			   JVPMilitaryTrailers.CargoBedInit raises the item and the part to 500 (also on load,
+			   for trailers spawned before this change), like the Camel Discovery trunk */
+			lua
+			{
+				create = JVPMilitaryTrailers.CargoBedCreate,
+				init = JVPMilitaryTrailers.CargoBedInit,
+			}
+		}
+		/* the drop tailgate: never locked (trailers spawn without keys) */
+		part TrunkDoor
+		{
+			mechanicRequireKey = false,
+			model Open
+			{
+				file = Vehicles_JVPCargoTrailer_DoorT_Open,
+			}
+			lua
+			{
+				create = Vehicles.Create.TrunkDoorOpen,
+			}
+		}
+		/* no item, hidden from Mechanics: carries the tarp models (and the doorway over an open tailgate) */
+		part JVPCargoTrailerTarp
+		{
+			area = TruckBed,
+			category = nodisplay,
+			mechanicRequireKey = false,
+			model Covered
+			{
+				file = Vehicles_JVPCargoTrailer_TarpCovered,
+			}
+			model Rolled
+			{
+				file = Vehicles_JVPCargoTrailer_TarpRolled,
+			}
+			model WayT
+			{
+				file = Vehicles_JVPCargoTrailer_WayT,
+			}
+		}
+		part Tire*
+		{
+			model InflatedTirePlusWheel
+			{
+				file = JVP_Wheel_Military_Sand,
+				scale = 1.1333,
+			}
+		}
+		part TireFrontLeft
+		{
+			table install
+			{
+				requireInstalled = SuspensionFrontLeft,
+			}
+		}
+		part TireFrontRight
+		{
+			table install
+			{
+				requireInstalled = SuspensionFrontRight,
+			}
+		}
+
+		attachment trailer
+		{
+			offset = 0.0 -0.0879 0.8137,
+			rotate = 0.0 0.0 0.0,
+			zoffset = 1.0,
+		}
+	}
+}

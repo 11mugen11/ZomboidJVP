@@ -36,3 +36,19 @@ credits/AutotsarTrailers-original-mod.info and credits/tsarslib-original-mod.inf
 
 The Honda Acty fuel truck (TheSquidd / Tank Water by DarylMasterGG) was removed
 in 1.0.42 along with all of its assets.
+
+EC135 air ambulance (2026-12-03): copied from the Heli Pack by RentCollectorClips
+(Workshop 3822141121, mod id UH60BlackHawk) and renamed to JVPEC135 identifiers so that
+mod is not required. Airframe "Eurocopter ec135 Politia - High-poly" by solid3ddd and
+the air ambulance scheme after "EC 135" by GRIP420, both CC BY 4.0 (Sketchfab; links
+in workshop/CREDITS.txt). Repainted yellow/blue for this pack, storage 500, no world
+spawns, pose clips re-saved with CRLF so they load. Notes: 42/EC135_AIR_AMBULANCE.txt.
+Source mod metadata is in credits/UH60BlackHawk-original-mod.info and
+credits/UH60BlackHawk-CREDITS.txt.
+
+Bell 47G helicopter (2026-12-03): model, textures and sounds from "Bell Helicopters 47G"
+by MrChow (MrChow Modding), a Farming Simulator 25 mod (FS25_MrChow_Heli_Bell_47,
+v1.0.3.44), converted for Project Zomboid: its standard build with the cargo benches
+(no sprayer), materials baked into one texture, renamed to JVPBell47 identifiers. It
+flies on JVP's EC135 flight system (credited above). Original author retains ownership.
+Notes: 42/BELL47.txt.

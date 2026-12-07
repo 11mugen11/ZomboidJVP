@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>JVP_M2_aim_090</m_Name>
+	<m_AnimName>M2_090</m_AnimName> <!-- Action Name (Important!)-->
+	<m_Priority>10</m_Priority>
+	<m_Looped>true</m_Looped>
+	<m_EarlyBlendOut>false</m_EarlyBlendOut>
+	<m_maxTorsoTwist>0.00</m_maxTorsoTwist>
+	<m_SpeedScale>0.00</m_SpeedScale> <!-- Speed animation -->
+	<m_BlendTime>1.00</m_BlendTime>
+	<m_UpperOnly>false</m_UpperOnly>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_EarlyBlendOut>false</m_EarlyBlendOut>
+	<m_Conditions> <!-- Condition to access this animation (Important!)-->
+		<m_Name>M2_090Anim</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_StringValue>true</m_StringValue>
+	</m_Conditions>
+</animNode>

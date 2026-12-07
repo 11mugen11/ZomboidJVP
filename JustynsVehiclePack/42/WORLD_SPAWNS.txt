@@ -1,0 +1,27 @@
+World vehicle spawns (2026-11-26) - not yet tested in game
+
+None of the pack's vehicles spawn in the world by default. Sandbox option (page "Justyn's Adventure Pack"):
+  JVP.WorldVehicleSpawns  (boolean, default false)  "Spawn pack vehicles in the world"
+Off: only vehicles already in a save and ones admins / debug spawners add exist. On: the per-vehicle zone
+weights below apply in newly explored chunks. Already generated chunks never change.
+
+lua/shared/JVPWorldSpawns.lua owns VehicleZoneDistribution for every pack vehicle id (W.IDS):
+  off -> every pack id is removed from every zone (also stale entries from older versions or other mods);
+  on  -> each registered id is cleared from every zone, then its registered weights are written.
+Per-vehicle files only call JVPWorldSpawns.register(id, { zone = weight }):
+  lrdisco1SpawnList.lua (Camel), JVPNavaraSpawnList.lua, JVPHunterSpawnList.lua, BZ_LCJ80_SpawnList.lua and
+  server/Vehicles/BZ_LCJ80dis.lua (Land Cruiser), JVPGenTrailerSpawn.lua, JVPMilitaryTrailerSpawn.lua,
+  Cessna172/C172Spawn.lua (red Cessna only; the colour variants never had world spawns), and the Tenere's
+  jvp_bike_spawn.lua, which keeps its own JVPBike.EnableSpawns / SpawnFrequency but only when the master is on.
+The Mustang and the internal Tenere carrier/aircraft profiles have no world spawns at all.
+
+Timing (42.21 jar): IsoWorld.init fires OnPreDistributionMerge / OnInitWorld, THEN SandboxOptions.load(),
+then GlobalModData.init (OnInitGlobalModData). The engine copies the zone table lazily (VehicleType.init on
+the first chunk that spawns vehicles) and caches it per session, so apply() runs on file load, OnGameBoot,
+OnPreDistributionMerge, OnInitGlobalModData (world SandboxVars known), OnGameStart and OnServerStarted, and
+OnInitGlobalModData also calls VehicleType.Reset() so a cache built from a previous world's setting is
+rebuilt. Console line on world load: "[JVP] world vehicle spawns ON|OFF, pack zone entries N".
+
+Also 2026-11-26: the plain and bull-bar Land Rover Discoveries (Base.lrdisco1, Base.lrdisco1bbar) were removed;
+the Camel Trophy (Base.lrdisco1camel) is the only Discovery. Removed their scripts, body/wheel meshes and the
+textures only they used. Saves that contain one will drop it on load (its script no longer exists).

@@ -43,7 +43,7 @@ function B.canPark(v)
     local h=w:z()*HEIGHT_M
     local level=math.floor(v:getZ())
     local above=h-level*HEIGHT_M
-    return above>.25 and above<1.9 and v:getUpVector(Vector3f.new()):y()>.85
+    return above>.25 and above<C172Variants.groundedMax(v) and v:getUpVector(Vector3f.new()):y()>.85
 end
 
 local function capture(v)

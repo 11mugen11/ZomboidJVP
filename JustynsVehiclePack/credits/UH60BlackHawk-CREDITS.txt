@@ -1,0 +1,87 @@
+Heli Pack - Black Hawk, Apache, Little Bird, EC135, Kiowa
+==================================================
+
+3D MODELS
+UH-60M Black Hawk
+  "Sikorsky UH-60M Blackhawk" by Muhamad Mirza Arrafi (MirzaArrafiERV_45)
+  https://sketchfab.com/3d-models/sikorsky-uh-60m-blackhawk-12b4e525676a49678ac3006b360c8750
+  Licensed CC BY 4.0 (Creative Commons Attribution) - http://creativecommons.org/licenses/by/4.0/
+  Modified: converted to PZ .x, rescaled, re-atlased (its nine textures packed into one skin).
+  Also changed: the two seated pilot figures built into the model were removed (your own
+  character sits there); the main and tail rotors were split out and re-centred on their own
+  axes so they can turn; smooth normals were generated (the download has none); small parts
+  that faced inward were turned outward; the glass got a flat tint of its own.
+  Rebuilt from the original download by tools/convert_model.py.
+
+AH-64 Apache
+  "AH-64 Apache" by Thomas Koenders (Sketchfab @73799)
+  https://sketchfab.com/3d-models/ah-64-apache-715f96dc3e484a4da943302142abe5d2
+  Licensed CC BY 4.0 - http://creativecommons.org/licenses/by/4.0/
+  Modified: converted to Project Zomboid .x, rescaled (rotor to the real AH-64D's 14.63 m, then
+  to the game's helicopter scale), re-atlased (the four texture sets packed into one skin, with
+  ambient occlusion baked into the colour), mirrored into the game's axes, main and tail rotors
+  split out and re-centred on their axes, the canopy glass given an inside copy so the crew shows
+  through it. Removed: the normal maps and the metal/roughness maps (the game's vehicle shader
+  does not use them). The gun, the rocket pods, the Hellfire racks and the cockpit are kept as
+  modelled (fixed parts of the body).
+
+MH-6 Little Bird
+  "Little Bird MH-6 (low poly)" by air3ddd
+  https://sketchfab.com/3d-models/little-bird-mh-6-low-poly-ef76ba2bdb3d428a8dfb1bc0adc5aee8
+  Licensed CC BY 4.0 (Creative Commons Attribution) - http://creativecommons.org/licenses/by/4.0/
+  Modified: converted to Project Zomboid .x, rescaled (the main rotor to the MH-6M's 8.33 m, then to the
+  game's helicopter scale), mirrored into the game's axes, the texture packed into one skin with a flat
+  block for the canopy glass, the main and tail rotors split out and re-centred on their own axes so they
+  can turn, and every open part given a back face (the download's material is double-sided; the game's
+  is not). Removed: the normal and metal/roughness maps (the game's vehicle shader does not use them).
+  Rebuilt from the original download by tools/convert_mh6.py.
+
+EC135
+  The airframe: "Eurocopter ec135 Politia - High-poly" by solid3ddd
+  https://sketchfab.com/3d-models/eurocopter-ec135-politia-high-poly-02373bff3f7f48bf8649805455fe4260
+  Licensed CC BY 4.0 (Creative Commons Attribution) - http://creativecommons.org/licenses/by/4.0/
+  Modified: decimated for the game (200k to 77k triangles), converted to Project Zomboid .x, rescaled (the main rotor
+  to the EC135's 10.2 m, then to the game's helicopter scale), mirrored into the game's axes, the textures packed into
+  one skin, the main rotor and the Fenestron fan split out and re-centred on their axes. The police livery repainted
+  with generic markings (the original's Romanian police lettering, flags and maker's logos removed).
+  The air ambulance livery: after the scheme of "EC 135" by GRIP420
+  https://sketchfab.com/3d-models/ec-135-ec30f802c6ac43a8843948fbadb674d2
+  Licensed CC BY 4.0 - its yellow, black-framed scheme repainted on the airframe above (tools/livery), with
+  generic markings (none of the original's operator names, logos, registration or flags).
+
+OH-58D Kiowa Warrior
+  The airframe: "Bell OH-58D Kiowa Warrior" by Sujal Patil
+  https://sketchfab.com/3d-models/bell-oh-58d-kiowa-warrior-81c02919782f4b6d986eb76c11d0e5fd
+  Licensed CC BY 4.0 (Creative Commons Attribution) - http://creativecommons.org/licenses/by/4.0/
+  Modified: decimated for the game (323k to about 47k triangles, the smallest bolts and pins left out), converted to
+  Project Zomboid .x, rescaled (the main rotor to the OH-58D's 10.67 m), mirrored into the game's axes, the thirteen
+  texture sets packed into one skin, the main and tail rotors split out and re-centred on their axes, an inside face
+  added to the cabin and the glass. The normal and metal/roughness maps removed (the game's vehicle shader does not use
+  them). Rebuilt from the original download by tools/convert_oh58.py.
+
+FLIGHT WITHOUT JAVA
+  The flight system is the same author's MH-92 Nightfang's, cloned into this mod under its own
+  names - once for each aircraft (UH60BH, AH64AP, MH6LB, EC135 and OH58KW).
+  The idea that a Build 42 vehicle can be flown from Lua alone - pushing it through
+  BaseVehicle.applyImpulseGeneric on a vehicle script with the car drivetrain zeroed out,
+  and shrinking the script's footprint while airborne - was learned by studying two
+  Workshop mods that already do it:
+    Little Bird            (Workshop 3807588367)
+    UH-1B / Aviation Core  (Workshop 3409723807 / 3783444342)
+  No code from either mod is included here; every file in this mod was written for it,
+  and the engine behaviour it relies on was read out of the game's own jar.
+
+  The private-script-part trick that spins the rotors is the turret code from the
+  M1 Abrams mod (same author as this one), and so is the missile blast (a hidden explosive
+  item handed to the game's own explosion).
+
+INSTRUMENTS, LIGHTS, GUNS, MECHANICS SCHEMATIC
+  From the MH-92 Nightfang (same author). The mechanics schematic is drawn from this
+  aircraft's own model by tools/build_mechanics_overlay.py.
+
+AUDIO
+  Rotor loop, start-up and shut-down sounds and the synthesised missile launch and blast are
+  the MH-92 Nightfang's own, under this mod's names; gun and explosion reports are the game's
+  own events.
+
+Flight system by TheRentCollector (RentCollectorClips).

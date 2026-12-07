@@ -247,8 +247,16 @@ end
 -- The visible tire profile defines the recovery pose, rather than a single
 -- suspension connection point. The suspension rays are calibrated separately.
 P.PARK_PITCH_DEG = 12.94
+-- The amphibious floatplane stands level on its four float wheels (C172Variants.floats).
+function P.parkPitchDeg(v)
+    local f = C172Variants.floatSpec(v)
+    if f then return f.parkPitchDeg end
+    return P.PARK_PITCH_DEG
+end
 function P.restingHeight(v, level)
     local scale = num(v:getScript():getModelScale(), 2.1)
+    local float = C172Variants.floatSpec(v)
+    if float then return floor(level or 0) * Z_M + float.groundY * scale + .015 end
     local a = math.rad(P.PARK_PITCH_DEG)
     local density = 3.1922 / 11
     local main = (1.35 * cos(a) - .12 * sin(a) + .58 * .995) * density * scale
@@ -257,13 +265,36 @@ function P.restingHeight(v, level)
 end
 
 -- ---------------------------------------------------------------- the push channel
+-- THE ENGINE LOGS EVERY PUSH. BaseVehicle.applyImpulseGeneric ends with an unconditional
+--   DebugType.General.println("applyImpulseGeneric! from(%f, %f, %f). relPos(...) ...")
+-- (42.21 bytecode) - a formatted line to console.txt and the debug log for every call. Flying
+-- makes five to seven calls a frame: one seven-minute flight wrote 40,105 of those lines, 8 MB,
+-- with the log files rolling over and being zipped as they filled. That is disk and formatting
+-- work on the game's own thread every single frame, and it is where the stutter that grew with
+-- flight time came from - the aircraft hitching, and a 3D camera's follow falling behind and
+-- snapping with it.
+-- So the "General" log is turned down to warnings for the length of that one call and put back
+-- straight after: only the engine's own line is dropped, and nothing else that is logged - by the
+-- game, this mod or any other - is affected.
+local LOG_TYPE = DebugType and DebugType.General or nil
+local LOG_QUIET = LogSeverity and LogSeverity.Warning or nil
+local function impulse(v, x, y, z, dx, dy, dz, size)
+    if not (LOG_TYPE and LOG_QUIET) then
+        v:applyImpulseGeneric(x, y, z, dx, dy, dz, size)
+        return
+    end
+    local keep = LOG_TYPE:getLogSeverity()
+    LOG_TYPE:setLogSeverity(LOG_QUIET)
+    v:applyImpulseGeneric(x, y, z, dx, dy, dz, size)
+    LOG_TYPE:setLogSeverity(keep)
+end
 -- One queued push, world force (fx east, fup, fz south) at world tile point (px, py), the
 -- vehicle's own level. `scale` turns the force into the queued size.
 local function push(v, px, py, pz, fx, fup, fz, scale)
     local size = sqrt(fx * fx + fup * fup + fz * fz)
     if size > 1e-4 and size == size then
         -- argument order is the engine's: point x, y, z, then direction x, y (world Y), z (up)
-        v:applyImpulseGeneric(px, py, pz, fx / size, fz / size, fup / size, size * scale)
+        impulse(v, px, py, pz, fx / size, fz / size, fup / size, size * scale)
     end
 end
 
@@ -271,7 +302,7 @@ end
 -- body's centre along world (dx east, dy south, dup up). No arm, so it moves and never turns.
 local function central(v, dx, dy, dup, size)
     if not (size and size > 1e-4 and size == size) then return end
-    v:applyImpulseGeneric(v:getX(), v:getY(), v:getZ(), dx, dy, dup, size)
+    impulse(v, v:getX(), v:getY(), v:getZ(), dx, dy, dup, size)
 end
 
 -- ---------------------------------------------------------------- horizontal drive
@@ -417,7 +448,7 @@ function P.holdGroundGear(v, dt)
     if not b.qw then return end
     local fx, fz = P.forward(v)
     local heading = atan2(fx, fz)
-    local tx, _, tz = P.attitudeTorque(b, heading, math.rad(P.PARK_PITCH_DEG), 0,
+    local tx, _, tz = P.attitudeTorque(b, heading, math.rad(P.parkPitchDeg(v)), 0,
                                      b.wy or 0, 3, v:getMass())
     P.applyTorque(v, tx, 0, tz, dt)
 
@@ -483,7 +514,7 @@ function P.c172LevelGroundAttitude(v, maxTiltDeg, level)
     if (maxTiltDeg or 0) >= 0 and tilt <= maxTiltDeg then return 0 end
     local heading = P.levelKeepHeading(v)
     -- rotationXYZ must retain the horizontal bearing at every yaw.
-    local pitch = math.rad(P.PARK_PITCH_DEG)
+    local pitch = math.rad(P.parkPitchDeg(v))
     v:setAngles(deg(atan2(-sin(pitch), cos(pitch) * cos(heading))),
                 deg(math.asin(clamp(cos(pitch) * sin(heading), -1, 1))),
                 deg(atan2(sin(pitch) * sin(heading), cos(heading))))
@@ -518,6 +549,81 @@ function P.reseatRolling(v)
         v:setPhysicsActive(true)
         central(v, vx / speed, vz / speed, 0, v:getMass() * speed / (GAIN * STEP))
     end
+end
+
+-- ---------------------------------------------------------------- afloat (floatplane)
+-- KINEMATIC POSE. The game gives every water tile a solid collision block (IsoChunk.calcPhysics:
+-- water is "solidtrans"), so a body the physics library is simulating cannot sit on a lake. The
+-- floatplane on water is therefore held STATIC and put where the float model says it is, with the
+-- same calls the parking brake uses (C172Parking.enforce): tile x / y, body height in metres, level
+-- on `heading` with `pitch` radians nose-up. Velocity is cleared by the teleport.
+function P.setPose(v, x, y, h, heading, pitch)
+    pitch = pitch or 0
+    -- TELEPORT WHILE THE BODY IS LIVE, THEN MAKE IT STATIC. A static body does not take a new
+    -- rotation: the first build made it static first, and the aircraft kept the heading it reached
+    -- the water with however it was steered. Nothing steps the physics between these calls, so
+    -- the live body never meets the water blocks.
+    v:setPhysicsActive(true)
+    -- +360 defeats the equal-angle early return in setAngles (as the parking brake does)
+    v:setAngles(deg(atan2(-sin(pitch), cos(pitch) * cos(heading))),
+                deg(math.asin(clamp(cos(pitch) * sin(heading), -1, 1))) + 360,
+                deg(atan2(sin(pitch) * sin(heading), cos(heading))))
+    local t = v:getWorldTransform(BaseVehicle.allocTransform())
+    local o = t:getOrigin()
+    local w = v:getWorldPos(0, 0, 0, vec())
+    local ox, oy = num(w:x(), x) - o:x(), num(w:y(), y) - o:z()
+    o:set(x - ox, h, y - oy)
+    v:setWorldTransform(t); BaseVehicle.releaseTransform(t)
+    v:setPhysicsActive(false)
+    -- The engine builds the matrix the model is drawn with during its own update, which has
+    -- already run this frame; rebuild it from the new transform so the turn is drawn now.
+    if v.updateTransform then v:updateTransform() end
+    v:setX(x); v:setY(y); v:setZ(0)
+    v:setLastX(x); v:setLastY(y)
+    v:setCurrentSquareFromPosition(x, y, 0)
+    -- The engine seats the occupants from the vehicle during its own update, which has already run
+    -- this frame; put them where the aircraft now is, or a camera standing on the pilot trails it.
+    for seat = 0, v:getMaxPassengers() - 1 do
+        local c = v:getCharacter(seat)
+        if c then
+            local w = v:getPassengerWorldPos(seat, vec())
+            if w then c:setX(w:x()); c:setY(w:y()) end
+        end
+    end
+    P.forget(v)
+end
+
+-- Floatplanes C172Floatplane is carrying right now (id -> vehicle); C172Presentation anchors the
+-- camera to them as it does to aircraft in flight.
+P.afloat = {}
+
+-- Hand a held body back to the physics with its speed (m/s east, south): the teleports cleared it.
+function P.kick(v, vx, vy)
+    v:setPhysicsActive(true)
+    local speed = sqrt(vx * vx + vy * vy)
+    if speed > .01 then central(v, vx / speed, vy / speed, 0, v:getMass() * speed / (GAIN * STEP)) end
+end
+
+-- Open water at ground level. A water square is "water" + "solidtrans" - that pair is what gets the
+-- solid block; with a floor built over it (a dock, a bridge deck) the game drops solidtrans
+-- (IsoGridSquare.hasFloorOverWater), and that is land. nil = that part of the map is not loaded.
+function P.isWater(x, y)
+    local cell = getCell()
+    local sq = cell and cell:getGridSquare(floor(x), floor(y), 0)
+    if not sq then return nil end
+    local props = sq:getProperties()
+    return props ~= nil and props:has(IsoFlagType.water) and props:has(IsoFlagType.solidtrans)
+end
+
+-- A ground square the floats cannot run up onto: unloaded, walled, a tree, or solid furniture.
+function P.isShoreBlocked(x, y)
+    local cell = getCell()
+    local sq = cell and cell:getGridSquare(floor(x), floor(y), 0)
+    if not sq then return true end
+    local props = sq:getProperties()
+    if props and (props:has(IsoFlagType.solid) or props:has(IsoFlagType.solidtrans)) then return true end
+    if sq:has(IsoObjectType.tree) then return true end
+    return false
 end
 
 -- ---------------------------------------------------------------- tyres

@@ -7,29 +7,55 @@ module Base
 		invertX = FALSE,
 		scale = 0.0001,
 	}
+	/* Navara Pro Comp 33" wheels (2026-11-26). Same meshes as the Navara's, with their colours moved onto
+	   cells painted into free texels of the Camel skin: vehicle-shader part models only ever sample the
+	   vehicle's own skin, whatever texture they name. Built by ZomboidJVP/tools/roverkit (not shipped).
+	   Navara mesh radius 0.424 x scale 0.75 = 0.318 model units, a 33" tyre at this Discovery's proportions
+	   (stock tyre 0.262). Sided meshes like the Navara's, so the wheels below have no rotate. */
 	model lrdisco1camelfrontwheelleft
 	{
-		mesh = vehicles/Vehicles_lrdisco1_Wheel,
-		texture = vehicles/Vehicles_lrdisco1_Wheel_Steel,
-		scale = 0.0069,
+		mesh = vehicles/Vehicles_JVPRover_WheelLeft|JVPRover_WheelLeft,
+		texture = Vehicles/Vehicles_lrdisco1camel_Shell,
+		shader = vehicle_noreflect,
+		invertX = FALSE,
+		scale = 0.75,
 	}
 	model lrdisco1camelfrontwheelright
 	{
-		mesh = vehicles/Vehicles_lrdisco1_Wheel,
-		texture = vehicles/Vehicles_lrdisco1_Wheel_Steel,
-		scale = 0.0069,
+		mesh = vehicles/Vehicles_JVPRover_WheelRight|JVPRover_WheelRight,
+		texture = Vehicles/Vehicles_lrdisco1camel_Shell,
+		shader = vehicle_noreflect,
+		invertX = FALSE,
+		scale = 0.75,
 	}
 	model lrdisco1camelbackwheelleft
 	{
-		mesh = vehicles/Vehicles_lrdisco1_Wheel,
-		texture = vehicles/Vehicles_lrdisco1_Wheel_Steel,
-		scale = 0.0069,
+		mesh = vehicles/Vehicles_JVPRover_WheelLeft|JVPRover_WheelLeft,
+		texture = Vehicles/Vehicles_lrdisco1camel_Shell,
+		shader = vehicle_noreflect,
+		invertX = FALSE,
+		scale = 0.75,
 	}
 	model lrdisco1camelbackwheelright
 	{
-		mesh = vehicles/Vehicles_lrdisco1_Wheel,
-		texture = vehicles/Vehicles_lrdisco1_Wheel_Steel,
-		scale = 0.0069,
+		mesh = vehicles/Vehicles_JVPRover_WheelRight|JVPRover_WheelRight,
+		texture = Vehicles/Vehicles_lrdisco1camel_Shell,
+		shader = vehicle_noreflect,
+		invertX = FALSE,
+		scale = 0.75,
+	}
+	/* Roof-rack load (two rifle cases, shovel, cooler, tool box, rope, tackle box, jerry can on its side) and
+	   one fishing rod strapped to the outside of the passenger-side rail, handle forward, following the
+	   rack's rise. Base-game models, baked into one mesh on the Camel skin like the wheels; shown by the
+	   nodisplay part JVPRoverRoofLoad.
+	   Decoration only: nothing here can be looted. */
+	model JVPRover_RoofLoad
+	{
+		mesh = vehicles/Vehicles_JVPRover_RoofLoad|JVPRover_RoofLoad,
+		texture = Vehicles/Vehicles_lrdisco1camel_Shell,
+		shader = vehicle_noreflect,
+		invertX = FALSE,
+		scale = 1.0,
 	}
 	vehicle lrdisco1camel
 	{
@@ -93,51 +119,65 @@ module Base
 		engineQuality = 85,
 		brakingForce = 65,
 		stoppingMovementForce = 4.0f,
-		rollInfluence = 1.0f,
+		/* Suspension (2026-11-26), the Navara's tuning: it was bouncy and dipped hard in fast sharp turns,
+		   worse after the lift. Same cause as the Navara's: springs far too soft for the body roll the
+		   physics applies (rollInfluence 1.0 = full roll torque). Was rollInfluence 1.0, stiffness 35,
+		   compression 4.83, damping 3.88. The stiffer springs sag less (Bullet: g / (4 x stiffness):
+		   0.070 m at 35, 0.025 m at 100 = 0.037 model units less at scale 1.23), so the wheel mounts
+		   below are raised by that much to keep the lifted ride height. */
+		rollInfluence = 0.2f,
 		steeringIncrement = 0.04,
 		steeringClamp = 0.3,
-		suspensionStiffness = 35,
-		suspensionCompression = 4.83,
-		suspensionDamping = 3.88,
+		suspensionStiffness = 100,
+		suspensionCompression = 5.0,
+		suspensionDamping = 6.0,
 		maxSuspensionTravelCm = 14,
 		suspensionRestLength = 0.20f,
 		wheelFriction = 1.4f,
-		frontEndHealth = 250,
+		/* front end ("bumper") doubled from 250 (2026-11-26). The hood, headlights and glass take half
+		   damage through JVPRoverArmour.lua: the engine applies crash and zombie damage to those parts
+		   without looking at any script value. */
+		frontEndHealth = 500,
 		rearEndHealth = 200,
 		seats = 4,
 
+		/* Lift for the Navara 33s (2026-11-26). Stock: radius 0.23 (the stock tyre mesh is 0.262, so it
+		   sat ~0.03 into the ground), mounts y -0.0317. The new tyre mesh is 0.318 and the physics radius
+		   now matches it (as on the Navara). Mounts lowered by the tyre growth (0.318 - 0.262 = 0.056) so
+		   the tyre tops keep the stock gap to the wheel arches; the body rides ~0.14 model units
+		   (~0.17 m in game) higher. Ride height follows the mount y almost 1:1: body too high -> make y
+		   less negative; tyres rubbing the arches -> make it more negative.
+		   Mounts -0.0877 at stiffness 35; -0.0507 at stiffness 100 (same ride height, see above). */
 		wheel FrontLeft
 		{
 			front = true,
-			offset = 0.5476 -0.0317 1.0397,
-			radius = 0.23f,
-			width = 0.2f,
-			rotate = 0.0000 180.0000 0.0000,
+			offset = 0.5476 -0.0507 1.0397,
+			radius = 0.318f,
+			width = 0.25f,
 		}
 
 		wheel FrontRight
 		{
 			front = true,
-			offset = -0.5476 -0.0317 1.0397,
-			radius = 0.23f,
-			width = 0.2f,
+			offset = -0.5476 -0.0507 1.0397,
+			radius = 0.318f,
+			width = 0.25f,
 		}
 
 		wheel RearLeft
 		{
 			front = false,
-			offset = 0.5476 -0.0317 -0.8254,
-			radius = 0.23f,
-			width = 0.2f,
-			rotate = 180.0000 0.0000 0.0000,
+			offset = 0.5476 -0.0507 -0.8254,
+			radius = 0.318f,
+			width = 0.25f,
 		}
 
 		wheel RearRight
 		{
 			front = false,
-			offset = -0.5476 -0.0317 -0.8254,
-			radius = 0.23f,
-			width = 0.2f,
+			offset = -0.5476 -0.0507 -0.8254,
+			radius = 0.318f,
+			width = 0.25f,
 		}
 
 		template = PassengerSeat4,
@@ -313,6 +353,31 @@ module Base
             model Default
             {
                 file = JVP_LRInteriorCabin,
+                offset = 0 0 0,
+                rotate = 0 0 0,
+                scale = 1,
+            }
+            /* Defender dash, steering wheel, console and load floor (2026-12-06) */
+            model DefDash
+            {
+                file = JVP_LRDefDash,
+                offset = 0 0 0,
+                rotate = 0 0 0,
+                scale = 1,
+            }
+            lua
+            {
+                create = JVPDiscoveryInterior.InitCabin,
+                init = JVPDiscoveryInterior.InitCabin,
+            }
+        }
+        part JVPRoverRoofLoad
+        {
+            category = nodisplay,
+            setAllModelsVisible = false,
+            model Default
+            {
+                file = JVPRover_RoofLoad,
                 offset = 0 0 0,
                 rotate = 0 0 0,
                 scale = 1,
@@ -588,6 +653,34 @@ module Base
 
 		template = Radio,
 		template = Headlight,
+
+		/* Roof-rack light bar (2026-11-26): the four spotlights on the rack's front rail are part of the
+		   JVPRover_RoofLoad mesh; their lenses are HeadlightLeft/Right zones in the mask, so they glow with
+		   the headlights (left pair = HeadlightLeft, right pair = HeadlightRight). The beams below stand in
+		   for the extra light: template 36 / 0.75 -> 54 / 1.0. Vanilla initHeadlight reads this table on
+		   create and on every load, and still scales it down with the bulb's condition. All four keys are
+		   repeated so nothing depends on how part tables merge with the template's. */
+		part HeadlightLeft
+		{
+			table headlight
+			{
+				xOffset = 0.5,
+				yOffset = 2.5,
+				distance = 54,
+				intensity = 1.0,
+			}
+		}
+
+		part HeadlightRight
+		{
+			table headlight
+			{
+				xOffset = 0.5,
+				yOffset = 2.5,
+				distance = 54,
+				intensity = 1.0,
+			}
+		}
 
 		attachment trailer
 		{

@@ -337,10 +337,38 @@ local function dropAll(id)
 end
 
 -- True only when this aircraft should be lit: flying, and with its lights switched on.
+-- UNDER A 3D CAMERA MOD THE POOLS ARE EXPENSIVE (2026-11-13). Every move of a pool is a lamppost
+-- taken away and a new one added, and each of those changes the lighting of every chunk within its
+-- radius. The vanilla view absorbs that; a 3D camera mod rebuilds its own copy of each of those
+-- chunks. Read from a flight with the lights on (Project Viewpoint's own frame log): three pools
+-- re-made twenty times a second, up to 18 chunk rebuilds in a frame, 23-34 fps in the air against
+-- 40-67 on the ground, and frames of 70-120 ms all through takeoff and landing - the aircraft
+-- hitching and the camera pumping in and out with it.
+-- So while such a mod is drawing: the pools move four times a second instead of twenty, only
+-- after the aircraft has gone a few tiles, and there are none at all once it is too high for a
+-- landing light to reach the ground (off above CAMERA_MAX_H_M, back on below CAMERA_ON_H_M).
+-- Without a camera mod nothing here changes.
+local CAMERA_TICK_MS = 250
+local CAMERA_DEADBAND = 4.0        -- tiles
+local CAMERA_MAX_H_M = 25.0        -- body height, m
+local CAMERA_ON_H_M = 21.0
+local tooHigh = {}                 -- vehicle id -> true while above the ceiling
+local function cameraMod()
+    local p = C172Presentation
+    return p ~= nil and p._cameraModDraws ~= nil and p._cameraModDraws() == true
+end
+
 local function shouldLight(vehicle)
     local on = false
     pcall(function() on = vehicle:getHeadlightsOn() == true end)
     if not on then return false end
+    if cameraMod() and C172Phys and C172Phys.c172GetBodyHeight then
+        local id = vehicle:getId()
+        local h = C172Phys.c172GetBodyHeight(vehicle) or 0
+        if h > CAMERA_MAX_H_M then tooHigh[id] = true
+        elseif h < CAMERA_ON_H_M then tooHigh[id] = nil end
+        if tooHigh[id] then return false end
+    end
     -- NO GROUND CHECK HERE ANY MORE.
     --
     -- This used to return false whenever the aircraft was in GROUND mode, which made the
@@ -399,7 +427,9 @@ local function deadbandFor(vehicle)
     end)
     local t = kmh / DEADBAND_FULL_SPEED_KMH
     if t < 0 then t = 0 elseif t > 1 then t = 1 end
-    return DEADBAND_SLOW + (DEADBAND_FAST - DEADBAND_SLOW) * t
+    local band = DEADBAND_SLOW + (DEADBAND_FAST - DEADBAND_SLOW) * t
+    if cameraMod() and band < CAMERA_DEADBAND then band = CAMERA_DEADBAND end
+    return band
 end
 
 -- REBUILD, BECAUSE MOVING DOES NOT WORK.
@@ -643,7 +673,7 @@ end
 
 local function onTick()
     local t = nowMs()
-    if (t - lastTick) < TICK_MS then return end
+    if (t - lastTick) < (cameraMod() and CAMERA_TICK_MS or TICK_MS) then return end
     lastTick = t
     pcall(removeRetired, t)
 

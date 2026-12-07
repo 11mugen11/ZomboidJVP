@@ -1,0 +1,157 @@
+module Base
+{
+	model JVPDefenderTarpCoverLid
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|defender_130_tarp_lid,
+		shader = damn_vehicle_shader,
+		static = FALSE,
+		scale = 0.1,
+	}
+
+	model JVPDefenderTarpCover
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|defender_130_tarp,
+		texture = Vehicles/Vehicles_JVPDefender_extra,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+	model JVPDefenderHardCoverLid
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|defender_130_hardCover_lid,
+		shader = damn_vehicle_shader,
+		static = FALSE,
+		scale = 0.1,
+	}
+
+	model JVPDefenderHardCover
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|defender_130_hardCover,
+		texture = Vehicles/Vehicles_JVPDefender_extra,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+	model JVPDefenderRollbar
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|defender_130_rollbar,
+		texture = Vehicles/Vehicles_JVPDefender_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+	template vehicle JVPDEF89TruckBedAddons
+	{
+		part JVPDEF89TruckBedAddon
+		{
+			model JVPDEF89TarpCoverLid
+			{
+				file = JVPDefenderTarpCoverLid,
+			}
+
+			model JVPDEF89TarpCover
+			{
+				file = JVPDefenderTarpCover,
+			}
+
+			model JVPDEF89HardCoverLid
+			{
+				file = JVPDefenderHardCoverLid,
+			}
+
+			model JVPDEF89HardCover
+			{
+				file = JVPDefenderHardCover,
+			}
+
+			model JVPDEF89Rollbar
+			{
+				file = JVPDefenderRollbar,
+			}
+
+			anim Close
+			{
+				anim = trunk_opening,
+				reverse = TRUE,
+				rate = 1.00,
+			}
+
+			anim Open
+			{
+				anim = trunk_opening,
+				
+				rate = 1.00,
+			}
+
+			anim Closed
+			{
+				anim = trunk_opening,
+				
+				animate = FALSE,
+			}
+
+			anim Opened
+			{
+				anim = trunk_opening,
+				reverse = TRUE,
+				animate = FALSE,
+			}
+		
+			category = bodywork,
+			door
+			{}
+			area = TruckBed,
+			itemType = Base.JVPDefenderTarpCover;Base.JVPDefenderHardCover;Base.JVPDefenderRollbarWithToolbox,
+			mechanicRequireKey = true,
+            durability = 5,
+			repairMechanic = true,
+            container
+			{
+				conditionAffectsCapacity = false,
+				test = DAMN.ContainerAccess.Roofrack,
+			}
+			table install
+			{
+				items
+				{
+					1
+					{
+						tags = Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 700,
+				skills = Mechanics:2,
+				recipes = Intermediate Mechanics,
+				test = Vehicles.InstallTest.Default,
+				complete = JVPDEF89.InstallComplete.TruckBedAddons130,
+			}
+			table uninstall
+			{
+				items
+				{
+					1
+					{
+						tags = Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 700,
+				skills = Mechanics:2,
+				recipes = Intermediate Mechanics,
+				test = Vehicles.UninstallTest.Default,
+				complete = JVPDEF89.UninstallComplete.TruckBedAddons130,
+			}
+			lua
+			{
+				create = JVPDEF89.Create.TruckBedAddons130,
+				init = JVPDEF89.Init.TruckBedAddons130,
+				update = Vehicles.Update.EngineDoor,
+			}
+		}
+	}
+}

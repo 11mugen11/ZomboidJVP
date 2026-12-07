@@ -20,5 +20,7 @@
   "Base.AviationManual2": "Aviation II: Levels 3-4",
   "Base.AviationManual3": "Aviation III: Levels 5-6",
   "Base.JVP_GenTrailerEarthing": "Generator Earthing Cable",
-  "Base.JVP_GenTrailerPowerUnit": "Trailer Generator Power Unit"
+  "Base.JVP_GenTrailerPowerUnit": "Trailer Generator Power Unit",
+  "Base.JVPRancherRoofRack": "Dash Rancher Roof Rack",
+  "Base.JVPAmbulanceRoofRack": "Ambulance Roof Rack"
 }

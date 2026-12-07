@@ -39,9 +39,49 @@ Mobile generator trailer
   bikinihorst, including two paints from its Extra Textures add-on. Requires
   "that DAMN Library" by KI5. Trunk capacity changed for this pack.
 
+Land Rover Defender 90 Apocalypse
+  Vehicle, parts, textures and scripts from the '89 Land Rover Defender mod by KI5
+  and bikinihorst (the Defender 90 only). Requires "that DAMN Library" by KI5.
+  Paint, wheels (the Navara's tyres), ride height, suspension, trunk capacity and
+  default parts changed for this pack.
+
 Toyota Land Cruiser 80 Series
   Vehicle, parts, textures and scripts from the '90 Toyota 80 Series Land Cruiser
   mod, originally by bolt and restored for B42 with thanks to beathoven. Silver
   paint, trunk capacity and acceleration changed for this pack.
+
+Hunter MRAP
+  Vehicle model, textures, mechanics overlay and armoured glass/bodywork scripts
+  from the Nyx Hunter mod (NATO sand variant). The M2 roof turret, its desert
+  armour and texture come from the U.S. M998 Humvee mod by Papa_Chad; turret
+  aiming, firing and the gunner seat use Papa_Chad's Military Tool Kit, which
+  this pack requires. Turret fitted to the Hunter's roof hatch, extra gunner
+  seat and Tenere rear carrier added for this pack.
+
+Military fuel, water and cargo trailers
+  Models, textures and tarp/cargo logic from BlizzardWolf's Military Fuel
+  Trailer, Military Water Trailer and Military Cargo Trailer mods. Repainted from
+  olive drab to the MRAP's sand; tank and cargo capacities, trailer mass,
+  suspension, parking brake and the MRAP tow hitch changed for this pack.
+  Fuel and water carrier systems, tank gauge and tyres use BlizzardWolf's
+  "BW - Vehicle Library", which this pack requires.
+
+EC135 air ambulance helicopter
+  Airframe model: "Eurocopter ec135 Politia - High-poly" by solid3ddd
+  https://sketchfab.com/3d-models/eurocopter-ec135-politia-high-poly-02373bff3f7f48bf8649805455fe4260
+  Licensed under Creative Commons Attribution 4.0 (CC BY 4.0)
+  http://creativecommons.org/licenses/by/4.0/
+  Air ambulance scheme after "EC 135" by GRIP420 (CC BY 4.0)
+  https://sketchfab.com/3d-models/ec-135-ec30f802c6ac43a8843948fbadb674d2
+  Game conversion, textures, pilot poses, sounds and Lua flight system from the
+  Heli Pack by RentCollectorClips. Changes for this pack: repainted yellow with
+  a blue rescue sweep, storage raised to 500, world spawns removed, seated pilot
+  pose files fixed so the crew sits in the cockpit instead of the floor.
+
+Bell 47G helicopter
+  Model, textures and engine / rotor sounds from "Bell Helicopters 47G" by MrChow
+  (MrChow Modding), a Farming Simulator 25 mod, converted for Project Zomboid in its
+  standard cargo-bench build. Flight system from the EC135 above (Heli Pack by
+  RentCollectorClips), with the Bell's own seats, rotor and airframe numbers.
 
 All original authors retain ownership of their work.

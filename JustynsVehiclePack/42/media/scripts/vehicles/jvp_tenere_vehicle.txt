@@ -3,7 +3,6 @@ module Base
     model JVP_TenereBody
     {
         mesh = vehicles/tenere/JVP_TenereBody,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -12,7 +11,6 @@ module Base
         {
 
         mesh = vehicles/tenere/JVP_TenereFrontWheel|JVP_TenereFrontWheel,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle_noreflect,
         invertX = FALSE,
         scale = 1.0,
@@ -22,7 +20,6 @@ module Base
         {
 
         mesh = vehicles/tenere/JVP_TenereRearWheel|JVP_TenereRearWheel,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle_noreflect,
         invertX = FALSE,
         scale = 1.0,
@@ -31,7 +28,6 @@ module Base
     model JVP_TenereFrontSuspension
     {
         mesh = vehicles/tenere/JVP_TenereFrontSuspension,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -39,7 +35,6 @@ module Base
     model JVP_TenereRearSuspension
     {
         mesh = vehicles/tenere/JVP_TenereRearSuspension,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -47,7 +42,6 @@ module Base
     model JVP_TenereSeat
     {
         mesh = vehicles/tenere/JVP_TenereSeat,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -55,7 +49,6 @@ module Base
     model JVP_TenerePassengerSeat
     {
         mesh = vehicles/tenere/JVP_TenerePassengerSeat,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1,
@@ -64,7 +57,6 @@ module Base
     model JVP_TenereBodyDetail01
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail01,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -72,7 +64,6 @@ module Base
     model JVP_TenereBodyDetail02
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail02,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -80,7 +71,6 @@ module Base
     model JVP_TenereBodyDetail03
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail03,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -88,7 +78,6 @@ module Base
     model JVP_TenereBodyDetail04
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail04,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -96,7 +85,6 @@ module Base
     model JVP_TenereBodyDetail05
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail05,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -104,7 +92,6 @@ module Base
     model JVP_TenereBodyDetail06
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail06,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -112,7 +99,6 @@ module Base
     model JVP_TenereBodyDetail07
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail07,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -120,7 +106,6 @@ module Base
     model JVP_TenereBodyDetail08
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail08,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -128,7 +113,6 @@ module Base
     model JVP_TenereBodyDetail09
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail09,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -136,7 +120,6 @@ module Base
     model JVP_TenereBodyDetail10
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail10,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -144,7 +127,6 @@ module Base
     model JVP_TenereBodyDetail11
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail11,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -152,7 +134,6 @@ module Base
     model JVP_TenereBodyDetail12
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail12,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -160,7 +141,6 @@ module Base
     model JVP_TenereBodyDetail13
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail13,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -168,7 +148,6 @@ module Base
     model JVP_TenereBodyDetail14
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail14,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -176,7 +155,6 @@ module Base
     model JVP_TenereBodyDetail15
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail15,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -184,7 +162,6 @@ module Base
     model JVP_TenereBodyDetail16
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail16,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -192,7 +169,6 @@ module Base
     model JVP_TenereBodyDetail17
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail17,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -200,7 +176,6 @@ module Base
     model JVP_TenereBodyDetail18
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail18,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -208,7 +183,6 @@ module Base
     model JVP_TenereBodyDetail19
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail19,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -216,7 +190,6 @@ module Base
     model JVP_TenereBodyDetail20
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail20,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -224,7 +197,6 @@ module Base
     model JVP_TenereBodyDetail21
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail21,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -232,7 +204,6 @@ module Base
     model JVP_TenereBodyDetail22
     {
         mesh = vehicles/tenere/JVP_TenereBodyDetail22,
-        texture = Vehicles/JVP_Tenere,
         shader = JVP_TenereGlass,
         invertX = FALSE,
         scale = 1.0,
@@ -240,7 +211,6 @@ module Base
     model JVP_TenereFrontSuspensionDetail01
     {
         mesh = vehicles/tenere/JVP_TenereFrontSuspensionDetail01,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -248,7 +218,6 @@ module Base
     model JVP_TenereRearSuspensionDetail01
     {
         mesh = vehicles/tenere/JVP_TenereRearSuspensionDetail01,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -256,7 +225,6 @@ module Base
     model JVP_TenereRearSuspensionDetail02
     {
         mesh = vehicles/tenere/JVP_TenereRearSuspensionDetail02,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle,
         invertX = FALSE,
         scale = 1.0,
@@ -264,7 +232,6 @@ module Base
     model JVP_TenereCargoDuffel
     {
         mesh = vehicles/tenere/JVP_TenereCargoDuffel,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle_noreflect,
         invertX = FALSE,
         scale = 1,
@@ -272,7 +239,6 @@ module Base
     model JVP_TenereSideCases
     {
         mesh = vehicles/tenere/JVP_TenereSideCases,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle_noreflect,
         invertX = FALSE,
         scale = 1,
@@ -414,7 +380,7 @@ module Base
         
             lua
             {
-                create = Vehicles.Create.Engine,
+                create = JVPBike.Paint.CreateEngine,
                 init = JVPBike.Handling.InitEngine,
                 update = Vehicles.Update.Engine,
                 checkEngine = Vehicles.CheckEngine.Engine,
@@ -1083,9 +1049,28 @@ module Base
             offset = 0.0000 -0.2500 0.0000,
         }
 
+        /* PAINT. One skin per colour, in this order everywhere it is listed (jvp_bike_paint.lua):
+           0 Tech Titanium, 1 Tenere blue, 2 forest green, 3 red, 4 dark grey. The part models carry
+           no texture of their own, so every panel follows the skin. */
         skin
         {
             texture = Vehicles/JVP_Tenere,
+        }
+        skin
+        {
+            texture = Vehicles/JVP_Tenere_Blue,
+        }
+        skin
+        {
+            texture = Vehicles/JVP_Tenere_Green,
+        }
+        skin
+        {
+            texture = Vehicles/JVP_Tenere_Red,
+        }
+        skin
+        {
+            texture = Vehicles/JVP_Tenere_Grey,
         }
 
         
@@ -1574,9 +1559,28 @@ module Base
             offset = 0.0000 -0.2500 0.0000,
         }
 
+        /* PAINT. One skin per colour, in this order everywhere it is listed (jvp_bike_paint.lua):
+           0 Tech Titanium, 1 Tenere blue, 2 forest green, 3 red, 4 dark grey. The part models carry
+           no texture of their own, so every panel follows the skin. */
         skin
         {
             texture = Vehicles/JVP_Tenere,
+        }
+        skin
+        {
+            texture = Vehicles/JVP_Tenere_Blue,
+        }
+        skin
+        {
+            texture = Vehicles/JVP_Tenere_Green,
+        }
+        skin
+        {
+            texture = Vehicles/JVP_Tenere_Red,
+        }
+        skin
+        {
+            texture = Vehicles/JVP_Tenere_Grey,
         }
 
         
@@ -2066,7 +2070,6 @@ module Base
     model JVP_TenereInvisible
     {
         mesh = vehicles/tenere/JVP_TenereInvisible|JVP_TenereInvisible,
-        texture = Vehicles/JVP_Tenere,
         shader = vehicle_noreflect,
         invertX = false,
         scale = 1,
@@ -2208,7 +2211,7 @@ module Base
         
             lua
             {
-                create = Vehicles.Create.Engine,
+                create = JVPBike.Paint.CreateEngine,
                 init = JVPBike.Handling.InitEngine,
                 update = Vehicles.Update.Engine,
                 checkEngine = Vehicles.CheckEngine.Engine,
@@ -2843,9 +2846,28 @@ module Base
             offset = 0.0000 -0.2500 0.0000,
         }
 
+        /* PAINT. One skin per colour, in this order everywhere it is listed (jvp_bike_paint.lua):
+           0 Tech Titanium, 1 Tenere blue, 2 forest green, 3 red, 4 dark grey. The part models carry
+           no texture of their own, so every panel follows the skin. */
         skin
         {
             texture = Vehicles/JVP_Tenere,
+        }
+        skin
+        {
+            texture = Vehicles/JVP_Tenere_Blue,
+        }
+        skin
+        {
+            texture = Vehicles/JVP_Tenere_Green,
+        }
+        skin
+        {
+            texture = Vehicles/JVP_Tenere_Red,
+        }
+        skin
+        {
+            texture = Vehicles/JVP_Tenere_Grey,
         }
 
         

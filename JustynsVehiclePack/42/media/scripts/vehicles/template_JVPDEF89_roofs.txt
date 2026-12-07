@@ -1,0 +1,85 @@
+module Base
+{
+	model JVPDefenderWolfHardRoof
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|wolf_hardcap,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+	}
+
+    model JVPDefenderWolfSoftRoof
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|wolf_softcap,
+		texture = Vehicles/Vehicles_JVPDefenderWolf_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+	template vehicle JVPDEF89RoofW
+	{
+		part JVPDEF89Roof
+        {
+        	model JVPDEF89RoofH
+			{
+                file = JVPDefenderWolfHardRoof,
+			}
+
+            model JVPDEF89RoofS
+			{
+                file = JVPDefenderWolfSoftRoof,
+			}
+
+			category = Other,
+			area = TireFrontRight,
+			itemType = Base.JVPDefenderWolfHardCover;Base.JVPDefenderWolfTarpCover,
+			mechanicRequireKey = false,
+             durability = 3,
+
+			table install
+			{
+                items
+                {
+                	1
+	            		{
+	                	tags = Wrench,
+	                	count = 1,
+	                	keep = true,
+						equip = primary,
+	            		}
+                	}
+
+                time = 150,
+                skills = Mechanics:1,
+                recipes = Intermediate Mechanics,
+                test = Vehicles.InstallTest.Default,
+                complete = JVPDEF89.InstallComplete.Roof,
+            }
+
+            table uninstall
+            {
+                items
+                {
+                    1
+                    	{
+			  			tags = Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+                    	}
+                	}
+
+				time = 150,
+				skills = Mechanics:1,
+				recipes = Intermediate Mechanics,
+			    test = Vehicles.UninstallTest.Default,
+			    complete = JVPDEF89.UninstallComplete.Roof,
+            }
+
+            lua
+            {
+				create = JVPDEF89.Create.Roof,
+				init = JVPDEF89.Init.Roof,
+			}
+		}
+	}
+}

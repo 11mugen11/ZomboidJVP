@@ -1,0 +1,76 @@
+Land Rover Defender 90 Apocalypse (Base.JVPDefender90), 2026-12-03 - not yet tested in game
+
+A copy of KI5's '89 Land Rover Defender (Workshop 3570973322, mod id 89defender, B42.20 files), Defender 90
+(two-door) only, renamed so it coexists with the original mod. Built on "that DAMN Library" (required).
+
+Renaming (tools: perl over the copied files)
+  89defender -> JVPDefender   (vehicle Base.JVPDefender90, items, models, textures, meshes, overlay images)
+  DEF89      -> JVPDEF89      (Lua global, DAMN part config namespace, templates, part ids, icons)
+  Kept as they are, because the DAMN Library owns them: the tyre items Base.89defenderTire2 /
+  89defenderDakarTire2 / 89defenderMilitaryTire2 (their copies were removed from JVPDefender_vehiclesitems.txt),
+  Vehicles_89defender_Wheels mesh, Vehicles/Objects_89defender_Wheel0-2 textures, Item_DEF89_tire0-2 icons.
+  Not copied: the 110, 110 utility, 130, 90 utility, Wolf and trailer vehicle scripts, their paints and
+  mechanics overlays, the bookstore magazine distribution, 89defender_client.lua (130/trailer tray covers
+  only), the IT translation. Templates, items, models and recipes for those variants are still in the copied
+  files (shared files), unused. The empty DAMN hook template DAMN89defender90 is no longer referenced.
+
+Files
+  42/media/scripts/vehicles/JVPDefender90.txt              vehicle (paint, lift, suspension, trunk)
+  42/media/scripts/vehicles/template_JVPDEF89_*.txt         KI5 part templates (tyre template: Pro Comp wheels)
+  42/media/scripts/vehicles/JVPDefender_{models,recipes,vehiclesitems}.txt
+  42/media/lua/server/JVPDefender_server.lua               DAMN part config: fixed apocalypse defaults
+  42/media/lua/shared/JVPDefender.lua                      trunk 400 + mass pin (new)
+  42/media/lua/shared/JVPDefenderSpawnList.lua             world spawns via JVPWorldSpawns (off by default)
+  42/media/lua/client/JVPDefender_armor.lua, client/Vehicles/ISUI/JVPDefender_CarMechanicsOverlay.lua,
+  42/media/lua/server/Vehicles/JVPDefender_VehicleDistro.lua, 42/media/lua/shared/JVPDefender_Icons.lua
+  common/media/models_X/vehicles/Vehicles_JVPDefender_{Body,Objects}.fbx, common/media/textures/...JVPDEF89/
+  JVPDefender..., common/media/ui/vehicles/mechanic overlay/JVPDefender90_*.png
+  Translations merged into Translate/EN/IG_UI.json (name "Land Rover Defender 90 Apocalypse", part names)
+  and Recipes.json.
+
+1. Paint: Tamar Blue only (Vehicles_JVPDefender90_Shell_tamarBlue.png, dark navy ~ rgb 16,32,48).
+
+2. Apocalypse kit, always fitted on a new Defender (JVPDefender_server.lua defaults instead of KI5's random
+   rolls): bull bar, rear bumper, short side steps, mud flaps, snorkel, roof rack, Dakar spare on the back
+   door, windscreen + rear windscreen armour, both door window plates, both rear side storage boxes.
+   DAMN applies each default once per part (mod data defaultPartSet_<part>), so removed parts stay removed.
+
+3. Wheels + lift (same tyre as the Navara / Rancher Overland / Camel Discovery)
+   - template_JVPDEF89_tire.txt: models JVPDefenderProCompLeft/Right = the Navara's sided wheel meshes with the
+     Navara skin (Vehicles_JVPNavara_Shell), shader damn_wheel_shader (not a vehicle shader, so it uses the
+     part texture; static mesh, fine in iso). Every tyre item shows this wheel. Scale 1.026.
+   - Navara mesh: radius 0.4239, width 0.335 at scale 1. KI5 stock tyre mesh: radius 0.399, width 0.297
+     (scale 0.1 FBX); stock physics radius 0.37.
+   - Physics radius 0.37 -> 0.435, width 0.26 -> 0.34 (both match the mesh; x 0.9 scale = 0.39 m radius).
+   - Mounts y -0.4444 -> -0.4324: down 0.036 (mesh radius growth, keeps the tyre-top gap to the arches), up
+     0.048 (stiffer springs sag 0.043 m less, / 0.9). Body ~9 cm higher.
+   - Suspension: the Navara fix - rollInfluence 0.96 -> 0.2, stiffness 36 -> 100, compression 3.85 -> 5.0,
+     damping 2.85 -> 6.0. offroadEfficiency 1.15 -> 1.5 (the Camel's).
+   - The spare on the back door is still KI5's (Dakar) wheel.
+
+4. Trunk 400 (KI5 100): part JVPDEF89Trunk capacity 400, conditionAffectsCapacity false, and
+   JVPDefender.TrunkCreate/TrunkInit raise the damnCraft.Trunk item's MaxCapacity (it caps the container).
+
+5. Cargo does not change the physics: BaseVehicle.updateTotalMass sets mass = script mass + container contents
+   + part items; JVPDefender.lua pins the mass back to getInitialMass() (750) every tick for any Defender a
+   local player is in (driver's client simulates it). Armour/part items no longer add weight either.
+
+6. 2026-12-04 fix (user screenshot: front wings and roof invisible in every view): the 90 draws three models KI5
+   defines in 89defender110.txt, which was not copied - JVPDefenderBase (mesh defender_body: wings, roof,
+   bulkhead; GloveBox model defcommonbod), JVPDefenderInterior (defender_interior; defint) and JVPDefender110Exhaust
+   (defender_110_muffler; Muffler model def90exh). Now defined at the top of JVPDefender90.txt. Every other model
+   reference in the Defender scripts resolves.
+
+7. 2026-12-06 bull bar (user: "the defender is missing its bull bar from the original mod"). Assets and the DAMN
+   config match KI5's (default Base.JVPDefenderBullbarFrontA, model FrontBullbarA); no error in console.txt. DAMN
+   only shows a part model from its init/install functions and only while an item is fitted, and applies the
+   default once per part, so an empty slot or a model out of step with the item never recovered. Now part
+   DAMNBumperFront's init is JVPDefender.FrontInit (JVPDefender90.txt; create repeated there because a part's lua
+   block replaces the template's whole function map): DAMN's init, then once per vehicle (mod data
+   JVPBullbarRepair, server/SP) the bull bar is fitted if the slot is empty or holds the plain bumper, then
+   JVPDefender.syncFront shows exactly the fitted item's model. The client tick (pin loop) also syncs the
+   Defender a local player is in or next to.
+
+Not done / check in game: the bull bar shows on the existing Defender after loading the save, tyre clearance at full steering lock and on suspension compression, ride height,
+that every default part appears on a freshly spawned Defender, trunk shows 400, mass stays 750 when loaded
+(car:getMass() in the debug console), mechanics overlay images.

@@ -3,8 +3,7 @@
 require "Cessna172/C172Variants"
 local S = {}
 JVPSeatAlignment = S
-local rovers = { ["Base.lrdisco1"]=true, ["Base.lrdisco1camel"]=true,
-                 ["Base.lrdisco1bbar"]=true }
+local rovers = { ["Base.lrdisco1camel"]=true }   -- the only Discovery since 2026-11-26
 local poseVars = {"JVP_BIKEType", "JVP_BIKEPassenger",
                   "JVP_BIKEMotion", "JVP_BIKESide"}
 local localPos
@@ -14,6 +13,20 @@ function S.update(c)
     local v = c:getVehicle()
     local script = v and v:getScript()
     if not script then return end
+    -- EC135 air ambulance (2026-12-03): drop leftover bike / Cessna poses, which would outrank its
+    -- seat clip; JVPEC135/PilotView.lua owns its own pose variable and roots.
+    -- Bell 47G (2026-12-03): the same, plus the other helicopter's pose variable (each one's clips are
+    -- player-vehicle idle/exit nodes keyed only on that variable, so a leftover would play in the other).
+    local full = script:getFullName()
+    if full == "Base.JVPEC135Helicopter" or full == "Base.JVPBell47Helicopter" then
+        for _, key in ipairs(poseVars) do
+            if c:getVariableString(key) ~= "" then c:clearVariable(key) end
+        end
+        if c:getVariableString("C172Pose") ~= "" then c:clearVariable("C172Pose") end
+        local other = full == "Base.JVPEC135Helicopter" and "JVPBell47Pose" or "JVPEC135Pose"
+        if c:getVariableString(other) ~= "" then c:clearVariable(other) end
+        return
+    end
     local aircraft = C172Variants.isVehicle(v)
     if not aircraft and not rovers[script:getFullName()] then return end
     for _, key in ipairs(poseVars) do

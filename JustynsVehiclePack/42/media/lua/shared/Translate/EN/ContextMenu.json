@@ -1,5 +1,7 @@
 {
   "ContextMenu_JVPGenStart": "Start generator",
   "ContextMenu_JVPGenSpotlightOn": "Turn spotlights on",
-  "ContextMenu_JVPGenSpotlightOff": "Turn spotlights off"
+  "ContextMenu_JVPGenSpotlightOff": "Turn spotlights off",
+  "ContextMenu_JVPCargo_RollUp": "Roll Up Tarp",
+  "ContextMenu_JVPCargo_RollDown": "Roll Down Tarp"
 }

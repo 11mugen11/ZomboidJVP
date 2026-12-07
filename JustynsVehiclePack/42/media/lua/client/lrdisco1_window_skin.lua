@@ -1,7 +1,7 @@
 -- Both retained skins now have original glass and a fitted rendered cabin.
 LRDiscoWindowSkin = LRDiscoWindowSkin or {}
 local W = LRDiscoWindowSkin
-local kinds = { ["Base.lrdisco1"]=true, ["Base.lrdisco1camel"]=true, ["Base.lrdisco1bbar"]=true }
+local kinds = { ["Base.lrdisco1camel"]=true }   -- the only Discovery since 2026-11-26
 local last = -1000
 function W.Apply(v)
     local script = v and v:getScript()

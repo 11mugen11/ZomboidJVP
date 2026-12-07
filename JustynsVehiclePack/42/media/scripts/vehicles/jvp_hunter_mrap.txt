@@ -1,0 +1,1472 @@
+module Base
+{
+	model JVPHunterBase
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Body,
+		shader = vehicle,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterWindshield
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Windshield,
+		shader = vehicle,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterWindshieldCracked1
+	{
+		mesh = vehicles/Vehicles_JVPHunter_WindshieldCracked1,
+		shader = vehicle,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterWindshieldCracked2
+	{
+		mesh = vehicles/Vehicles_JVPHunter_WindshieldCracked2,
+		shader = vehicle,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterWindowFrontLeft
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Doors|WindowFrontLeft_mesh,
+		shader = vehicle,
+		static = false,
+		boneWeight = DoorFrontLeft_bone 1.0,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterWindowFrontLeftCracked1
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Doors|WindowFrontLeftCracked1_mesh,
+		shader = vehicle,
+		static = false,
+		boneWeight = DoorFrontLeft_bone 1.0,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterWindowFrontLeftCracked2
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Doors|WindowFrontLeftCracked2_mesh,
+		shader = vehicle,
+		static = false,
+		boneWeight = DoorFrontLeft_bone 1.0,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterWindowFrontRight
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Doors|WindowFrontRight_mesh,
+		shader = vehicle,
+		static = false,
+		boneWeight = DoorFrontRight_bone 1.0,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterWindowFrontRightCracked1
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Doors|WindowFrontRightCracked1_mesh,
+		shader = vehicle,
+		static = false,
+		boneWeight = DoorFrontRight_bone 1.0,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterWindowFrontRightCracked2
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Doors|WindowFrontRightCracked2_mesh,
+		shader = vehicle,
+		static = false,
+		boneWeight = DoorFrontRight_bone 1.0,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterWindowRearLeft
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Doors|WindowRearLeft_mesh,
+		shader = vehicle,
+		static = false,
+		boneWeight = DoorRearLeft_bone 1.0,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterWindowRearLeftCracked1
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Doors|WindowRearLeftCracked1_mesh,
+		shader = vehicle,
+		static = false,
+		boneWeight = DoorRearLeft_bone 1.0,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterWindowRearLeftCracked2
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Doors|WindowRearLeftCracked2_mesh,
+		shader = vehicle,
+		static = false,
+		boneWeight = DoorRearLeft_bone 1.0,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterWindowRearRight
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Doors|WindowRearRight_mesh,
+		shader = vehicle,
+		static = false,
+		boneWeight = DoorRearRight_bone 1.0,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterWindowRearRightCracked1
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Doors|WindowRearRightCracked1_mesh,
+		shader = vehicle,
+		static = false,
+		boneWeight = DoorRearRight_bone 1.0,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterWindowRearRightCracked2
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Doors|WindowRearRightCracked2_mesh,
+		shader = vehicle,
+		static = false,
+		boneWeight = DoorRearRight_bone 1.0,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterDoorFrontLeft
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Doors|DoorFrontLeft_mesh,
+		shader = vehicle,
+		static = false,
+		boneWeight = DoorFrontLeft_bone 1.0,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterDoorFrontRight
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Doors|DoorFrontRight_mesh,
+		shader = vehicle,
+		static = false,
+		boneWeight = DoorFrontRight_bone 1.0,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterDoorRearLeft
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Doors|DoorRearLeft_mesh,
+		shader = vehicle,
+		static = false,
+		boneWeight = DoorRearLeft_bone 1.0,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterDoorRearRight
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Doors|DoorRearRight_mesh,
+		shader = vehicle,
+		static = false,
+		boneWeight = DoorRearRight_bone 1.0,
+		invertX = TRUE,
+		scale = 1,
+	}
+	model JVPHunterfrontwheelleft
+	{
+		mesh = Vehicles_JVPHunter_Wheel,
+		texture = Vehicles/Vehicles_JVPHunter_Wheel,
+		shader = vehiclewheel,
+	}
+	model JVPHunterfrontwheelright
+	{
+		mesh = Vehicles_JVPHunter_Wheel,
+		texture = Vehicles/Vehicles_JVPHunter_Wheel,
+		shader = vehiclewheel,
+	}
+	model JVPHunterbackwheelleft
+	{
+		mesh = Vehicles_JVPHunter_Wheel,
+		texture = Vehicles/Vehicles_JVPHunter_Wheel,
+		shader = vehiclewheel,
+	}
+	model JVPHunterbackwheelright
+	{
+		mesh = Vehicles_JVPHunter_Wheel,
+		texture = Vehicles/Vehicles_JVPHunter_Wheel,
+		shader = vehiclewheel,
+	}
+
+	/* M2 roof turret (Vehicles_JVPHunter_Turret.fbx, the desert M2 turret set). One skeleton:
+	   Bone_Base_Turrent turns the ring/armour (part anims Turrent_002 .. Turrent_360, played by the
+	   Military Tool Kit aim code), Bone_Cannon carries the gun and its ammo belt.
+	   The mesh is in centimetres (scale 0.01 -> metres).
+	   Texture: the turret meshes' UVs now point into free, mask-empty texels of the Hunter skin
+	   (Vehicles_JVPHunter_Sand.png), where the turret texture is painted at its native resolution
+	   (tools/meshprobe/TurretPack.cs: one move per mesh piece, binary FBX rewritten with only the UV
+	   arrays changed; PackCheck.cs verifies it). So a plain vehicle shader works everywhere: the game
+	   only gives skinned parts their bones on the vehicle-shader path, vehicle shaders only see the
+	   vehicle's own textures, and Project Viewpoint draws vehicle-shader parts from the vehicle skin and
+	   mask too. Colours: armour, gun shield and the tan ring parts recoloured to the MRAP paint (median
+	   70,68,60); the muzzle flash repainted white-yellow-orange. */
+	model JVPHunterTurret
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Turret|Turrent,
+		shader = vehicle_noreflect,
+		invertX = FALSE,
+		invertY = FALSE,
+		scale = 0.01,
+		static = FALSE,
+		boneWeight = Bone_Base_Turrent 1.0,
+	}
+	model JVPHunterTurretArmor
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Turret|Turrent_Armor_Desert,
+		shader = vehicle_noreflect,
+		invertX = FALSE,
+		invertY = FALSE,
+		scale = 0.01,
+		static = FALSE,
+		boneWeight = Bone_Base_Turrent 1.0,
+	}
+	model JVPHunterGunShield
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Turret|M2_Armor_Desert,
+		shader = vehicle_noreflect,
+		invertX = FALSE,
+		invertY = FALSE,
+		scale = 0.01,
+		static = FALSE,
+		boneWeight = Bone_Base_Turrent 1.0,
+	}
+	model JVPHunterM2
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Turret|Turrent_M2,
+		shader = vehicle_noreflect,
+		invertX = FALSE,
+		invertY = FALSE,
+		scale = 0.01,
+		static = FALSE,
+		boneWeight = Bone_Cannon 1.0,
+	}
+	model JVPHunterM2Muzzle
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Turret|Muzzle,
+		shader = vehicle_noreflect,
+		invertX = FALSE,
+		invertY = FALSE,
+		scale = 0.01,
+		static = FALSE,
+		boneWeight = Bone_Base_Turrent 1.0,
+	}
+	model JVPHunterM2Ammo
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Turret|Turrent_Ammo,
+		shader = vehicle_noreflect,
+		invertX = FALSE,
+		invertY = FALSE,
+		scale = 0.01,
+		static = FALSE,
+		boneWeight = Bone_Cannon 1.0,
+	}
+	model JVPHunterM2AmmoBox
+	{
+		mesh = vehicles/Vehicles_JVPHunter_Turret|Turrent_Ammo_Box,
+		shader = vehicle_noreflect,
+		invertX = FALSE,
+		invertY = FALSE,
+		scale = 0.01,
+		static = FALSE,
+		boneWeight = Bone_Cannon 1.0,
+	}
+
+	/* Hunter MRAP with an M2 roof turret (Base.JVPHunterMRAP), NATO sand.
+	   Turret, gun, gunner seat and aiming come from the Military Tool Kit (required mod):
+	   the gunner must be seat index 1, so passengers are listed FrontLeft, Gunner, FrontRight,
+	   RearLeft, RearRight, and the turret/gun parts keep the tool kit's part ids
+	   (Turrent, Browning_M2, MachinegunAmmoBox, MachinegunAmmo).
+	   The Tenere loads crosswise behind the rear door like the Camel Discovery (JVPHunterCarrier.lua). */
+	vehicle JVPHunterMRAP
+	{
+		mechanicType = 2,
+		offRoadEfficiency = 2.0,
+		engineRepairLevel = 5,
+		playerDamageProtection = 0.4,
+
+		model
+		{
+			file = JVPHunterBase,
+			scale = 1.2900,
+			offset = 0.0000 0.1318 0.0310,
+		}
+
+		skin
+		{
+			texture = Vehicles/Vehicles_JVPHunter_Sand,
+		}
+
+		textureRust = Vehicles/Veh_Rust,
+		textureMask = Vehicles/Vehicles_JVPHunter_Mask,
+		textureLights = Vehicles/Vehicles_JVPHunter_Lights,
+		textureDamage1Overlay = Vehicles/Veh_Blood_Mask,
+		textureDamage1Shell = Vehicles/Veh_Damage1,
+		textureDamage2Overlay = Vehicles/Veh_Blood_Hvy,
+		textureDamage2Shell = Vehicles/Veh_Damage2,
+
+		sound
+		{
+			horn = VehicleHornStandard,
+		}
+
+		extents = 1.6997 1.2326 4.1206,
+		mass = 1350,
+		physicsChassisShape = 1.6997 1.2326 4.1206,
+		/* Custom collision box: its bottom sits ~0.5 m above the ground (no false hits when braking). */
+		useChassisPhysicsCollision = false,
+
+		physics box
+		{
+			offset = 0.0000 0.8920 -0.0917,
+			extents = 1.6657 1.0780 4.0381,
+			rotate = 0.0 0.0 0.0,
+		}
+
+		centerOfMassOffset = 0.0000 0.6512 -0.0620,
+		shadowExtents = 1.7337 3.9557,
+		shadowOffset = 0.0000 -0.0297,
+		engineForce = 6300,
+		engineQuality = 80,
+		engineLoudness = 90,
+		maxSpeed = 105f,
+		gearRatioCount = 3,
+		gearRatioR = 7.09,
+		gearRatio1 = 7.44,
+		gearRatio2 = 2.29,
+		gearRatio3 = 1,
+		brakingForce = 70,
+		rollInfluence = 0.5f,
+		steeringIncrement = 0.04,
+		steeringClamp = 0.3,
+		suspensionStiffness = 80,
+		suspensionCompression = 4.94,
+		suspensionDamping = 6.30,
+		maxSuspensionTravelCm = 20,
+		suspensionRestLength = 0.2,
+		wheelFriction = 1.4f,
+		frontEndHealth = 1800,
+		rearEndHealth = 1100,
+		seats = 5,
+
+		wheel FrontLeft
+		{
+			front = true,
+			offset = 0.6909 -0.1121 1.2321,
+			radius = 0.38,
+			width = 0.30,
+		}
+
+		wheel FrontRight
+		{
+			front = true,
+			offset = -0.6909 -0.1121 1.2321,
+			radius = 0.38,
+			width = 0.30,
+		}
+
+		wheel RearLeft
+		{
+			front = false,
+			offset = 0.6909 -0.1121 -1.2863,
+			radius = 0.38,
+			width = 0.30,
+		}
+
+		wheel RearRight
+		{
+			front = false,
+			offset = -0.6909 -0.1121 -1.2863,
+			radius = 0.38,
+			width = 0.30,
+		}
+
+		/* Passenger order = seat index. The Military Tool Kit only lets seat 1 aim and fire, and only
+		   seat 1 can open the gun's ammo container, so the gunner is listed second.
+
+		   SAFE CABIN: every passenger's area is JVPHunterSealedCabin, an area this vehicle never
+		   defines. The only engine check that lets a zombie hurt someone sitting in a vehicle is
+		   AttackVehicleState.isPassengerExposed: the zombie must stand in the seat's passenger area
+		   (BaseVehicle.isInArea, which is false for an undefined area) AND the seat's door must be
+		   missing/open or its window broken. With no such area it is never true, so zombies can only
+		   thump the bodywork and glass: nobody inside can be bitten or scratched, doors open or not.
+		   Passenger areas are used for nothing else (getting in/out uses the "position outside"
+		   areas, which stay the real door areas). */
+		passenger FrontLeft
+		{
+			position inside
+			{
+				offset = 0.3267 0.5176 0.0272,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			position outside
+			{
+				offset = 1.0829 -0.5581 0.1770,
+				rotate = 0.0000 0.0000 0.0000,
+				area = SeatFrontLeft,
+			}
+
+			door = DoorFrontLeft,
+			area = JVPHunterSealedCabin,
+
+			switchSeat Gunner
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+
+			switchSeat FrontRight
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+
+			switchSeat RearLeft
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+
+			switchSeat RearRight
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+		}
+
+		/* Gunner: stands in the roof hatch under the turret (turret pivot z -0.414, vehicle space).
+		   Root height keeps the same 1.12 m from the root to the turret ring as on the tool kit's
+		   Humvee, so its standing M2 aim poses line up with the gun. Gets in/out by the rear right door. */
+		passenger Gunner
+		{
+			position inside
+			{
+				offset = 0.0000 0.5190 -0.4190,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			position outside
+			{
+				offset = -1.0829 -0.5581 -0.5075,
+				rotate = 0.0000 0.0000 0.0000,
+				area = SeatRearRight,
+			}
+
+			door = DoorRearRight,
+			area = JVPHunterSealedCabin,
+			showPassenger = true,
+
+			switchSeat FrontLeft
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+
+			switchSeat FrontRight
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+
+			switchSeat RearLeft
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+
+			switchSeat RearRight
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+		}
+
+		passenger FrontRight
+		{
+			position inside
+			{
+				offset = -0.3653 0.5176 -0.0008,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			position outside
+			{
+				offset = -1.0829 -0.5581 0.1770,
+				rotate = 0.0000 0.0000 0.0000,
+				area = SeatFrontRight,
+			}
+
+			door = DoorFrontRight,
+			area = JVPHunterSealedCabin,
+
+			switchSeat FrontLeft
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+
+			switchSeat Gunner
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+
+			switchSeat RearLeft
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+
+			switchSeat RearRight
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+		}
+
+		passenger RearLeft
+		{
+			position inside
+			{
+				offset = 0.3356 0.5176 -0.6850,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			position outside
+			{
+				offset = 1.0829 -0.5581 -0.5075,
+				rotate = 0.0000 0.0000 0.0000,
+				area = SeatRearLeft,
+			}
+
+			door = DoorRearLeft,
+			area = JVPHunterSealedCabin,
+
+			switchSeat FrontLeft
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+
+			switchSeat Gunner
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+
+			switchSeat FrontRight
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+
+			switchSeat RearRight
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+		}
+
+		passenger RearRight
+		{
+			position inside
+			{
+				offset = -0.3653 0.5176 -0.7145,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			position outside
+			{
+				offset = -1.0829 -0.5581 -0.5075,
+				rotate = 0.0000 0.0000 0.0000,
+				area = SeatRearRight,
+			}
+
+			door = DoorRearRight,
+			area = JVPHunterSealedCabin,
+
+			switchSeat FrontLeft
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+
+			switchSeat Gunner
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+
+			switchSeat FrontRight
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+
+			switchSeat RearLeft
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+				sound = VehicleChangeSeat,
+			}
+		}
+
+		/* Same enter/exit/door animations as the vanilla passenger template. */
+		passenger *
+		{
+			hasRoof = true,
+
+			anim enter
+			{
+				anim = Climb_WindowA,
+				rate = 0.33,
+			}
+
+			anim idle
+			{
+				anim = Idle,
+				rate = 1.0,
+			}
+
+			anim exit
+			{
+				anim = Climb_WindowB,
+				rate = 0.23,
+			}
+
+			anim openDoor
+			{
+				anim = WindowOpenSuccess,
+				rate = 0.3,
+			}
+
+			anim closeDoor
+			{
+				anim = Attack_Shove,
+				rate = 0.3,
+			}
+		}
+
+		area Engine
+		{
+			xywh = 0.0000 2.2321 1.1898 0.4031,
+		}
+
+		area TruckBed
+		{
+			xywh = 0.0000 -2.2915 1.1898 0.4031,
+		}
+
+		area GasTank
+		{
+			xywh = 1.0514 -0.6478 0.4031 0.4031,
+		}
+
+		area TireFrontLeft
+		{
+			xywh = 1.0514 1.2321 0.4031 0.4031,
+		}
+
+		area TireFrontRight
+		{
+			xywh = -1.0514 1.2321 0.4031 0.4031,
+		}
+
+		area TireRearLeft
+		{
+			xywh = 1.0514 -1.2863 0.4031 0.4031,
+		}
+
+		area TireRearRight
+		{
+			xywh = -1.0514 -1.2863 0.4031 0.4031,
+		}
+
+		area SeatFrontLeft
+		{
+			xywh = 0.9029 0.1770 0.4031 0.6853,
+		}
+
+		area SeatFrontRight
+		{
+			xywh = -0.9029 0.1770 0.4031 0.6853,
+		}
+
+		area SeatRearLeft
+		{
+			xywh = 0.9029 -0.5075 0.4031 0.6175,
+		}
+
+		area SeatRearRight
+		{
+			xywh = -0.9029 -0.5075 0.4031 0.6175,
+		}
+
+		/* Side cargo reach: the rear half of each side, from the rear door back past the rear wheel.
+		   The trunk and tool storage open from here as well as from the rear (JVPHunterStorage.lua),
+		   so they stay usable with the Tenere on the rear carrier. */
+		area JVPHunterCargoLeft
+		{
+			xywh = 0.9500 -1.3000 0.6000 1.7000,
+		}
+
+		area JVPHunterCargoRight
+		{
+			xywh = -0.9500 -1.3000 0.6000 1.7000,
+		}
+
+		template = Trunk/part/TruckBed,
+		template = TrunkDoor,
+		template = Seat/part/SeatFrontLeft,
+		template = Seat/part/SeatFrontRight,
+		template = Seat/part/SeatRearLeft,
+		template = Seat/part/SeatRearRight,
+
+		/* Gunner's seat: an ordinary car seat part (the game only lets a passenger use a seat whose
+		   part holds a seat item). Written out in full, like the vanilla Seat template's Seat* entry. */
+		part SeatGunner
+		{
+			category = seat,
+			itemType = Base.NormalCarSeat,
+			mechanicRequireKey = true,
+			durability = 3,
+			mechanicArea = Interior,
+			area = SeatRearRight,
+
+			container
+			{
+				seat = Gunner,
+				test = Vehicles.ContainerAccess.Seat,
+				soundMap = ContainerPut VehicleCarseatTransferItem,
+				soundMap = ContainerTake VehicleCarseatTransferItem,
+			}
+
+			table install
+			{
+				items
+				{
+					1
+					{
+						tags = base:screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+
+				time = 300,
+				skills = Mechanics:1,
+				recipes = Basic Mechanics,
+				test = Vehicles.InstallTest.Default,
+			}
+
+			table uninstall
+			{
+				items
+				{
+					1
+					{
+						tags = base:screwdriver,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+
+				time = 300,
+				skills = Mechanics:1,
+				recipes = Basic Mechanics,
+				test = Vehicles.UninstallTest.Default,
+				requireEmpty = true,
+			}
+
+			lua
+			{
+				create = Vehicles.Create.Default,
+			}
+		}
+
+		part Seat*
+		{
+			table install
+			{
+				skills = Mechanics:2,
+				recipes = Intermediate Mechanics,
+			}
+
+			table uninstall
+			{
+				skills = Mechanics:2,
+				recipes = Intermediate Mechanics,
+			}
+		}
+
+		/* Trunk: 500 capacity, opens from the rear (rear door open, as vanilla) or from either side's
+		   cargo area (that side's rear door unlocked), see Vehicles.ContainerAccess.JVPHunterCargo. */
+		part TruckBed
+		{
+			container
+			{
+				capacity = 500,
+				test = Vehicles.ContainerAccess.JVPHunterCargo,
+			}
+		}
+
+		/* Tool storage: a second 100-capacity box for quick-access items, always fitted (no item,
+		   hidden from the mechanics window), same rear/side access as the trunk. */
+		part JVPToolStorage
+		{
+			category = nodisplay,
+			area = TruckBed,
+
+			container
+			{
+				capacity = 100,
+				test = Vehicles.ContainerAccess.JVPHunterCargo,
+			}
+		}
+
+		part GloveBox
+		{
+			area = SeatFrontRight,
+			itemType = Base.GloveBox,
+			mechanicRequireKey = true,
+
+			container
+			{
+				capacity = 7,
+				test = Vehicles.ContainerAccess.GloveBox,
+			}
+
+			lua
+			{
+				create = Vehicles.Create.Default,
+			}
+		}
+
+		template = GasTank,
+
+		part GasTank
+		{
+			install
+			{
+				skills = Mechanics:7,
+				recipes = Intermediate Mechanics,
+			}
+
+			uninstall
+			{
+				skills = Mechanics:7,
+				recipes = Intermediate Mechanics,
+			}
+		}
+
+		template = Battery,
+		template = Engine,
+		template = Muffler,
+
+		part Muffler
+		{
+			table install
+			{
+				recipes = Intermediate Mechanics,
+			}
+
+			table uninstall
+			{
+				recipes = Intermediate Mechanics,
+			}
+		}
+
+		template = EngineDoor,
+
+		part EngineDoor
+		{
+			table install
+			{
+				recipes = Intermediate Mechanics,
+			}
+
+			table uninstall
+			{
+				recipes = Intermediate Mechanics,
+			}
+		}
+
+		part Heater
+		{
+			category = engine,
+
+			lua
+			{
+				update = Vehicles.Update.Heater,
+			}
+		}
+
+		part PassengerCompartment
+		{
+			category = nodisplay,
+
+			lua
+			{
+				update = Vehicles.Update.PassengerCompartment,
+			}
+		}
+
+		template = Windshield/part/Windshield,
+
+		part Windshield*
+		{
+			table install
+			{
+				recipes = Intermediate Mechanics,
+			}
+
+			table uninstall
+			{
+				recipes = Intermediate Mechanics,
+			}
+		}
+
+		template = Window/part/WindowFrontLeft,
+		template = Window/part/WindowFrontRight,
+		template = Window/part/WindowRearRight,
+		template = Window/part/WindowRearLeft,
+
+		part Window*
+		{
+			/* armoured vehicle: fixed windows */
+			window
+			{
+				openable = false,
+			}
+
+			table install
+			{
+				recipes = Intermediate Mechanics,
+			}
+
+			table uninstall
+			{
+				recipes = Intermediate Mechanics,
+			}
+		}
+
+		part Windshield
+		{
+			model Default
+			{
+				file = JVPHunterWindshield,
+				offset = 0.0 0.0 0.0,
+				rotate = 0.0 0.0 0.0,
+			}
+		}
+
+		part WindowFrontLeft
+		{
+			model Default
+			{
+				file = JVPHunterWindowFrontLeft,
+				offset = 0.0 0.0 0.0,
+				rotate = 0.0 0.0 0.0,
+			}
+		}
+
+		part WindowFrontRight
+		{
+			model Default
+			{
+				file = JVPHunterWindowFrontRight,
+				offset = 0.0 0.0 0.0,
+				rotate = 0.0 0.0 0.0,
+			}
+		}
+
+		part WindowRearLeft
+		{
+			model Default
+			{
+				file = JVPHunterWindowRearLeft,
+				offset = 0.0 0.0 0.0,
+				rotate = 0.0 0.0 0.0,
+			}
+		}
+
+		part WindowRearRight
+		{
+			model Default
+			{
+				file = JVPHunterWindowRearRight,
+				offset = 0.0 0.0 0.0,
+				rotate = 0.0 0.0 0.0,
+			}
+		}
+
+		/* cracked glass: a separate part that is never destroyed (the game hides the models of a
+		   destroyed part), hidden from the mechanics window; shown by JVPHunter_Windows.lua */
+		part HunterGlassCracks
+		{
+			category = nodisplay,
+			model WindshieldC1
+			{
+				file = JVPHunterWindshieldCracked1,
+				offset = 0.0 0.0 0.0,
+				rotate = 0.0 0.0 0.0,
+			}
+			model WindshieldC2
+			{
+				file = JVPHunterWindshieldCracked2,
+				offset = 0.0 0.0 0.0,
+				rotate = 0.0 0.0 0.0,
+			}
+		}
+
+		template = Door/part/DoorFrontLeft,
+		template = Door/part/DoorFrontRight,
+		template = Door/part/DoorRearLeft,
+		template = Door/part/DoorRearRight,
+
+		part Door*
+		{
+			table install
+			{
+				recipes = Intermediate Mechanics,
+			}
+
+			table uninstall
+			{
+				recipes = Intermediate Mechanics,
+			}
+		}
+
+		/* animated doors: one animated model per door, with the window glass and cracks following it */
+		part HunterGlassCracksFrontLeft
+		{
+			category = nodisplay,
+			parent = DoorFrontLeft,
+			model WindowFrontLeftC1
+			{
+				file = JVPHunterWindowFrontLeftCracked1,
+			}
+			model WindowFrontLeftC2
+			{
+				file = JVPHunterWindowFrontLeftCracked2,
+			}
+		}
+
+		part HunterGlassCracksFrontRight
+		{
+			category = nodisplay,
+			parent = DoorFrontRight,
+			model WindowFrontRightC1
+			{
+				file = JVPHunterWindowFrontRightCracked1,
+			}
+			model WindowFrontRightC2
+			{
+				file = JVPHunterWindowFrontRightCracked2,
+			}
+		}
+
+		part HunterGlassCracksRearLeft
+		{
+			category = nodisplay,
+			parent = DoorRearLeft,
+			model WindowRearLeftC1
+			{
+				file = JVPHunterWindowRearLeftCracked1,
+			}
+			model WindowRearLeftC2
+			{
+				file = JVPHunterWindowRearLeftCracked2,
+			}
+		}
+
+		part HunterGlassCracksRearRight
+		{
+			category = nodisplay,
+			parent = DoorRearRight,
+			model WindowRearRightC1
+			{
+				file = JVPHunterWindowRearRightCracked1,
+			}
+			model WindowRearRightC2
+			{
+				file = JVPHunterWindowRearRightCracked2,
+			}
+		}
+
+		part DoorFrontLeft
+		{
+			model Default
+			{
+				file = JVPHunterDoorFrontLeft,
+			}
+			anim Close
+			{
+				anim = DoorFrontLeft_closing,
+				rate = 1.5,
+			}
+			anim Open
+			{
+				anim = DoorFrontLeft_closing,
+				reverse = true,
+				rate = 1.0,
+			}
+			anim Closed
+			{
+				anim = DoorFrontLeft_closing,
+				reverse = true,
+				animate = false,
+			}
+			anim Opened
+			{
+				anim = DoorFrontLeft_closing,
+				animate = false,
+			}
+		}
+
+		part DoorFrontRight
+		{
+			model Default
+			{
+				file = JVPHunterDoorFrontRight,
+			}
+			anim Close
+			{
+				anim = DoorFrontRight_closing,
+				rate = 1.5,
+			}
+			anim Open
+			{
+				anim = DoorFrontRight_closing,
+				reverse = true,
+				rate = 1.0,
+			}
+			anim Closed
+			{
+				anim = DoorFrontRight_closing,
+				reverse = true,
+				animate = false,
+			}
+			anim Opened
+			{
+				anim = DoorFrontRight_closing,
+				animate = false,
+			}
+		}
+
+		part DoorRearLeft
+		{
+			model Default
+			{
+				file = JVPHunterDoorRearLeft,
+			}
+			anim Close
+			{
+				anim = DoorRearLeft_closing,
+				rate = 1.5,
+			}
+			anim Open
+			{
+				anim = DoorRearLeft_closing,
+				reverse = true,
+				rate = 1.0,
+			}
+			anim Closed
+			{
+				anim = DoorRearLeft_closing,
+				reverse = true,
+				animate = false,
+			}
+			anim Opened
+			{
+				anim = DoorRearLeft_closing,
+				animate = false,
+			}
+		}
+
+		part DoorRearRight
+		{
+			model Default
+			{
+				file = JVPHunterDoorRearRight,
+			}
+			anim Close
+			{
+				anim = DoorRearRight_closing,
+				rate = 1.5,
+			}
+			anim Open
+			{
+				anim = DoorRearRight_closing,
+				reverse = true,
+				rate = 1.0,
+			}
+			anim Closed
+			{
+				anim = DoorRearRight_closing,
+				reverse = true,
+				animate = false,
+			}
+			anim Opened
+			{
+				anim = DoorRearRight_closing,
+				animate = false,
+			}
+		}
+
+		template = Tire,
+
+		part TireFrontLeft
+		{
+			model InflatedTirePlusWheel
+			{
+				file = JVPHunterfrontwheelleft,
+			}
+		}
+
+		part TireFrontRight
+		{
+			model InflatedTirePlusWheel
+			{
+				file = JVPHunterfrontwheelright,
+			}
+		}
+
+		part TireRearLeft
+		{
+			model InflatedTirePlusWheel
+			{
+				file = JVPHunterbackwheelleft,
+			}
+		}
+
+		part TireRearRight
+		{
+			model InflatedTirePlusWheel
+			{
+				file = JVPHunterbackwheelright,
+			}
+		}
+
+		template = Brake,
+
+		part Brake*
+		{
+			table install
+			{
+				skills = Mechanics:6,
+				recipes = Intermediate Mechanics,
+			}
+
+			table uninstall
+			{
+				skills = Mechanics:6,
+				recipes = Intermediate Mechanics,
+			}
+		}
+
+		template = Suspension,
+
+		part Suspension*
+		{
+			table install
+			{
+				skills = Mechanics:6,
+				recipes = Intermediate Mechanics,
+			}
+
+			table uninstall
+			{
+				skills = Mechanics:6,
+				recipes = Intermediate Mechanics,
+			}
+		}
+
+		/* M2 turret on the roof hatch ring (Military Tool Kit templates and Lua).
+		   Placement, worked out from both meshes: the turret's turning bone sits at raw (0, -0.2916)
+		   and its ring floor at raw height 1.125 m; the Hunter's hatch ring centre is model
+		   (0, -0.4453) with the roof at height 1.2608. Part offsets are in vehicle model units (the
+		   game multiplies them by the vehicle scale 1.29), and part scale 0.7287 = 0.94 / 1.29 keeps
+		   the turret at its real size; the 0.536 m turret ring then matches the Hunter's ring exactly.
+		   offset y = 1.2608 - 0.7287 * 1.125 (- 3 mm so it sits on the roof);
+		   offset z = -0.4453 + 0.7287 * 0.2916.
+		   Every child part has parent = Turrent: the game plays a child part's anims on its parent's
+		   animation player, so the gun, belt and armour all turn with the turret. */
+		template = Turrent,
+
+		part Turrent
+		{
+			model Default
+			{
+				file = JVPHunterTurret,
+				offset = 0.0000 0.4380 -0.2328,
+				rotate = 0.0000 0.0000 0.0000,
+				scale = 0.7287,
+			}
+
+			lua
+			{
+				create = Vehicles.Create.TORRENTA,
+				init = Vehicles.Init.TORRENTA,
+				update = Vehicles.Update.TORRENTA,
+			}
+		}
+
+		template = TankMachinegun/part/Browning_M2,
+		template = TankMachinegun/part/MachinegunAmmoBox,
+		template = TankMachinegun/part/MachinegunAmmo,
+
+		/* The gun (item Base.Browning_M2 + mechanicType 2 = the tool kit's Browning_M22). Always
+		   spawned and loaded with a starter belt by JVPHunterTurret.lua (the tool kit's own create
+		   only fits it 30% of the time). The gunner (seat 1) loads 12.7x99mm rounds into it. */
+		part Browning_M2
+		{
+			model Default
+			{
+				file = JVPHunterM2,
+				offset = 0.0000 0.4380 -0.2328,
+				rotate = 0.0000 0.0000 0.0000,
+				scale = 0.7287,
+			}
+
+			model Muzzle
+			{
+				file = JVPHunterM2Muzzle,
+				offset = 0.0000 0.4380 -0.2328,
+				rotate = 0.0000 0.0000 0.0000,
+				scale = 0.7287,
+			}
+
+			lua
+			{
+				create = Vehicles.Create.JVPHunterM2,
+				init = Vehicles.Init.MACHINEGUN,
+				update = Vehicles.Update.MACHINEGUN,
+			}
+		}
+
+		part MachinegunAmmoBox
+		{
+			model Default
+			{
+				file = JVPHunterM2AmmoBox,
+				offset = 0.0000 0.4380 -0.2328,
+				rotate = 0.0000 0.0000 0.0000,
+				scale = 0.7287,
+			}
+		}
+
+		part MachinegunAmmo
+		{
+			model Default
+			{
+				file = JVPHunterM2Ammo,
+				offset = 0.0000 0.4380 -0.2328,
+				rotate = 0.0000 0.0000 0.0000,
+				scale = 0.7287,
+			}
+		}
+
+		/* Desert turret armour and gun shield: fixed dressing (no item, hidden from the mechanics
+		   window), always shown by JVPHunterTurret.lua. */
+		part JVPHunterTurretArmor
+		{
+			category = nodisplay,
+			area = SeatRearRight,
+			parent = Turrent,
+
+			model Default
+			{
+				file = JVPHunterTurretArmor,
+				offset = 0.0000 0.4380 -0.2328,
+				rotate = 0.0000 0.0000 0.0000,
+				scale = 0.7287,
+			}
+
+			lua
+			{
+				create = Vehicles.Create.JVPHunterTurretDress,
+				init = Vehicles.Init.JVPHunterTurretDress,
+			}
+		}
+
+		part JVPHunterGunShield
+		{
+			category = nodisplay,
+			area = SeatRearRight,
+			parent = Turrent,
+
+			model Default
+			{
+				file = JVPHunterGunShield,
+				offset = 0.0000 0.4380 -0.2328,
+				rotate = 0.0000 0.0000 0.0000,
+				scale = 0.7287,
+			}
+
+			lua
+			{
+				create = Vehicles.Create.JVPHunterTurretDress,
+				init = Vehicles.Init.JVPHunterTurretDress,
+			}
+		}
+
+		template = Radio,
+		template = Headlight,
+
+		/* Tow points (the original mesh only had an unnamed attachment1 at the bumper, so it could not
+		   tow). Numbers are x 1.29 in game (VehicleScript.Loaded scales attachments by the model scale).
+		   Rear pintle "trailer": real z -2.80 m, 0.17 m behind the old point, so a trailer clears the
+		   Tenere on the rear carrier (bike centre -2.96 m, its far side ~-3.41 m). The olive military
+		   trailers' drawbar passes under the bike (tyres ~1.14 m above ground); their tank / bed / tarp
+		   tops start 0.66-0.75 m behind the drawbar eye, i.e. behind the bike. Real y -0.14 m: the
+		   trailers' drawbar eye height (0.45 m above ground) over the MRAP's ground (-0.635 m) plus
+		   4 cm, so they tow a touch nose-up and their front stand foot clears the road (~5 cm).
+		   The Tenere must be loaded/unloaded with no trailer hitched (jvp_bike_carrier.lua).
+		   Walking to the hitch: see client/JVPMilitaryTrailerHitch.lua. */
+		attachment trailer
+		{
+			offset = 0.0000 -0.1100 -2.1705,
+			rotate = 0.0000 0.0000 0.0000,
+			zoffset = -1.0000,
+		}
+
+		attachment trailerfront
+		{
+			offset = 0.0000 -0.1410 2.0000,
+			rotate = 0.0000 0.0000 0.0000,
+			zoffset = 1.0000,
+		}
+	}
+
+}

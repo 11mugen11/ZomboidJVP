@@ -1,0 +1,61 @@
+CESSNA - STUTTER THAT GREW WITH FLIGHT TIME (1.0.46)
+
+Symptom: after a few minutes in the air the aircraft hitched, and a 3D camera's third-person
+view fell behind it and snapped back, worst over towns.
+
+Cause: the game logs every push a script gives a vehicle. BaseVehicle.applyImpulseGeneric ends
+with an unconditional DebugType.General.println("applyImpulseGeneric! from(...)"), and the
+flight model makes five to seven such calls a frame (lift, drive, attitude). One seven-minute
+flight wrote 40,105 of those lines - 8 MB - to console.txt and the debug log, with the files
+rolling over and being zipped as they filled. That is formatting and disk work on the game's
+own thread every frame.
+
+Fix (client/Cessna172/C172Phys.lua, `impulse`): the "General" log is turned down to warnings for
+the length of each push and put straight back. Only the engine's own line is dropped; nothing
+else that is logged - by the game, this mod or another - changes.
+
+Also: the lift was sized for at most 1/15 s of a frame while the game steps the physics for up
+to 5/60 s, so every frame longer than 67 ms dipped the aircraft slightly. It is sized for the
+full step now (C172Flight updatePhysDt).
+
+Still there: C172Presentation notes "camera step" lines in the log (at most four a second, only
+while a 3D camera mod draws) whenever the point such a camera follows moves 2.5 m or more in a
+frame, or a frame takes 70 ms or more. A third-person follow cuts at 3 m. None were recorded in
+the test flight; the recorder stays as a cheap check.
+
+AIRBORNE GROUND LIGHTS UNDER A 3D CAMERA MOD (same version)
+
+Symptom: with the lights on, takeoff and landing hitched badly and the third-person camera
+pumped in and out; the frame rate in the air was 23-34 fps against 40-67 on the ground.
+
+Cause: in the air with the lights on, C172AirborneLights keeps three pools of light on the
+ground (under the aircraft, and 10 and 24 tiles ahead). The engine cannot move a light, so each
+move is a lamppost removed and a new one added, twenty times a second at speed. Each change
+relights every chunk within the pool's radius, and a 3D camera mod rebuilds its own copy of each
+of those chunks: its frame log showed up to 18 chunk rebuilds in one frame, and 123 slow frames
+in a two-minute flight.
+
+Fix (while a 3D camera mod is drawing only): the pools move four times a second instead of
+twenty and only after a few tiles of travel, and there are none above 25 m, where a landing
+light would not reach the ground anyway (back on below 21 m). Without a camera mod the lights
+behave exactly as before.
+
+THIRD-PERSON VIEW FLOATING AND ZOOMING (same version)
+
+Symptom: in Project Viewpoint's third person the view drifted off the aircraft in flight ("the
+plane kept falling behind and to the side") and zoomed in and out through takeoff and landing.
+
+Cause: seated in a vehicle, Viewpoint's camera scales three things with the vehicle's speed, as
+a fraction of 100 km/h: it stands up to 1.5 m further back, widens the field of view by up to
+10 %, and turns its hand-held drift from nothing up to full. A drop of more than 15 km/h between
+two frames also shakes it as a crash. That is tuned for cars. The Cessna cruises at 95 km/h, so
+all three sat at their maximum for the whole flight and swung through their full range on every
+takeoff and landing.
+
+Fix (C172Presentation.pinSpeed): the speed Viewpoint reads is a plain display field that the
+engine refreshes every physics step. While a 3D camera mod is drawing, the Cessna the local
+player sits in shows at most 8 km/h for the drawing of the frame and gets its real figure back
+before the game's own update runs. Above 5 km/h Viewpoint still swings its view round behind
+the aircraft in turns. Nothing in the flight model, the HUD or any other vehicle reads the
+borrowed value. One number: C172Presentation.CAMERA_SPEED_KMH (raise it to bring some of the
+speed pull-back and drift back).

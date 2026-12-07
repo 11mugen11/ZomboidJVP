@@ -1,0 +1,154 @@
+module Base
+{
+	model JVPDefenderSnorkel
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|defender_snorkel,
+		texture = Vehicles/Vehicles_JVPDefender_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+    model JVPDefenderWolfSnorkel
+	{
+		mesh = vehicles/Vehicles_JVPDefender_Body|wolf_snorkel,
+		texture = Vehicles/Vehicles_JVPDefenderWolf_Interior,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+	template vehicle JVPDEF89Snorkel
+	{
+		part DAMNSnorkel
+        {
+        	model JVPDEF89Snorkel
+			{
+                file = JVPDefenderSnorkel,
+			}
+
+            model JVPDEF89Snorkel2
+			{
+                file = JVPDefenderWolfSnorkel,
+			}
+
+			category = Other,
+			area = TireFrontRight,
+			itemType = Base.JVPDefenderSnorkel;Base.JVPDefenderWolfSnorkel,
+			mechanicRequireKey = false,
+            durability = 3,
+
+			table install
+			{
+                items
+                {
+                	1
+	            		{
+	                	tags = Wrench,
+	                	count = 1,
+	                	keep = true,
+						equip = primary,
+	            		}
+                	}
+
+                time = 150,
+                skills = Mechanics:1,
+                recipes = Intermediate Mechanics,
+                test = Vehicles.InstallTest.Default,
+                complete = JVPDEF89.InstallComplete.Snorkel,
+            }
+
+            table uninstall
+            {
+                items
+                {
+                    1
+                    	{
+			  			tags = Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+                    	}
+                	}
+
+				time = 150,
+				skills = Mechanics:1,
+				recipes = Intermediate Mechanics,
+			    test = Vehicles.UninstallTest.Default,
+			    complete = JVPDEF89.UninstallComplete.Snorkel,
+            }
+
+            lua
+            {
+				create = JVPDEF89.Create.Snorkel,
+				init = JVPDEF89.Init.Snorkel,
+			}
+		}
+	}
+
+    template vehicle JVPDEF89SnorkelW
+	{
+		part DAMNSnorkel
+        {
+        	model JVPDEF89Snorkel
+			{
+                file = JVPDefenderSnorkel,
+			}
+
+            model JVPDEF89Snorkel2
+			{
+                file = JVPDefenderWolfSnorkel,
+			}
+
+			category = Other,
+			area = TireFrontRight,
+			itemType = Base.JVPDefenderSnorkel;Base.JVPDefenderWolfSnorkel,
+			mechanicRequireKey = false,
+            durability = 3,
+
+			table install
+			{
+                items
+                {
+                	1
+	            		{
+	                	tags = Wrench,
+	                	count = 1,
+	                	keep = true,
+						equip = primary,
+	            		}
+                	}
+
+                time = 150,
+                skills = Mechanics:1,
+                recipes = Intermediate Mechanics,
+                test = Vehicles.InstallTest.Default,
+                complete = JVPDEF89.InstallComplete.SnorkelW,
+            }
+
+            table uninstall
+            {
+                items
+                {
+                    1
+                    	{
+			  			tags = Wrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+                    	}
+                	}
+
+				time = 150,
+				skills = Mechanics:1,
+				recipes = Intermediate Mechanics,
+			    test = Vehicles.UninstallTest.Default,
+			    complete = JVPDEF89.UninstallComplete.SnorkelW,
+            }
+
+            lua
+            {
+				create = JVPDEF89.Create.SnorkelW,
+				init = JVPDEF89.Init.SnorkelW,
+			}
+		}
+	}
+}

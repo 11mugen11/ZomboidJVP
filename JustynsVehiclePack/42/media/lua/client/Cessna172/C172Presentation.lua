@@ -154,8 +154,12 @@ V.ANCHOR_HEADROOM = 1.25      -- levels kept free under the top at cruise (3D ca
 V.ANCHOR_BIAS_SEC = 1.0       -- how slowly the bias follows the height (3D camera mods only)
 V.anchorBias = {}             -- vehicle id -> { d = levels, at = ms }
 
-local function anchorZ(id, h)
-    local z = (h - (V.TAG_DATUM_M or 1.53)) / Z_M
+local function anchorZ(id, h, v)
+    -- measured from where THIS airframe rests on its gear: the floatplane stands taller than the
+    -- bush gear, and an anchor that is 0 at rest does not step when the wheels leave or touch
+    local datum = V.TAG_DATUM_M or 1.53
+    if v and C172Variants and C172Variants.floatSpec(v) then datum = P.restingHeight(v, 0) end
+    local z = (h - datum) / Z_M
     local top = V.ANCHOR_TOP
     if not (V._cameraModDraws and V._cameraModDraws()) then
         V.anchorBias[id] = nil
@@ -179,6 +183,33 @@ local function anchorZ(id, h)
     return math.max(0, math.min(top, z - b.d))
 end
 V._anchorZ = anchorZ
+
+-- ---- camera step recorder ----
+-- A 3D camera mod's third-person follow cuts (snaps) when the point it follows moves more than
+-- 3 m between two of its frames (read from Project Viewpoint's Follow.update). That point is the
+-- seated player: the aircraft's x / y and the anchor height set just above. This notes in the log
+-- every frame in which it moved 2.5 m or more, or which took 70 ms or more, with what it was made
+-- of - so a flight that showed the camera falling behind and snapping can be read back afterwards.
+-- At most four lines a second; nothing while no 3D camera mod is drawing.
+V.rec = {}
+function V.record(id, v, h, az, engineZ, level)
+    if not (V._cameraModDraws and V._cameraModDraws()) then return end
+    local now = getTimestampMs()
+    local x, y, z = v:getX(), v:getY(), az * Z_M
+    local r = V.rec[id]
+    if not r then r = {}; V.rec[id] = r
+    elseif now - r.t < 1000 then
+        local dx, dy, dz, ms = x - r.x, y - r.y, z - r.z, now - r.t
+        local step = math.sqrt(dx * dx + dy * dy + dz * dz)
+        if (step >= 2.5 or ms >= 70) and now - (V.recLogAt or 0) >= 250 then
+            V.recLogAt = now
+            log(("camera step %.2f m (along %.2f, height %.2f) in %d ms | body %.1f m, engine level %.2f, roof level %d, %.0f km/h")
+                :format(step, math.sqrt(dx * dx + dy * dy), dz, ms, h, engineZ or -1, level or -1,
+                        math.abs(v:getCurrentSpeedKmHour())))
+        end
+    end
+    r.x, r.y, r.z, r.t = x, y, z, now
+end
 
 local function pinOne(id, v, cell, player, levelOverride)
     local level = levelOverride or V.pinLevels[id] or 0
@@ -208,8 +239,44 @@ local function pinOne(id, v, cell, player, levelOverride)
         -- Pinned even when no outdoor square was found (2026-11-08): it used to be skipped then,
         -- and for those frames the camera's anchor fell to the engine's floor level - a jump of
         -- up to 31 levels for a view that eases toward it.
-        player:setZ(anchorZ(id, h))
+        local az = anchorZ(id, h, v)
+        player:setZ(az)
+        pcall(V.record, id, v, h, az, engineZ, level)      -- a recorder fault must never switch the pin off
         if sq then player:setCurrent(sq) end
+    end
+end
+
+-- ---- the speed a 3D camera mod is shown ----
+-- 2026-11-13, Justyn: in Project Viewpoint's third person the view "floats away" from the aircraft
+-- in flight and "zooms in and out" through takeoff and landing. Read from its jar
+-- (viewpoint.camera.Profiles.seated, Director.vehicle): seated in a vehicle its camera takes the
+-- vehicle's speed, as a fraction of 100 km/h, and with it
+--     stands up to 1.5 m further back,
+--     widens the field of view by up to 10 %,
+--     and turns its "hand-held" drift up from nothing to full;
+-- and a drop of more than 15 km/h between two frames shakes it as a crash. Made for cars, where
+-- 100 km/h is rare. The Cessna cruises at 95: all three sit at their maximum for the whole
+-- flight - the drift is the floating - and swing through their whole range on every takeoff and
+-- landing - the zoom.
+-- The speed it reads is BaseVehicle.getCurrentSpeedKmHour, a plain field (jniSpeed) the engine
+-- refreshes with every physics step and BaseVehicle.setSpeedKmHour writes without touching the
+-- physics. So, like the level and the square above, it is borrowed for the drawing of the frame:
+-- while a 3D camera mod draws, the Cessna the local player sits in shows at most
+-- CAMERA_SPEED_KMH, and gets its real figure back at the start of the next frame before anything
+-- in the game's own update reads it. 8 and not 0: above 5 km/h the mod still swings its view
+-- round behind the aircraft as it turns. On the ground too, so the view does not step when the
+-- wheels leave or touch. Flight, the HUD and every other vehicle are untouched.
+V.CAMERA_SPEED_KMH = 8
+function V.pinSpeed(player)
+    if V.speedPin or not player then return end
+    if not (V._cameraModDraws and V._cameraModDraws()) then return end
+    local v = player:getVehicle()
+    if not (v and C172Variants and C172Variants.isVehicle(v)) then return end
+    local speed = v:getCurrentSpeedKmHour()
+    local cap = V.CAMERA_SPEED_KMH
+    if speed > cap or speed < -cap then
+        V.speedPin = { vehicle = v, speed = speed }
+        v:setSpeedKmHour(speed > 0 and cap or -cap)
     end
 end
 
@@ -221,6 +288,12 @@ local function pin()
     for id, v in pairs(P.flying) do
         if not V.pins[id] and not v:isRemovedFromWorld() then pinOne(id, v, cell, player) end
     end
+    -- The floatplane while C172Floatplane carries it (alighting, afloat, lifting off): the same
+    -- anchor, so the camera comes down to the water and leaves it with the airframe instead of
+    -- stepping a storey when the flight model hands over.
+    for id, v in pairs(P.afloat) do
+        if not V.pins[id] and not v:isRemovedFromWorld() then pinOne(id, v, cell, player) end
+    end
     -- A PASSENGER's aircraft (2026-11-08). Another client flies it, so it is never in P.flying and
     -- was never pinned here: the passenger's camera anchor stayed on the engine's floor level (0 in
     -- open air, a building's storey low over one) while the cabin was up to 86 m above it, and a
@@ -228,6 +301,7 @@ local function pin()
     -- (vehicle drawn on level 0 and lit by the sky, the player anchored to the airframe), for the
     -- one remote aircraft THIS player sits in only; everyone else's are left as before. The same
     -- MP argument holds (see the top): all of it is handed back before the world update sends anything.
+    pcall(V.pinSpeed, player)      -- a fault here must never switch the pin off
     local own = player and player:getVehicle()
     if own then
         P.eachRemoteFlying(function(id, v)
@@ -244,6 +318,11 @@ end
 -- the paused frame still looks right.
 function V.unpin()
     if isGamePaused() then return end
+    local sp = V.speedPin
+    if sp then
+        V.speedPin = nil
+        if not sp.vehicle:isRemovedFromWorld() then sp.vehicle:setSpeedKmHour(sp.speed) end
+    end
     for id, p in pairs(V.pins) do
         V.pins[id] = nil
         if not p.vehicle:isRemovedFromWorld() then

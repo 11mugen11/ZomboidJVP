@@ -1,0 +1,283 @@
+module Base
+{
+    model JVPDefenderMagazineWI
+	{
+		mesh = WorldItems/Magazine,
+		texture = Vehicles/Objects_JVPDefender_Magazine,
+		scale = 0.4,
+	}
+
+	model JVPDefenderSeatFrontWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_seat_flWI,
+		texture = Vehicles/Objects_JVPDefender_Interior,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderSeatRearWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_seat_rlWI,
+		texture = Vehicles/Objects_JVPDefender_Interior,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderFrontDoorWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_door_flWI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderRearDoorWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_door_rlWI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderWindshieldWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_windshieldWI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderFrontSideWindowWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_window_flWI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderRearSideWindowWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_window_rlWI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderBackSideWindowWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_window_blWI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderWindshieldRearWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_110_windshield_rearWI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefender130WindshieldRearWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_130_windshield_rearWI,
+		texture = Vehicles/Objects_JVPDefender130_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderWindshieldArmorWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_windshield_AWI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderFrontWindowArmorWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_window_fl_AWI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderRearWindowArmorWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_window_rl_AWI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderBackWindowArmorWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_window_bl_AWI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderWindshieldRearArmorWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_windshield_rear_AWI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderEngineDoorWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_hoodWI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderRoofrackMWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_roofrackMWI,
+		texture = Vehicles/Objects_JVPDefender_extra,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderTrunkDoorWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_trunkDoorWI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderTrunkLidWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_trunkLidWI,
+		texture = Vehicles/Objects_JVPDefender130_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderSidestepsShortWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_sidesteps0WI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderSidestepsLongWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_sidesteps1WI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderMudflapsWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_mudflapsWI,
+		texture = Vehicles/Objects_JVPDefender_Interior,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderBumperFront0WI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_bumper_front0WI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderBullbarFrontAWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_bullbar_frontAWI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderBumperRear0WI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_bumper_rear0WI,
+		texture = Vehicles/Objects_JVPDefender110_Shell,
+		scale   = 0.6,
+	}
+
+    model JVPDefender130Bumperettes0WI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_130_bumperettesWI,
+		texture = Vehicles/Objects_JVPDefender130_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderRollbarWithToolboxWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_130_rollbarWI,
+		texture = Vehicles/Objects_JVPDefender_Interior,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderTarpCoverWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_130_tarpWI,
+		texture = Vehicles/Objects_JVPDefender_extra,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderHardCoverWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_130_hardCoverWI,
+		texture = Vehicles/Objects_JVPDefender_extra,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderSnorkelWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|defender_snorkelWI,
+		texture = Vehicles/Objects_JVPDefender_Interior,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderWolfFrontDoorWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|wolf_door_flWI,
+		texture = Vehicles/Objects_JVPDefenderWolf_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderWolfFrontSideWindowWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|wolf_window_flWI,
+		texture = Vehicles/Objects_JVPDefenderWolf_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderWolfStorageLidWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|wolf_box_leftWI,
+		texture = Vehicles/Objects_JVPDefenderWolf_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderWolfTarpCoverWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|wolf_softcapWI,
+		texture = Vehicles/Objects_JVPDefenderWolf_Interior,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderWolfHardCoverWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|wolf_hardcapWI,
+		texture = Vehicles/Objects_JVPDefenderWolf_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderWolfSnorkelWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|wolf_snorkelWI,
+		texture = Vehicles/Objects_JVPDefenderWolf_Interior,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderWolfBumperettes1WI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|wolf_bumperettesWI,
+		texture = Vehicles/Objects_JVPDefenderWolf_Shell,
+		scale   = 0.6,
+	}
+
+	model JVPDefenderWolfCageWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|wolf_cageWI,
+		texture = Vehicles/Objects_JVPDefenderWolf_Interior,
+		scale   = 0.6,
+	}
+
+    model JVPDefenderWolfGuardsWI
+	{
+		mesh    = vehicles/Vehicles_JVPDefender_Objects|wolf_guardsWI,
+		texture = Vehicles/Objects_JVPDefenderWolf_Shell,
+		scale   = 0.6,
+	}
+
+}

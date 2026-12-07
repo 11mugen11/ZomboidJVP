@@ -1,0 +1,229 @@
+module Base
+{
+
+    model JVPDefenderwindshield
+    {
+        mesh = vehicles/Vehicles_JVPDefender_Body|defender_windshield,
+        shader = damn_vehicle_shader,
+        scale = 0.1,
+    }
+
+    model JVPDefender110windshieldRear
+    {
+        mesh = vehicles/Vehicles_JVPDefender_Body|defender_110_windshield_rear,
+        shader = damn_vehicle_shader,
+        scale = 0.1,
+        static = FALSE,
+        boneWeight = trunk110_bone 1.0,
+    }
+
+    model JVPDefender130windshieldRear
+    {
+        mesh = vehicles/Vehicles_JVPDefender_Body|defender_130_windshield_rear,
+        shader = damn_vehicle_shader,
+        scale = 0.1,
+    }
+
+    template vehicle JVPDEF89Windshield
+    {
+        part Windshield
+        {
+            model windshieldFront
+            {
+            file = JVPDefenderwindshield,
+            }
+            window
+            {
+            openable = false,
+            }
+                
+            itemType = Base.JVPDefenderWindshield,
+            area = Engine,
+            category = bodywork,
+            mechanicRequireKey = false,
+            durability = 2,
+            table install
+            {
+                items
+                {
+                    1
+                    {
+                        tags = Screwdriver,
+                        count = 1,
+                        keep = true,
+                        equip = primary,
+                    }
+                }
+                time = 700,
+                skills = Mechanics:5,
+                recipes = Advanced Mechanics,
+                test = Vehicles.InstallTest.Default,
+                complete = Vehicles.InstallComplete.Window,
+            }
+            table uninstall
+            {
+                items
+                {
+                    1
+                    {
+                        tags = Screwdriver,
+                        count = 1,
+                        keep = true,
+                        equip = primary,
+                    }
+                }
+                time = 700,
+                  skills = Mechanics:5,
+                  recipes = Advanced Mechanics,
+                  requireUninstalled = DAMNWindshieldArmor,
+                test = Vehicles.UninstallTest.Default,
+            }
+            lua
+            {
+                create = Vehicles.Create.Default,
+            }
+        }
+    }
+
+    template vehicle JVPDEF89Windshields110
+    {
+        template! = JVPDEF89Windshield,
+
+        part WindshieldRear
+        {
+            model windshieldRear
+            {
+            file = JVPDefender110windshieldRear,
+            }
+            window
+            {
+            openable = true,
+            }
+                
+            itemType = Base.JVPDefenderWindshieldRear,
+            area = TruckBed,
+            parent = TrunkDoor,
+            category = bodywork,
+            mechanicRequireKey = false,
+            durability = 2,
+            table install
+            {
+                items
+                {
+                    1
+                    {
+                        tags = Screwdriver,
+                        count = 1,
+                        keep = true,
+            equip = primary,
+                    }
+                }
+                time = 700,
+                skills = Mechanics:5,
+                recipes = Advanced Mechanics,
+                test = Vehicles.InstallTest.Default,
+                complete = Vehicles.InstallComplete.Window,
+                requireInstalled = TrunkDoor,
+            }
+            table uninstall
+            {
+                items
+                {
+                    1
+                    {
+                        tags = Screwdriver,
+                        count = 1,
+                        keep = true,
+                        equip = primary,
+                    }
+                }
+                time = 700,
+                  skills = Mechanics:5,
+                  recipes = Advanced Mechanics,
+                  requireUninstalled = DAMNWindshieldRearArmor,
+                test = Vehicles.UninstallTest.Default,
+            }
+            lua
+            {
+                create = Vehicles.Create.Default,
+            }
+        }
+    }
+
+    template vehicle JVPDEF89Windshields90
+	{
+        template! = JVPDEF89Windshields110,
+
+        part WindshieldRear
+        {
+            model windshieldRear
+            {
+                file = JVPDefender110windshieldRear,
+                offset = 0 0 0.7021,
+            }
+        }
+    }
+
+    template vehicle JVPDEF89Windshields130
+    {
+        template! = JVPDEF89Windshield,
+
+        part WindshieldRear
+        {
+            model windshieldRear
+            {
+            file = JVPDefender130windshieldRear,
+            }
+            window
+            {
+            openable = false,
+            }
+                
+            itemType = Base.JVPDefender130WindshieldRear,
+            area = TruckBed,
+            category = bodywork,
+            mechanicRequireKey = false,
+            durability = 2,
+            table install
+            {
+                items
+                {
+                    1
+                    {
+                        tags = Screwdriver,
+                        count = 1,
+                        keep = true,
+            equip = primary,
+                    }
+                }
+                time = 700,
+                skills = Mechanics:5,
+                recipes = Advanced Mechanics,
+                test = Vehicles.InstallTest.Default,
+                complete = Vehicles.InstallComplete.Window,
+            }
+            table uninstall
+            {
+                items
+                {
+                    1
+                    {
+                        tags = Screwdriver,
+                        count = 1,
+                        keep = true,
+                        equip = primary,
+                    }
+                }
+                time = 700,
+                  skills = Mechanics:5,
+                  recipes = Advanced Mechanics,
+                  requireUninstalled = JVPDEF89TruckBedAddon,
+                test = Vehicles.UninstallTest.Default,
+            }
+            lua
+            {
+                create = Vehicles.Create.Default,
+            }
+        }
+    }
+}

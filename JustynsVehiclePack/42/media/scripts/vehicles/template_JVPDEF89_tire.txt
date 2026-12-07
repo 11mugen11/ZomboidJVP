@@ -1,0 +1,351 @@
+module Base
+{
+
+	/* JVP: Pro Comp 33" wheels, the same tyre as the Navara, Rancher Overland and Camel Discovery
+	   (the Navara's sided meshes and its own skin, which holds the tyre/rim colour cells). damn_wheel_shader
+	   is not a vehicle shader, so it draws the texture named here instead of the Defender's skin; wheels are
+	   static, so a non-vehicle shader is fine in the isometric view. Navara mesh radius 0.4239 x scale 1.026
+	   = 0.435 model units = the physics radius in JVPDefender90.txt (x 0.9 vehicle scale = 0.39 m, the
+	   Camel's 0.318 x 1.23). Every tyre item (road, Dakar, military, small) shows this wheel. */
+	model JVPDefenderProCompLeft
+	{
+		mesh = vehicles/Vehicles_JVPNavara_WheelLeft|JVPNavara_WheelLeft,
+		texture = Vehicles/Vehicles_JVPNavara_Shell,
+		shader = damn_wheel_shader,
+		invertX = FALSE,
+		scale = 1.026,
+	}
+
+	model JVPDefenderProCompRight
+	{
+		mesh = vehicles/Vehicles_JVPNavara_WheelRight|JVPNavara_WheelRight,
+		texture = Vehicles/Vehicles_JVPNavara_Shell,
+		shader = damn_wheel_shader,
+		invertX = FALSE,
+		scale = 1.026,
+	}
+
+	model JVPDefenderWheel
+	{
+		mesh = vehicles/Vehicles_89defender_Wheels|defender_wheel0,
+		texture = vehicles/Vehicles_89defender_Wheel0,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+    model JVPDefenderWheel1
+	{
+		mesh = vehicles/Vehicles_89defender_Wheels|defender_wheel1,
+		texture = vehicles/Vehicles_89defender_Wheel1,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+    model JVPDefenderWheel2L
+	{
+		mesh = vehicles/Vehicles_89defender_Wheels|defender_wheel2,
+		texture = vehicles/Vehicles_89defender_Wheel2,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+	}
+
+    model JVPDefenderWheel2R
+	{
+		mesh = vehicles/Vehicles_89defender_Wheels|defender_wheel2,
+		texture = vehicles/Vehicles_89defender_Wheel2,
+		shader = damn_wheel_shader,
+		scale = 0.1,
+        invertX = TRUE,
+	}
+
+    model JVPDefenderWheel2LU
+	{
+		mesh = vehicles/Vehicles_damnBasic_tires|damn_stock_tire0,
+		texture = vehicles/Vehicles_damnBasic_Wheel2,
+		shader = damn_wheel_shader,
+		scale = 0.115,
+	}
+    model JVPDefenderWheel2RU
+	{
+		mesh = vehicles/Vehicles_damnBasic_tires|damn_stock_tire0,
+		texture = vehicles/Vehicles_damnBasic_Wheel2,
+		shader = damn_wheel_shader,
+		scale = 0.115,
+        invertX = TRUE,
+	}
+
+	template vehicle JVPDEF89Tires
+	{
+		part TireFrontLeft
+		{
+            model Tire0
+			{
+				file = JVPDefenderProCompLeft,
+			}
+            model Tire1
+			{
+				file = JVPDefenderProCompLeft,
+			}
+            model Tire2
+			{
+				file = JVPDefenderProCompLeft,
+			}
+            model Tire3
+			{
+				file = JVPDefenderProCompLeft,
+			}
+
+			area = TireFrontLeft,
+			wheel = FrontLeft,
+			table install
+			{
+				complete = JVPDEF89.InstallComplete.TireFrontLeft,
+				requireInstalled = BrakeFrontLeft;SuspensionFrontLeft,
+			}
+			table uninstall
+			{
+				complete = JVPDEF89.UninstallComplete.TireFrontLeft,
+			}
+
+			lua
+			{
+				create = Vehicles.Create.Tire,
+				init = JVPDEF89.Init.TireFrontLeft,
+				checkOperate = Vehicles.CheckOperate.Tire,
+				update = Vehicles.Update.Tire,
+			}
+
+		}
+
+		part TireFrontRight
+		{
+            model Tire0
+			{
+				file = JVPDefenderProCompRight,
+			}
+            model Tire1
+			{
+				file = JVPDefenderProCompRight,
+			}
+            model Tire2
+			{
+				file = JVPDefenderProCompRight,
+			}
+            model Tire3
+			{
+				file = JVPDefenderProCompRight,
+			}
+
+			area = TireFrontRight,
+			wheel = FrontRight,
+			table install
+			{
+				complete = JVPDEF89.InstallComplete.TireFrontRight,
+				requireInstalled = BrakeFrontRight;SuspensionFrontRight,
+			}
+			table uninstall
+			{
+				complete = JVPDEF89.UninstallComplete.TireFrontRight,
+			}
+
+			lua
+			{
+				create = Vehicles.Create.Tire,
+				init = JVPDEF89.Init.TireFrontRight,
+				checkOperate = Vehicles.CheckOperate.Tire,
+				update = Vehicles.Update.Tire,
+			}
+		}
+
+		part TireRearLeft
+		{
+            model Tire0
+			{
+				file = JVPDefenderProCompLeft,
+			}
+            model Tire1
+			{
+				file = JVPDefenderProCompLeft,
+			}
+            model Tire2
+			{
+				file = JVPDefenderProCompLeft,
+			}
+            model Tire3
+			{
+				file = JVPDefenderProCompLeft,
+			}
+
+			area = TireRearLeft,
+			wheel = RearLeft,
+			table install
+			{
+				complete = JVPDEF89.InstallComplete.TireRearLeft,
+				requireInstalled = BrakeRearLeft;SuspensionRearLeft,
+			}
+
+            table uninstall
+			{
+				complete = JVPDEF89.UninstallComplete.TireRearLeft,
+			}
+
+			lua
+			{
+				create = Vehicles.Create.Tire,
+				init = JVPDEF89.Init.TireRearLeft,
+				checkOperate = Vehicles.CheckOperate.Tire,
+				update = Vehicles.Update.Tire,
+			}
+		}
+
+		part TireRearRight
+		{
+            model Tire0
+			{
+				file = JVPDefenderProCompRight,
+			}
+            model Tire1
+			{
+				file = JVPDefenderProCompRight,
+			}
+            model Tire2
+			{
+				file = JVPDefenderProCompRight,
+			}
+            model Tire3
+			{
+				file = JVPDefenderProCompRight,
+			}
+
+			area = TireRearRight,
+			wheel = RearRight,
+            table install
+			{
+				complete = JVPDEF89.InstallComplete.TireRearRight,
+				requireInstalled = BrakeRearRight;SuspensionRearRight,
+			}
+			table uninstall
+			{
+				complete = JVPDEF89.UninstallComplete.TireRearRight,
+			}
+
+			lua
+			{
+				create = Vehicles.Create.Tire,
+				init = JVPDEF89.Init.TireRearRight,
+				checkOperate = Vehicles.CheckOperate.Tire,
+				update = Vehicles.Update.Tire,
+			}
+		}
+
+		part Tire*
+		{
+			category = tire,
+			specificItem = false,
+			itemType = Base.89defenderTire2;Base.89defenderDakarTire2;Base.89defenderMilitaryTire2;damnCraft.SmallTire2,
+            durability = 3,
+             
+			container
+			{
+				capacity = 35,
+				test = Vehicles.ContainerAccess.Tire,
+				contentType = Air,
+			}
+			table install
+			{
+				items
+				{
+					1
+					{
+						type = Base.Jack,
+						count = 1,
+						keep = true,
+					}
+					2
+					{
+						tags = LugWrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 400,
+				skills = Mechanics:1,
+				test = Vehicles.InstallTest.Default,
+			}
+			table uninstall
+			{
+				items
+				{
+					1
+					{
+						type = Base.Jack,
+						count = 1,
+						keep = true,
+					}
+					2
+					{
+						tags = LugWrench,
+						count = 1,
+						keep = true,
+						equip = primary,
+					}
+				}
+				time = 400,
+				skills = Mechanics:1,
+				test = Vehicles.UninstallTest.Default,
+			}
+		}
+	}
+
+    template vehicle JVPDEF89TiresW
+	{
+        template! = JVPDEF89Tires,
+
+        part TireFrontLeft
+		{
+			lua
+			{
+				create = JVPDEF89.Create.TireFrontLeftW,
+				init = JVPDEF89.Init.TireFrontLeftW,
+				checkOperate = Vehicles.CheckOperate.Tire,
+				update = Vehicles.Update.Tire,
+			}
+
+		}
+
+		part TireFrontRight
+		{
+			lua
+			{
+				create = JVPDEF89.Create.TireFrontRightW,
+				init = JVPDEF89.Init.TireFrontRightW,
+				checkOperate = Vehicles.CheckOperate.Tire,
+				update = Vehicles.Update.Tire,
+			}
+		}
+
+		part TireRearLeft
+		{
+			lua
+			{
+				create = JVPDEF89.Create.TireRearLeftW,
+				init = JVPDEF89.Init.TireRearLeftW,
+				checkOperate = Vehicles.CheckOperate.Tire,
+				update = Vehicles.Update.Tire,
+			}
+		}
+
+		part TireRearRight
+		{
+			lua
+			{
+				create = JVPDEF89.Create.TireRearRightW,
+				init = JVPDEF89.Init.TireRearRightW,
+				checkOperate = Vehicles.CheckOperate.Tire,
+				update = Vehicles.Update.Tire,
+			}
+		}
+    }
+}
+

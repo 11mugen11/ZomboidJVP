@@ -1,0 +1,854 @@
+module Base
+{
+	model JVPDefenderWindshieldA
+    	{
+        mesh = vehicles/Vehicles_JVPDefender_Body|defender_windshield_A,
+		shader = damn_vehicle_shader,
+        scale = 0.1,
+    	}
+    model JVPDefenderWindshieldRearA
+    	{
+        mesh = vehicles/Vehicles_JVPDefender_Body|defender_windshield_rear_A,
+		shader = damn_vehicle_shader,
+		scale = 0.1,
+		static = FALSE,
+    	}
+    model JVPDefenderWindowflA
+    	{
+        mesh = vehicles/Vehicles_JVPDefender_Body|defender_window_fl_A,
+		shader = damn_vehicle_shader,
+        scale = 0.1,
+        static = FALSE,
+    	}
+    model JVPDefenderWindowfrA
+    	{
+        mesh = vehicles/Vehicles_JVPDefender_Body|defender_window_fr_A,
+		shader = damn_vehicle_shader,
+        scale = 0.1,
+        static = FALSE,
+    	}
+    model JVPDefenderWindowrlA
+    	{
+        mesh = vehicles/Vehicles_JVPDefender_Body|defender_window_rl_A,
+		shader = damn_vehicle_shader,
+        scale = 0.1,
+        static = FALSE,
+    	}
+    model JVPDefenderWindowrrA
+    	{
+        mesh = vehicles/Vehicles_JVPDefender_Body|defender_window_rr_A,
+		shader = damn_vehicle_shader,
+        scale = 0.1,
+        static = FALSE,
+    	}
+    model JVPDefenderWindowblA
+    	{
+        mesh = vehicles/Vehicles_JVPDefender_Body|defender_window_bl_A,
+		shader = damn_vehicle_shader,
+        scale = 0.1,
+    	}
+    model JVPDefenderWindowbrA
+    	{
+        mesh = vehicles/Vehicles_JVPDefender_Body|defender_window_br_A,
+		shader = damn_vehicle_shader,
+        scale = 0.1,
+    	}
+
+	template vehicle JVPDEF89WindshieldArmor
+		{
+		part DAMNWindshieldArmor
+        	{
+
+			model JVPDEF89winda0
+				{
+                		file = JVPDefenderWindshieldA,
+				}
+
+			area = Engine,
+			category = bodywork,
+			specificItem = false,
+			itemType = Base.JVPDefenderWindshieldArmor,
+			mechanicRequireKey = false,
+            durability = 5,
+
+			table install
+			{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Screwdriver,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 550,
+                	skills = Mechanics:4,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = JVPDEF89.InstallComplete.WindshieldArmor,
+                	requireInstalled = Windshield,
+            		}
+
+            table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Screwdriver,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+						time = 600,
+						skills = Mechanics:4,
+						recipes = Intermediate Mechanics,
+			            test = Vehicles.UninstallTest.Default,
+						complete = JVPDEF89.UninstallComplete.WindshieldArmor,
+            		}
+
+            		lua
+            		{
+					create = JVPDEF89.Create.WindshieldArmor,
+					init = JVPDEF89.Init.WindshieldArmor,
+					}
+			}
+		}
+
+	template vehicle JVPDEF89WindshieldRearArmor110
+		{
+		part DAMNWindshieldRearArmor
+        {
+
+				model JVPDEF89windra
+				{
+                		file = JVPDefenderWindshieldRearA,
+				}
+
+			area = TruckBed,
+			category = bodywork,
+			parent = TrunkDoor,
+			specificItem = false,
+			itemType = Base.JVPDefenderWindshieldRearArmor,
+			mechanicRequireKey = false,
+            durability = 5,
+
+			table install
+			{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Screwdriver,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 550,
+                	skills = Mechanics:4,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = JVPDEF89.InstallComplete.WindshieldRearArmor,
+            }
+
+            table uninstall
+            {
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Screwdriver,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 600,
+					skills = Mechanics:4,
+					recipes = Intermediate Mechanics,
+		            test = Vehicles.UninstallTest.Default,
+					complete = JVPDEF89.UninstallComplete.WindshieldRearArmor,
+                    requireInstalled = WindshieldRear,
+            		}
+
+            		lua
+            		{
+					create = JVPDEF89.Create.WindshieldRearArmor,
+					init = JVPDEF89.Init.WindshieldRearArmor,
+					}
+			}
+		}
+
+    template vehicle JVPDEF89WindshieldRearArmor90
+		{
+            template! = JVPDEF89WindshieldRearArmor110,
+
+		part DAMNWindshieldRearArmor
+        {
+
+				model JVPDEF89windra
+				{
+                		file = JVPDefenderWindshieldRearA,
+                        offset = 0 0 0.7021,
+				}
+			}
+		}
+
+	template vehicle JVPDEF89FrontArmor
+		{
+		part DAMNFrontLeftArmor
+        {
+
+			model JVPDEF89leftdoora
+				{
+                		file = JVPDefenderWindowflA,
+				}
+
+			area = SeatFrontLeft,
+			category = bodywork,
+			parent = DoorFrontLeft,
+			specificItem = false,
+			itemType = Base.JVPDefenderFrontWindowArmor,
+			mechanicRequireKey = false,
+            durability = 5,
+
+			table install
+			{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Screwdriver,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 500,
+                	skills = Mechanics:4,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = JVPDEF89.InstallComplete.FrontLeftArmor,
+                	requireInstalled = WindowFrontLeft,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Screwdriver,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 550,
+					skills = Mechanics:4,
+					recipes = Intermediate Mechanics,
+		            test = Vehicles.UninstallTest.Default,
+					complete = JVPDEF89.UninstallComplete.FrontLeftArmor,
+            		}
+
+            		lua
+            		{
+					create = JVPDEF89.Create.FrontLeftArmor,
+					init = JVPDEF89.Init.FrontLeftArmor,
+					}
+		}
+
+		part DAMNFrontRightArmor
+        {
+
+			model JVPDEF89rightdoora
+				{
+                		file = JVPDefenderWindowfrA,
+				}
+
+			area = SeatFrontRight,
+			category = bodywork,
+			parent = DoorFrontRight,
+			specificItem = false,
+			itemType = Base.JVPDefenderFrontWindowArmor,
+			mechanicRequireKey = false,
+            durability = 5,
+
+			table install
+			{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Screwdriver,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 500,
+                	skills = Mechanics:4,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = JVPDEF89.InstallComplete.FrontRightArmor,
+                	requireInstalled = WindowFrontRight,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Screwdriver,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 550,
+					skills = Mechanics:4,
+					recipes = Intermediate Mechanics,
+		            test = Vehicles.UninstallTest.Default,
+					complete = JVPDEF89.UninstallComplete.FrontRightArmor,
+            		}
+
+            		lua
+            		{
+					create = JVPDEF89.Create.FrontRightArmor,
+					init = JVPDEF89.Init.FrontRightArmor,
+					}
+		}
+	}
+
+	template vehicle JVPDEF89RearArmor
+		{
+
+		part DAMNRearLeftArmor
+        {
+
+			model JVPDEF89leftdoorra
+				{
+                		file = JVPDefenderWindowrlA,
+				}
+
+			area = SeatRearLeft,
+			category = bodywork,
+			parent = DoorRearLeft,
+			specificItem = false,
+			itemType = Base.JVPDefenderRearWindowArmor,
+			mechanicRequireKey = false,
+            durability = 5,
+
+			table install
+			{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Screwdriver,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 500,
+                	skills = Mechanics:4,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = JVPDEF89.InstallComplete.RearLeftArmor,
+                	requireInstalled = WindowRearLeft,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Screwdriver,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 550,
+					skills = Mechanics:4,
+					recipes = Intermediate Mechanics,
+		            test = Vehicles.UninstallTest.Default,
+					complete = JVPDEF89.UninstallComplete.RearLeftArmor,
+            		}
+
+            		lua
+            		{
+					create = JVPDEF89.Create.RearLeftArmor,
+					init = JVPDEF89.Init.RearLeftArmor,
+					}
+		}
+
+		part DAMNRearRightArmor
+        {
+
+			model JVPDEF89rightdoorra
+				{
+                		file = JVPDefenderWindowrrA,
+				}
+
+			area = SeatRearRight,
+			category = bodywork,
+			parent = DoorRearRight,
+			specificItem = false,
+			itemType = Base.JVPDefenderRearWindowArmor,
+			mechanicRequireKey = false,
+            durability = 5,
+
+			table install
+			{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Screwdriver,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 500,
+                	skills = Mechanics:4,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = JVPDEF89.InstallComplete.RearRightArmor,
+                	requireInstalled = WindowRearRight,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Screwdriver,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 550,
+					skills = Mechanics:4,
+					recipes = Intermediate Mechanics,
+		            test = Vehicles.UninstallTest.Default,
+					complete = JVPDEF89.UninstallComplete.RearRightArmor,
+            		}
+
+            		lua
+            		{
+					create = JVPDEF89.Create.RearRightArmor,
+					init = JVPDEF89.Init.RearRightArmor,
+					}
+			}
+		}
+
+	template vehicle JVPDEF89BackArmor110
+		{
+
+		part DAMNBackLeftArmor
+        {
+
+			model JVPDEF89leftwindowba
+				{
+                		file = JVPDefenderWindowblA,
+				}
+
+			area = StorageLeft,
+			category = bodywork,
+			specificItem = false,
+			itemType = Base.JVPDefenderBackWindowArmor,
+			mechanicRequireKey = false,
+            durability = 5,
+
+             container
+			    {
+				conditionAffectsCapacity = false,
+				test = DAMN.ContainerAccess.Roofrack,
+			    }
+
+			table install
+			{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Screwdriver,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 500,
+                	skills = Mechanics:4,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = JVPDEF89.InstallComplete.BackLeftArmor,
+                	requireInstalled = WindowBackLeft,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Screwdriver,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 550,
+					skills = Mechanics:4,
+					recipes = Intermediate Mechanics,
+		            test = Vehicles.UninstallTest.Default,
+					complete = JVPDEF89.UninstallComplete.BackLeftArmor,
+                    requireEmpty = true,
+            		}
+
+            		lua
+            		{
+					create = JVPDEF89.Create.BackLeftArmor,
+					init = JVPDEF89.Init.BackLeftArmor,
+					}
+		}
+
+		part DAMNBackRightArmor
+        {
+
+			model JVPDEF89rightwindowba
+				{
+                		file = JVPDefenderWindowbrA,
+				}
+
+			area = StorageRight,
+			category = bodywork,
+			specificItem = false,
+			itemType = Base.JVPDefenderBackWindowArmor,
+			mechanicRequireKey = false,
+            durability = 5,
+
+            container
+			    {
+				conditionAffectsCapacity = false,
+				test = DAMN.ContainerAccess.Roofrack,
+			    }
+
+			table install
+			{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Screwdriver,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 500,
+                	skills = Mechanics:4,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = JVPDEF89.InstallComplete.BackRightArmor,
+                	requireInstalled = WindowBackRight,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Screwdriver,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 550,
+					skills = Mechanics:4,
+					recipes = Intermediate Mechanics,
+		            test = Vehicles.UninstallTest.Default,
+					complete = JVPDEF89.UninstallComplete.BackRightArmor,
+                    requireEmpty = true,
+            		}
+
+            		lua
+            		{
+					create = JVPDEF89.Create.BackRightArmor,
+					init = JVPDEF89.Init.BackRightArmor,
+					}
+			}
+		}
+
+        template vehicle JVPDEF89BackArmor110U
+		{
+
+		part DAMNBackLeftArmor
+        {
+
+			model JVPDEF89leftwindowba
+				{
+                		file = JVPDefenderWindowblA,
+				}
+
+			area = StorageLeft,
+			category = bodywork,
+			specificItem = false,
+			itemType = Base.JVPDefenderBackWindowArmor,
+			mechanicRequireKey = false,
+            durability = 5,
+
+             container
+			    {
+				conditionAffectsCapacity = false,
+				test = DAMN.ContainerAccess.Roofrack,
+			    }
+
+			table install
+			{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Screwdriver,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 500,
+                	skills = Mechanics:4,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = JVPDEF89.InstallComplete.BackLeftArmor,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Screwdriver,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 550,
+					skills = Mechanics:4,
+					recipes = Intermediate Mechanics,
+		            test = Vehicles.UninstallTest.Default,
+					complete = JVPDEF89.UninstallComplete.BackLeftArmor,
+                    requireEmpty = true,
+            		}
+
+            		lua
+            		{
+					create = JVPDEF89.Create.BackLeftArmor,
+					init = JVPDEF89.Init.BackLeftArmor,
+					}
+		}
+
+		part DAMNBackRightArmor
+        {
+
+			model JVPDEF89rightwindowba
+				{
+                		file = JVPDefenderWindowbrA,
+				}
+
+			area = StorageRight,
+			category = bodywork,
+			specificItem = false,
+			itemType = Base.JVPDefenderBackWindowArmor,
+			mechanicRequireKey = false,
+            durability = 5,
+
+            container
+			    {
+				conditionAffectsCapacity = false,
+				test = DAMN.ContainerAccess.Roofrack,
+			    }
+
+			table install
+			{
+                	items
+                	{
+                    	1
+                    		{
+                        	tags = Screwdriver,
+                        	count = 1,
+                        	keep = true,
+							equip = primary,
+                    		}
+                	}
+
+                	time = 500,
+                	skills = Mechanics:4,
+                	recipes = Intermediate Mechanics,
+                	test = Vehicles.InstallTest.Default,
+                	complete = JVPDEF89.InstallComplete.BackRightArmor,
+            		}
+
+            		table uninstall
+            		{
+                	items
+                	{
+                    	1
+                    		{
+			  				tags = Screwdriver,
+							count = 1,
+							keep = true,
+							equip = primary,
+                    		}
+                	}
+
+					time = 550,
+					skills = Mechanics:4,
+					recipes = Intermediate Mechanics,
+		            test = Vehicles.UninstallTest.Default,
+					complete = JVPDEF89.UninstallComplete.BackRightArmor,
+                    requireEmpty = true,
+            		}
+
+            		lua
+            		{
+					create = JVPDEF89.Create.BackRightArmor,
+					init = JVPDEF89.Init.BackRightArmor,
+					}
+			}
+		}
+
+		template vehicle JVPDEF89BackArmor90
+		{
+			template! = JVPDEF89BackArmor110,
+
+			part DAMNBackLeftArmor
+	        {
+
+				model JVPDEF89leftwindowba
+					{
+	                		file = JVPDefenderWindowblA,
+	                		offset = 0.0000 0.0000 0.7019,
+					}
+			}
+
+			part DAMNBackRightArmor
+	        {
+
+				model JVPDEF89rightwindowba
+					{
+	                		file = JVPDefenderWindowbrA,
+	                		offset = 0.0000 0.0000 0.7019,
+					}
+			}
+
+		}
+
+        template vehicle JVPDEF89BackArmor90U
+		{
+			template! = JVPDEF89BackArmor110U,
+
+			part DAMNBackLeftArmor
+	        {
+
+				model JVPDEF89leftwindowba
+					{
+	                		file = JVPDefenderWindowblA,
+	                		offset = 0.0000 0.0000 0.7019,
+					}
+			}
+
+			part DAMNBackRightArmor
+	        {
+
+				model JVPDEF89rightwindowba
+					{
+	                		file = JVPDefenderWindowbrA,
+	                		offset = 0.0000 0.0000 0.7019,
+					}
+			}
+
+		}
+
+		template vehicle JVPDEF89Armor90
+		{
+			template! = JVPDEF89WindshieldArmor,
+			template! = JVPDEF89FrontArmor,
+			template! = JVPDEF89BackArmor90,
+			template! = JVPDEF89WindshieldRearArmor90,
+		}
+
+        template vehicle JVPDEF89Armor90U
+		{
+			template! = JVPDEF89WindshieldArmor,
+			template! = JVPDEF89FrontArmor,
+			template! = JVPDEF89BackArmor90U,
+			template! = JVPDEF89WindshieldRearArmor90,
+		}
+
+		template vehicle JVPDEF89Armor110
+		{
+			template! = JVPDEF89WindshieldArmor,
+			template! = JVPDEF89FrontArmor,
+			template! = JVPDEF89RearArmor,
+			template! = JVPDEF89BackArmor110,
+			template! = JVPDEF89WindshieldRearArmor110,
+		}
+
+        template vehicle JVPDEF89Armor110U
+		{
+			template! = JVPDEF89WindshieldArmor,
+			template! = JVPDEF89FrontArmor,
+			template! = JVPDEF89RearArmor,
+			template! = JVPDEF89BackArmor110U,
+			template! = JVPDEF89WindshieldRearArmor110,
+		}
+
+		template vehicle JVPDEF89Armor130
+		{
+			template! = JVPDEF89WindshieldArmor,
+			template! = JVPDEF89FrontArmor,
+			template! = JVPDEF89RearArmor,
+		}
+
+        template vehicle JVPDEF89ArmorW
+		{
+			template! = JVPDEF89WindshieldArmor,
+			template! = JVPDEF89FrontArmor,
+			template! = JVPDEF89WindshieldRearArmor110,
+		}
+
+}
